@@ -4,47 +4,50 @@
     "title": "Nuevas arquitecturas de memoria y almacenamiento aceleran los servidores locales de IA",
     "category": "Hardware y Redes",
     "date": "2026-12-14",
-    "readTime": "3 min",
+    "readTime": "4 min",
     "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80",
-    "summary": "Los fabricantes de semiconductores presentan soluciones de mayor ancho de banda y menor latencia para cargas de trabajo locales.",
-    "whatHappened": "Se anunciaron módulos de memoria y unidades de almacenamiento optimizadas para reducir los cuellos de botella al cargar modelos y conjuntos de datos en equipos compactos y estaciones de trabajo.",
-    "whyItMatters": "Permite operar herramientas de análisis y automatización en infraestructura propia con mayor control de datos y menor dependencia de la nube."
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Los fabricantes de semiconductores presentan soluciones de mayor ancho de banda y menor latencia para cargas de trabajo locales, reduciendo los cuellos de botella al ejecutar modelos en equipos propios y estaciones de trabajo.",
+    "whatHappened": "Se anunciaron módulos de memoria y unidades de almacenamiento orientados a inferencia local que incrementan el rendimiento de lectura secuencial y aleatoria mientras mantienen consumos térmicos contenidos en gabinetes compactos, mini-PCs y nodos de borde. El enfoque busca evitar que el procesador o el acelerador esperen datos desde el almacenamiento durante la carga de pesos y contextos amplios.",
+    "whyItMatters": "Permite operar herramientas de asistencia y análisis en infraestructura propia sin depender tanto de la nube ni saturar el enlace de red. Para administradores de sistemas, técnicos y creadores, significa menor latencia operativa, mayor privacidad de datos sensibles y más control sobre costos recurrentes.",
+    "keyPoints": [
+      "Menor latencia al cargar modelos y archivos pesados en memoria de trabajo.",
+      "Mejor eficiencia energética en equipos de tamaño reducido y servidores locales.",
+      "Menor dependencia del ancho de banda de internet para tareas cotidianas."
+    ]
   },
   {
     "id": 2,
-    "title": "Refuerzan protocolos de autenticación y segmentación de red en entornos híbridos",
+    "title": "Refuerzan protocolos de autenticación y segmentación ante ataques en redes conectadas",
     "category": "Ciberseguridad",
-    "date": "2026-12-14",
-    "readTime": "3 min",
-    "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
-    "summary": "Las organizaciones priorizan controles de acceso granular y segmentación de tráfico ante amenazas automatizadas.",
-    "whatHappened": "Especialistas en seguridad destacaron la adopción de llaves de acceso, políticas de mínimo privilegio y separación de redes para dispositivos conectados y estaciones de trabajo.",
-    "whyItMatters": "Limita el impacto de un incidente en un equipo aislado y protege información sensible frente a movimientos laterales."
-  },
-  {
-    "id": 3,
-    "title": "Flujos de automatización y asistentes integrados transforman el soporte técnico diario",
-    "category": "IA y Software",
     "date": "2026-12-14",
     "readTime": "4 min",
     "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1000&q=80",
-    "summary": "El diagnóstico inicial, la documentación de incidencias y las revisiones repetitivas ganan rapidez con flujos asistidos.",
-    "whatHappened": "Nuevas integraciones en plataformas de gestión y desarrollo permiten resumir registros, clasificar tickets y preparar borradores técnicos con supervisión humana.",
-    "whyItMatters": "Libera tiempo operativo para resolver problemas complejos de red, hardware y configuración con mayor consistencia."
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Las organizaciones priorizan credenciales resistentes al phishing, aislamiento de red y respaldo verificado frente a intentos de intrusión en entornos corporativos y domésticos.",
+    "whatHappened": "Especialistas en seguridad y fabricantes de infraestructura de red recomiendan endurecer el acceso remoto y separar los segmentos de red donde conviven estaciones de trabajo, cámaras, impresoras y dispositivos conectados. Las campañas de intrusión siguen aprovechando contraseñas reutilizadas, sesiones expuestas y equipos sin parches para moverse lateralmente dentro de la red.",
+    "whyItMatters": "Un fallo en un dispositivo secundario o en una cuenta sin doble factor puede comprometer archivos, respaldos y servicios críticos. Aplicar segmentación básica, claves de acceso o autenticadores seguros y copias de respaldo desconectadas reduce drásticamente el impacto de un incidente.",
+    "keyPoints": [
+      "La separación de redes limita el movimiento lateral si un equipo es vulnerado.",
+      "Las credenciales robustas y el control de sesiones frenan accesos no autorizados.",
+      "Los respaldos actualizados y probados siguen siendo la última línea de defensa."
+    ]
   },
   {
-    "id": 4,
-    "title": "Mini-PCs y equipos compactos ganan terreno en oficinas y espacios de trabajo reducidos",
-    "category": "Gadgets",
+    "id": 3,
+    "title": "Flujos automatizados y estáticos ganan terreno para publicar medios técnicos sin fricción",
+    "category": "IA y Software",
     "date": "2026-12-14",
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1000&q=80",
-    "summary": "El equilibrio entre tamaño reducido, bajo consumo eléctrico y facilidad de actualización impulsa su adopción.",
-    "whatHappened": "Los modelos compactos actuales ofrecen puertos modernos, soporte para múltiples pantallas y opciones prácticas para ampliar memoria o almacenamiento.",
-    "whyItMatters": "Representan una alternativa versátil y silenciosa para tareas administrativas, estaciones de consulta y proyectos de laboratorio."
+    "image": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Los sitios estáticos respaldados por datos estructurados en JSON y automatizaciones programadas permiten mantener publicaciones constantes con costos mínimos.",
+    "whatHappened": "Cada vez más proyectos editoriales y portafolios técnicos combinan páginas HTML ligeras con archivos JSON y tareas programadas en la nube para actualizar contenidos de forma periódica. Este modelo evita paneles pesados, reduce la superficie de ataque frente a sistemas gestores tradicionales y permite llevar el historial de cambios en un repositorio.",
+    "whyItMatters": "Facilita publicar desde cualquier dispositivo, mantener tiempos de carga rápidos y concentrar el esfuerzo en la calidad editorial en lugar del mantenimiento del servidor. Es una base ideal para crecer poco a poco y sumar funciones conforme el proyecto madura.",
+    "keyPoints": [
+      "Sitios rápidos y económicos al servir archivos estáticos con datos en JSON.",
+      "Historial completo de cambios para revertir errores en segundos.",
+      "Base flexible para sumar automatización diaria, búsquedas y filtros."
+    ]
   }
 ]
