@@ -1,53 +1,59 @@
 [
   {
     "id": 1,
-    "title": "Nuevas arquitecturas de memoria y almacenamiento aceleran los servidores locales de IA",
+    "title": "Memorias y discos más rápidos hacen que las funciones de IA respondan mejor en casa y oficina",
     "category": "Hardware y Redes",
     "date": "2026-12-14",
     "readTime": "4 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Los fabricantes de semiconductores presentan soluciones de mayor ancho de banda y menor latencia para cargas de trabajo locales, reduciendo los cuellos de botella al ejecutar modelos en equipos propios y estaciones de trabajo.",
-    "whatHappened": "Se anunciaron módulos de memoria y unidades de almacenamiento orientados a inferencia local que incrementan el rendimiento de lectura secuencial y aleatoria mientras mantienen consumos térmicos contenidos en gabinetes compactos, mini-PCs y nodos de borde. El enfoque busca evitar que el procesador o el acelerador esperen datos desde el almacenamiento durante la carga de pesos y contextos amplios.",
-    "whyItMatters": "Permite operar herramientas de asistencia y análisis en infraestructura propia sin depender tanto de la nube ni saturar el enlace de red. Para administradores de sistemas, técnicos y creadores, significa menor latencia operativa, mayor privacidad de datos sensibles y más control sobre costos recurrentes.",
+    "summary": "Las nuevas piezas internas de las computadoras mueven datos a mayor velocidad para que las herramientas inteligentes funcionen más fluidas sin depender tanto del internet.",
+    "whatHappened": "Las marcas que fabrican los componentes internos de las computadoras y equipos compactos presentaron memorias y unidades de almacenamiento más rápidas y eficientes. Piénsalo como ampliar los carriles de una avenida: si la información viaja más rápido entre el almacenamiento y el procesador, el equipo tarda menos en abrir archivos grandes o ejecutar funciones de inteligencia artificial.",
+    "whyItMatters": "Cuando un equipo responde más rápido y consume menos energía, todo se siente más ágil en el día a día y se reduce la necesidad de enviar todo a servidores externos. Para quien aprende o usa la tecnología a diario, significa menos esperas, menos calentamiento y mayor privacidad al trabajar con sus propios archivos.",
+    "plainLanguage": "Memoria y almacenamiento trabajan juntos: la memoria es como tu escritorio donde tienes abiertas las cosas que estás usando hoy, y el almacenamiento es el archivero donde guardas todo.",
+    "dailyTip": "Si notas tu computadora lenta, revisa primero si tiene espacio libre en el disco y si sus actualizaciones del sistema están al día antes de pensar en cambiar de equipo.",
     "keyPoints": [
-      "Menor latencia al cargar modelos y archivos pesados en memoria de trabajo.",
-      "Mejor eficiencia energética en equipos de tamaño reducido y servidores locales.",
-      "Menor dependencia del ancho de banda de internet para tareas cotidianas."
+      "Componentes más rápidos reducen las pausas al usar herramientas pesadas.",
+      "Mejor aprovechamiento de energía en equipos compactos y de escritorio.",
+      "Menos dependencia de la conexión a internet para tareas locales."
     ]
   },
   {
     "id": 2,
-    "title": "Refuerzan protocolos de autenticación y segmentación ante ataques en redes conectadas",
+    "title": "Cómo proteger mejor tus cuentas y dispositivos conectados ante engaños digitales",
     "category": "Ciberseguridad",
     "date": "2026-12-14",
     "readTime": "4 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Las organizaciones priorizan credenciales resistentes al phishing, aislamiento de red y respaldo verificado frente a intentos de intrusión en entornos corporativos y domésticos.",
-    "whatHappened": "Especialistas en seguridad y fabricantes de infraestructura de red recomiendan endurecer el acceso remoto y separar los segmentos de red donde conviven estaciones de trabajo, cámaras, impresoras y dispositivos conectados. Las campañas de intrusión siguen aprovechando contraseñas reutilizadas, sesiones expuestas y equipos sin parches para moverse lateralmente dentro de la red.",
-    "whyItMatters": "Un fallo en un dispositivo secundario o en una cuenta sin doble factor puede comprometer archivos, respaldos y servicios críticos. Aplicar segmentación básica, claves de acceso o autenticadores seguros y copias de respaldo desconectadas reduce drásticamente el impacto de un incidente.",
+    "summary": "Usar contraseñas distintas, doble confirmación y separar dispositivos ayuda a evitar que un descuido en una cuenta o aparato afecte todo lo demás.",
+    "whatHappened": "Los expertos en seguridad digital insisten en reforzar las barreras básicas: no repetir la misma contraseña en varios servicios, activar la verificación en dos pasos y mantener separados los dispositivos de la casa u oficina. Muchos problemas no ocurren por trucos de película, sino por enlaces engañosos, contraseñas repetidas o equipos sin actualizar.",
+    "whyItMatters": "Hoy casi todo pasa por una cuenta: correo, redes sociales, banca, fotos y documentos. Si alguien entra a una sola cuenta o a un dispositivo descuidado, puede intentar acceder a lo demás; aplicar hábitos sencillos corta ese camino desde el principio.",
+    "plainLanguage": "La verificación en dos pasos es como tener una cerradura normal y además un segundo candado que solo tú puedes abrir desde tu teléfono.",
+    "dailyTip": "Activa la verificación en dos pasos en tu correo principal y evita repetir la misma contraseña en cuentas importantes.",
     "keyPoints": [
-      "La separación de redes limita el movimiento lateral si un equipo es vulnerado.",
-      "Las credenciales robustas y el control de sesiones frenan accesos no autorizados.",
-      "Los respaldos actualizados y probados siguen siendo la última línea de defensa."
+      "No repetir contraseñas evita que un fallo en un sitio afecte a los demás.",
+      "La verificación en dos pasos frena accesos incluso si adivinan tu clave.",
+      "Tener respaldos de tus fotos y archivos importantes te protege ante cualquier imprevisto."
     ]
   },
   {
     "id": 3,
-    "title": "Flujos automatizados y estáticos ganan terreno para publicar medios técnicos sin fricción",
+    "title": "Por qué las páginas ligeras y automáticas son ideales para publicar contenido todos los días",
     "category": "IA y Software",
     "date": "2026-12-14",
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Los sitios estáticos respaldados por datos estructurados en JSON y automatizaciones programadas permiten mantener publicaciones constantes con costos mínimos.",
-    "whatHappened": "Cada vez más proyectos editoriales y portafolios técnicos combinan páginas HTML ligeras con archivos JSON y tareas programadas en la nube para actualizar contenidos de forma periódica. Este modelo evita paneles pesados, reduce la superficie de ataque frente a sistemas gestores tradicionales y permite llevar el historial de cambios en un repositorio.",
-    "whyItMatters": "Facilita publicar desde cualquier dispositivo, mantener tiempos de carga rápidos y concentrar el esfuerzo en la calidad editorial en lugar del mantenimiento del servidor. Es una base ideal para crecer poco a poco y sumar funciones conforme el proyecto madura.",
+    "summary": "Crear sitios sencillos que cargan rápido y actualizan su información de forma ordenada permite publicar con constancia sin complicarse con sistemas pesados.",
+    "whatHappened": "Cada vez más proyectos informativos y blogs optan por páginas web ligeras que leen su contenido desde un archivo ordenado de datos y pueden actualizarse de forma programada. En lugar de depender de paneles complicados o servidores pesados, todo queda limpio, rápido de abrir en el celular y fácil de revisar.",
+    "whyItMatters": "Para quien lee desde el teléfono con datos móviles o con señal variable, una página ligera abre casi al instante y gasta menos datos. Para quien publica, permite mantener información fresca cada día sin perder tiempo peleando con herramientas complejas.",
+    "plainLanguage": "Un sitio estático es como una revista impresa bien armada que se actualiza reemplazando las hojas nuevas de forma ordenada.",
+    "dailyTip": "Al leer artículos técnicos, busca siempre explicaciones que respondan qué pasó, por qué te afecta y qué puedes hacer con esa información.",
     "keyPoints": [
-      "Sitios rápidos y económicos al servir archivos estáticos con datos en JSON.",
-      "Historial completo de cambios para revertir errores en segundos.",
-      "Base flexible para sumar automatización diaria, búsquedas y filtros."
+      "Las páginas ligeras cargan más rápido y consumen menos datos en el celular.",
+      "Separar el diseño del contenido hace más ordenado actualizar la información.",
+      "La constancia y la claridad valen más que los tecnicismos difíciles."
     ]
   }
 ]
