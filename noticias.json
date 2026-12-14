@@ -1,6 +1,25 @@
 [
   {
     "id": 1,
+    "title": "Pantallas, cámaras y sensores en los autos: cómo funcionan y qué cuidar en el día a día",
+    "category": "Hardware y Redes",
+    "date": "2026-12-14",
+    "readTime": "4 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Los autos modernos dependen de cámaras, radares y módulos electrónicos que ayudan a estacionar, navegar y alertar, pero requieren limpieza y buen trato eléctrico.",
+    "whatHappened": "Cada vez más vehículos incorporan pantallas táctiles, conexión con el teléfono, cámaras de reversa, sensores de proximidad y sistemas electrónicos de control. Aunque hacen más cómoda la conducción y las maniobras, dependen de lentes limpios, conexiones estables y una batería de auto en buen estado para no dar fallos falsos o apagones.",
+    "whyItMatters": "Un sensor sucio o un problema de voltaje en el auto puede generar alertas molestas o hacer que una función deje de responder justo cuando la necesitas. Entender lo básico ayuda a cuidar mejor el vehículo y a no asustarse ante cualquier aviso en el tablero.",
+    "plainLanguage": "Los sensores y cámaras de un auto son como sus ojos y oídos electrónicos: si tienen polvo, lodo o falta energía, no pueden ver bien lo que pasa alrededor.",
+    "dailyTip": "Mantén limpias las cámaras y sensores del auto, evita sobrecargar el encendedor con adaptadores baratos y revisa el estado de la batería con regularidad.",
+    "keyPoints": [
+      "La suciedad en cámaras y sensores puede afectar alertas y ayudas de estacionamiento.",
+      "Un voltaje estable en el auto previene reinicios o fallos en pantallas y módulos.",
+      "La tecnología de apoyo facilita manejar, pero nunca sustituye tu atención al camino."
+    ]
+  },
+  {
+    "id": 2,
     "title": "Por qué el Wi-Fi y el router de casa o la oficina a veces fallan aunque tengas buen internet",
     "category": "Hardware y Redes",
     "date": "2026-12-14",
@@ -19,7 +38,7 @@
     ]
   },
   {
-    "id": 2,
+    "id": 3,
     "title": "Cómo la inteligencia artificial cotidiana está cambiando la forma de buscar, escribir y organizarse",
     "category": "IA y Software",
     "date": "2026-12-14",
@@ -38,7 +57,7 @@
     ]
   },
   {
-    "id": 3,
+    "id": 4,
     "title": "Cuidar batería, espacio y permisos: lo esencial para que tu celular rinda mejor cada día",
     "category": "Ciberseguridad",
     "date": "2026-12-14",
@@ -57,7 +76,7 @@
     ]
   },
   {
-    "id": 4,
+    "id": 5,
     "title": "Por qué las actualizaciones del sistema y las copias de respaldo son tu mejor seguro tecnológico",
     "category": "IA y Software",
     "date": "2026-12-14",
