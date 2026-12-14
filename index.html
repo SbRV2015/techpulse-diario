@@ -595,4 +595,31 @@
         statusLabel.textContent = "Edición diaria activa · Por Sebastián Roque Vizcaino";
         drawArticles();
       } catch (err) {
-        statusLabel.text
+        statusLabel.textContent = "Sin conexión a noticias.json · Por Sebastián Roque Vizcaino";
+        gridArea.innerHTML = `<div class="empty">No se pudo cargar noticias.json. Revisa el formato del archivo en el repositorio.</div>`;
+      }
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      queryText = e.target.value;
+      drawArticles();
+    });
+
+    refreshBtn.addEventListener("click", fetchEdition);
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "Modo claro" : "Modo oscuro";
+    });
+
+    readerModal.addEventListener("click", (e) => {
+      if (e.target === readerModal) {
+        readerModal.classList.remove("open");
+      }
+    });
+
+    drawCategories();
+    fetchEdition();
+  </script>
+</body>
+</html>
