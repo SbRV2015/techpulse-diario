@@ -93,5 +93,43 @@
       "Tener un respaldo evita perder documentos o recuerdos por un fallo de hardware.",
       "Dedicar unos minutos a estos hábitos ahorra horas de recuperación después."
     ]
+  },
+  {
+    "id": 6,
+    "title": "Mapas, GPS y conexión en el auto: cómo evitar sustos o distracciones en ruta",
+    "category": "Hardware y Redes",
+    "date": "2026-12-14",
+    "readTime": "3 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Preparar la ruta antes de arrancar, descargar mapas sin conexión y fijar bien el teléfono hace que viajar sea más seguro y fluido.",
+    "whatHappened": "Al manejar en ciudad o carretera, los cortes de señal celular o los cambios de ruta imprevistos pueden provocar que la navegación se retrase o que el conductor intente manipular el teléfono en movimiento. Descargar mapas de la zona con anticipación y configurar la ruta antes de salir reduce por completo ese estrés.",
+    "whyItMatters": "Tener mapas listos y el soporte bien acomodado evita distracciones al volante y te ayuda a no quedarte sin referencia si entras a una zona con poca cobertura.",
+    "plainLanguage": "Descargar un mapa antes de salir es como revisar el camino en un papel antes de empezar el viaje, por si la señal del celular se va a medias.",
+    "dailyTip": "Configura tu destino antes de poner el auto en marcha y descarga los mapas de tu ciudad para consultarlos incluso sin datos.",
+    "keyPoints": [
+      "Preparar la ruta antes de avanzar evita tocar la pantalla mientras manejas.",
+      "Los mapas descargados ayudan cuando hay zonas sin señal o datos lentos.",
+      "Un buen soporte firme mantiene la guía visible sin tapar tu campo de visión."
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Contraseñas seguras y doble confirmación: cómo blindar tus cuentas sin volverte loco",
+    "category": "Ciberseguridad",
+    "date": "2026-12-14",
+    "readTime": "3 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Usar frases clave distintas y activar un segundo paso de confirmación frena la mayoría de los intentos de acceso no autorizado.",
+    "whatHappened": "Gran parte de los accesos no deseados a correos, redes sociales o cuentas en línea ocurren porque se reutiliza la misma contraseña en varios servicios o no existe una segunda confirmación. Usar frases largas y fáciles de recordar para ti, junto con códigos o confirmaciones en tu dispositivo, eleva mucho la protección.",
+    "whyItMatters": "Proteger tu correo principal y tus cuentas más usadas impide que un problema en un sitio menor se convierta en un dolor de cabeza mayor.",
+    "plainLanguage": "Una frase larga es más difícil de adivinar que una palabra corta, y la doble confirmación es como pedir tu identificación aunque ya tengan la llave.",
+    "dailyTip": "Empieza activando la verificación en dos pasos en tu correo y en las cuentas donde guardas información personal o pagos.",
+    "keyPoints": [
+      "Evitar repetir la misma clave protege el resto de tus cuentas.",
+      "La doble confirmación añade una barrera extra si alguien obtiene tu contraseña.",
+      "Revisar sesiones abiertas de vez en cuando ayuda a detectar actividad extraña."
+    ]
   }
 ]
