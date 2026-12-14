@@ -36,11 +36,12 @@
       --surface-2: #181b20;
       --ink: #f5f7fa;
       --muted: #9ca3af;
-      --line: rgba(255, 255, 255, 0.09);
+      --line: rgba(255, 255, 255, 0.1);
       --pill-bg: #ffffff;
       --pill-fg: #08090b;
       --tip-bg: rgba(16, 185, 129, 0.12);
       --tip-line: #34d399;
+      --brand-grad: linear-gradient(180deg, #ffffff 30%, #9ca3af 100%);
     }
 
     body.light {
@@ -54,6 +55,7 @@
       --pill-fg: #ffffff;
       --tip-bg: #ecfdf5;
       --tip-line: #059669;
+      --brand-grad: linear-gradient(180deg, #08090b 35%, #4b5563 100%);
     }
 
     * {
@@ -76,43 +78,89 @@
       padding: 0 20px;
     }
 
-    /* Navegación superior minimalista */
+    /* Encabezado protagonista y minimalista */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(8, 9, 11, 0.85);
-      backdrop-filter: blur(12px);
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 68%), var(--bg);
       border-bottom: 1px solid var(--line);
     }
 
     body.light header {
-      background: rgba(244, 245, 247, 0.88);
+      background: radial-gradient(circle at 50% 0%, rgba(17, 19, 23, 0.05), transparent 68%), var(--bg);
     }
 
     .nav-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0 10px;
+      flex-direction: column;
+      gap: 18px;
+      padding: 26px 0 16px;
+    }
+
+    @media (min-width: 780px) {
+      .nav-bar {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
     }
 
     .brand {
       display: flex;
       flex-direction: column;
+      gap: 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      background: var(--brand-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .brand-sub {
-      font-size: 0.76rem;
+    @media (min-width: 720px) {
+      .brand-title {
+        font-size: 2.55rem;
+      }
+    }
+
+    .brand-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
       color: var(--muted);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
     }
 
     .nav-controls {
@@ -123,7 +171,7 @@
       width: 100%;
     }
 
-    @media (min-width: 720px) {
+    @media (min-width: 780px) {
       .nav-controls {
         width: auto;
       }
@@ -131,8 +179,8 @@
 
     .search-input {
       flex: 1;
-      min-width: 165px;
-      padding: 7px 14px;
+      min-width: 170px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -141,11 +189,15 @@
       outline: none;
     }
 
+    .search-input:focus {
+      border-color: var(--ink);
+    }
+
     .btn-ghost {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
@@ -180,7 +232,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 4px 0 12px;
+      padding: 4px 0 16px;
       scrollbar-width: none;
     }
 
@@ -193,9 +245,9 @@
       border: 1px solid var(--line);
       background: transparent;
       color: var(--muted);
-      padding: 5px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -210,7 +262,7 @@
       padding: 24px 0 60px;
     }
 
-    /* HERO PRINCIPAL (inspirado en "Where technology meets design") */
+    /* HERO PRINCIPAL */
     .hero-showcase {
       position: relative;
       border-radius: 22px;
@@ -266,7 +318,7 @@
     }
 
     .hero-copy h1 {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.025em;
@@ -275,7 +327,7 @@
 
     @media (min-width: 720px) {
       .hero-copy h1 {
-        font-size: 2.2rem;
+        font-size: 2.15rem;
       }
     }
 
@@ -295,7 +347,7 @@
       color: #9ca3af;
     }
 
-    /* BENTO GRID (inspirado en el bloque medio de tarjetas sobre imagen) */
+    /* BENTO GRID */
     .bento-section {
       display: grid;
       grid-template-columns: 1fr;
@@ -383,7 +435,6 @@
       color: #9ca3af;
     }
 
-    /* Bloque de resumen editorial (inspirado en "Key features") */
     .bento-intro {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -405,7 +456,7 @@
       color: var(--muted);
     }
 
-    /* Bloque inferior destacado (inspirado en "Introducing OmniBot Gen 2") */
+    /* Bloque inferior destacado */
     .spotlight-box {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -589,8 +640,14 @@
     <div class="wrap">
       <div class="nav-bar">
         <div class="brand">
-          <div class="brand-title">TechPulse Diario</div>
-          <span class="brand-sub" id="statusLine">Cargando edición diaria · Por Sebastián Roque Vizcaino</span>
+          <div class="brand-row">
+            <span class="brand-mark">TP</span>
+            <div class="brand-title">TechPulse Diario</div>
+          </div>
+          <div class="brand-meta">
+            <span class="live-dot"></span>
+            <span id="statusLine">Cargando edición diaria · Por Sebastián Roque Vizcaino</span>
+          </div>
         </div>
         <div class="nav-controls">
           <input type="search" class="search-input" id="searchInput" placeholder="Buscar tema..." aria-label="Buscar tema" />
@@ -696,8 +753,7 @@
       const filtered = articles.filter((item) => {
         const matchCat = currentCategory === "Todas" || item.category === currentCategory;
         const text = `${item.title} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
-        const matchSearch = text.includes(searchQuery.toLowerCase());
-        return matchCat && matchText(text, searchQuery);
+        return matchCat && text.includes(searchQuery.toLowerCase());
       });
 
       heroContainer.innerHTML = "";
@@ -711,7 +767,6 @@
 
       const [lead, second, third, ...extra] = filtered;
 
-      // 1. Encabezado protagonista de la nota más relevante
       heroContainer.innerHTML = `
         <article class="hero-showcase">
           <img src="${lead.image}" alt="${lead.title}" />
@@ -727,7 +782,6 @@
       `;
       document.getElementById("heroBtn").addEventListener("click", () => openArticle(lead));
 
-      // 2. Cuadrícula Bento intermedia
       if (second) {
         const grid = document.createElement("div");
         grid.className = "bento-section";
@@ -782,7 +836,6 @@
         bentoContainer.appendChild(grid);
       }
 
-      // 3. Bloque inferior tipo ficha destacada (toma la 3ra nota o la principal si solo hay 1)
       const spotlightItem = third || lead;
       const pointsCount = Array.isArray(spotlightItem.keyPoints) ? spotlightItem.keyPoints.length : 3;
       spotlightContainer.innerHTML = `
@@ -809,10 +862,6 @@
         </article>
       `;
       document.getElementById("spotlightBtn").addEventListener("click", () => openArticle(spotlightItem));
-    }
-
-    function matchText(haystack, needle) {
-      return haystack.includes(needle.toLowerCase());
     }
 
     async function loadNews() {
