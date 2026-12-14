@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechPulse Diario – Noticias de Tecnología</title>
-  <meta name="description" content="Noticias diarias de tecnología, inteligencia artificial, hardware, redes y ciberseguridad por Sebastián Roque Vizcaino." />
+  <title>TechPulse Diario – Tecnología explicada fácil</title>
+  <meta name="description" content="Noticias diarias de tecnología explicadas de forma sencilla y práctica por Sebastián Roque Vizcaino." />
   <meta name="author" content="Sebastián Roque Vizcaino" />
   <meta name="robots" content="index, follow" />
 
@@ -12,8 +12,8 @@
   <meta name="google-site-verification" content="TU_CODIGO_DE_VERIFICACION_AQUI" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="TechPulse Diario – Noticias de Tecnología" />
-  <meta property="og:description" content="Edición diaria de noticias tecnológicas curadas por Sebastián Roque Vizcaino." />
+  <meta property="og:title" content="TechPulse Diario – Tecnología explicada fácil" />
+  <meta property="og:description" content="Edición diaria de noticias tecnológicas explicadas sin complicaciones por Sebastián Roque Vizcaino." />
   <meta property="og:locale" content="es_MX" />
 
   <script type="application/ld+json">
@@ -21,7 +21,7 @@
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "TechPulse Diario",
-    "description": "Noticias diarias de tecnología, IA, hardware, redes y ciberseguridad.",
+    "description": "Noticias diarias de tecnología explicadas de forma sencilla y práctica.",
     "author": {
       "@type": "Person",
       "name": "Sebastián Roque Vizcaino"
@@ -34,6 +34,8 @@
       --bg: #f5f7fb;
       --surface: #ffffff;
       --surface-soft: #eef2f8;
+      --tip-bg: #ecfdf5;
+      --tip-border: #10b981;
       --text: #111827;
       --muted: #4b5563;
       --border: #e5e7eb;
@@ -46,6 +48,8 @@
       --bg: #0b0f17;
       --surface: #131a26;
       --surface-soft: #1b2434;
+      --tip-bg: rgba(16, 185, 129, 0.12);
+      --tip-border: #34d399;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --border: #263042;
@@ -379,7 +383,7 @@
     }
 
     .detail-block {
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 14px;
       border-radius: 12px;
       background: var(--surface-soft);
@@ -388,6 +392,20 @@
     .detail-block h4 {
       font-size: 0.92rem;
       color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .tip-block {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--tip-bg);
+      border-left: 3px solid var(--tip-border);
+    }
+
+    .tip-block h4 {
+      font-size: 0.92rem;
+      color: var(--tip-border);
       margin-bottom: 6px;
     }
 
@@ -424,7 +442,7 @@
           <p id="statusText">Cargando edición diaria · Por Sebastián Roque Vizcaino</p>
         </div>
         <div class="controls">
-          <input type="search" id="searchInput" placeholder="Buscar noticia..." aria-label="Buscar noticia" />
+          <input type="search" id="searchInput" placeholder="Buscar noticia o tema..." aria-label="Buscar noticia" />
           <button id="refreshBtn" type="button">Actualizar</button>
           <button id="themeBtn" type="button">Modo oscuro</button>
         </div>
@@ -444,7 +462,7 @@
 
   <footer>
     <div class="container">
-      <p>TechPulse Diario · Redacción y curaduría técnica por Sebastián Roque Vizcaino</p>
+      <p>TechPulse Diario · Tecnología explicada fácil por Sebastián Roque Vizcaino</p>
     </div>
   </footer>
 
@@ -482,4 +500,158 @@
 
     function renderKeyPointsHTML(points, limit) {
       if (!Array.isArray(points) || points.length === 0) return "";
-      
+      const items = typeof limit === "number" ? points.slice(0, limit) : points;
+      return `
+        <div class="keypoints-box">
+          <div class="keypoints-title">Lo esencial en 3 puntos</div>
+          <ul class="keypoints-list">
+            ${items.map((pt) => `<li>${pt}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    function openArticle(article) {
+      const plainHTML = article.plainLanguage
+        ? `<div class="detail-block"><h4>En palabras sencillas</h4><p>${article.plainLanguage}</p></div>`
+        : "";
+      const tipHTML = article.dailyTip
+        ? `<div class="tip-block"><h4>Consejo práctico para ti</h4><p>${article.dailyTip}</p></div>`
+        : "";
+
+      modalBody.innerHTML = `
+        <img src="${article.image}" alt="${article.title}" />
+        <div class="modal-content">
+          <span class="badge">${article.category}</span>
+          <h2>${article.title}</h2>
+          <p class="meta">
+            <span>Por ${article.author || "Sebastián Roque Vizcaino"} · ${article.date}</span>
+            <span>${article.readTime || "3 min"} de lectura</span>
+          </p>
+          <p class="summary" style="margin-top: 12px;">${article.summary}</p>
+          ${plainHTML}
+          ${renderKeyPointsHTML(article.keyPoints)}
+          <div class="detail-block">
+            <h4>¿Qué pasó exactamente?</h4>
+            <p>${article.whatHappened || article.summary}</p>
+          </div>
+          <div class="detail-block">
+            <h4>¿Por qué te importa en tu día a día?</h4>
+            <p>${article.whyItMatters || ""}</p>
+          </div>
+          ${tipHTML}
+          <div class="modal-actions">
+            <button type="button" class="btn-primary" id="closeModalBtn">Cerrar explicación</button>
+          </div>
+        </div>
+      `;
+      articleModal.classList.add("open");
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        articleModal.classList.remove("open");
+      });
+    }
+
+    function renderArticles() {
+      const filtered = allArticles.filter((item) => {
+        const matchesCat = selectedCategory === "Todas" || item.category === selectedCategory;
+        const text = `${item.title} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
+        const matchesSearch = text.includes(searchQuery.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      featuredContainer.innerHTML = "";
+      newsGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        newsGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No hay notas que coincidan con tu búsqueda o categoría actual.</div>`;
+        return;
+      }
+
+      const [first, ...rest] = filtered;
+
+      featuredContainer.innerHTML = `
+        <article class="featured">
+          <img src="${first.image}" alt="${first.title}" />
+          <div class="featured-body">
+            <div>
+              <span class="badge">${first.category}</span>
+              <h2>${first.title}</h2>
+              <p class="summary">${first.summary}</p>
+              ${renderKeyPointsHTML(first.keyPoints, 2)}
+            </div>
+            <div>
+              <div class="meta">
+                <span>${first.date}</span>
+                <span>${first.readTime || "3 min"}</span>
+              </div>
+              <button type="button" class="btn-primary" id="featuredReadBtn" style="margin-top: 12px;">Leer explicación completa</button>
+            </div>
+          </div>
+        </article>
+      `;
+      document.getElementById("featuredReadBtn").addEventListener("click", () => openArticle(first));
+
+      rest.forEach((article) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${article.image}" alt="${article.title}" />
+          <div class="card-body">
+            <div>
+              <span class="badge">${article.category}</span>
+              <h3>${article.title}</h3>
+              <p class="summary">${article.summary}</p>
+              ${renderKeyPointsHTML(article.keyPoints, 2)}
+            </div>
+            <div>
+              <div class="meta">
+                <span>${article.date}</span>
+                <span>${article.readTime || "3 min"}</span>
+              </div>
+              <button type="button" class="btn-primary read-btn" style="margin-top: 12px; width: 100%;">Leer explicación completa</button>
+            </div>
+          </div>
+        `;
+        card.querySelector(".read-btn").addEventListener("click", () => openArticle(article));
+        newsGrid.appendChild(card);
+      });
+    }
+
+    async function loadNews() {
+      statusText.textContent = "Actualizando edición diaria · Por Sebastián Roque Vizcaino";
+      try {
+        const res = await fetch(`./noticias.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("No se pudo cargar noticias.json");
+        const data = await res.json();
+        allArticles = Array.isArray(data) ? data : [];
+        statusText.textContent = "Edición diaria activa · Por Sebastián Roque Vizcaino";
+        renderArticles();
+      } catch (err) {
+        statusText.textContent = "Error al cargar noticias · Por Sebastián Roque Vizcaino";
+        newsGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No se pudo leer noticias.json. Revisa que el archivo esté guardado sin errores de comas o comillas.</div>`;
+      }
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderArticles();
+    });
+
+    refreshBtn.addEventListener("click", loadNews);
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "Modo claro" : "Modo oscuro";
+    });
+
+    articleModal.addEventListener("click", (e) => {
+      if (e.target === articleModal) {
+        articleModal.classList.remove("open");
+      }
+    });
+
+    renderCategories();
+    loadNews();
+  </script>
+</body>
+</html>
