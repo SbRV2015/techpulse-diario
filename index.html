@@ -78,7 +78,6 @@
       padding: 0 20px;
     }
 
-    /* Encabezado protagonista y minimalista */
     header {
       background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 68%), var(--bg);
       border-bottom: 1px solid var(--line);
@@ -91,8 +90,8 @@
     .nav-bar {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      padding: 26px 0 14px;
+      gap: 16px;
+      padding: 24px 0 14px;
     }
 
     @media (min-width: 780px) {
@@ -131,7 +130,7 @@
     }
 
     .brand-title {
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.05;
@@ -142,7 +141,7 @@
 
     @media (min-width: 720px) {
       .brand-title {
-        font-size: 2.55rem;
+        font-size: 2.5rem;
       }
     }
 
@@ -228,7 +227,6 @@
       transform: translateY(-1px);
     }
 
-    /* Botones dedicados de categorías */
     .cats-strip {
       display: flex;
       flex-wrap: wrap;
@@ -269,7 +267,6 @@
       background: rgba(156, 163, 175, 0.18);
     }
 
-    /* Sugerencia de categoría al buscar palabras clave */
     .suggestion-bar {
       display: none;
       flex-wrap: wrap;
@@ -304,20 +301,19 @@
       padding: 24px 0 60px;
     }
 
-    /* HERO PRINCIPAL */
     .hero-showcase {
       position: relative;
       border-radius: 22px;
       overflow: hidden;
       background: #0c0e12;
       border: 1px solid var(--line);
-      min-height: 430px;
+      min-height: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
       text-align: center;
-      padding: 44px 22px 36px;
+      padding: 42px 22px 34px;
       margin-bottom: 24px;
     }
 
@@ -389,7 +385,6 @@
       color: #9ca3af;
     }
 
-    /* BENTO GRID */
     .bento-section {
       display: grid;
       grid-template-columns: 1fr;
@@ -498,7 +493,6 @@
       color: var(--muted);
     }
 
-    /* Bloque inferior destacado */
     .spotlight-box {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -572,7 +566,6 @@
       font-weight: 700;
     }
 
-    /* Modal de lectura */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -725,6 +718,8 @@
 
   <script>
     const CATEGORIES = ["Todas", "IA y Software", "Hardware y Redes", "Ciberseguridad"];
+    const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80";
+    const THEME_STORAGE_KEY = "techpulse_theme_mode";
 
     const KEYWORD_CATEGORY_MAP = [
       {
@@ -757,6 +752,7 @@
     let articles = [];
     let currentCategory = "Todas";
     let searchQuery = "";
+    let lastTriggerEl = null;
 
     const statusLine = document.getElementById("statusLine");
     const catsBar = document.getElementById("catsBar");
@@ -771,6 +767,52 @@
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalPanel = document.getElementById("modalPanel");
 
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeImageSrc(url) {
+      const clean = String(url || "").trim();
+      if (clean.startsWith("https://") || clean.startsWith("http://") || clean.startsWith("./")) {
+        return escapeHTML(clean);
+      }
+      return FALLBACK_IMAGE;
+    }
+
+    function applyImageFallbacks(root) {
+      root.querySelectorAll("img").forEach((img) => {
+        img.addEventListener("error", () => {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = "1";
+          img.src = FALLBACK_IMAGE;
+        });
+      });
+    }
+
+    function syncThemeButton() {
+      const isLight = document.body.classList.contains("light");
+      themeBtn.textContent = isLight ? "Modo oscuro" : "Modo claro";
+    }
+
+    function initSavedTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === "light") {
+          document.body.classList.add("light");
+        } else {
+          document.body.classList.remove("light");
+        }
+      } catch (e) {
+        // Ignorar si localStorage no está disponible
+      }
+      syncThemeButton();
+    }
+
     function countByCategory(cat) {
       if (cat === "Todas") return articles.length;
       return articles.filter((a) => a.category === cat).length;
@@ -783,7 +825,7 @@
         btn.type = "button";
         btn.className = "cat-btn" + (cat === currentCategory ? " active" : "");
         const total = countByCategory(cat);
-        btn.innerHTML = `<span>${cat}</span><span class="cat-count">${total}</span>`;
+        btn.innerHTML = `<span>${escapeHTML(cat)}</span><span class="cat-count">${total}</span>`;
         btn.addEventListener("click", () => {
           currentCategory = cat;
           renderCats();
@@ -793,9 +835,19 @@
       });
     }
 
+    function tokenizeQuery(term) {
+      return term
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s-]/gu, " ")
+        .split(/\s+/)
+        .map((w) => w.trim())
+        .filter((w) => w.length >= 2);
+    }
+
     function recommendCategories(term) {
-      const clean = term.trim().toLowerCase();
-      if (!clean) {
+      const cleanPhrase = term.trim().toLowerCase();
+      const tokens = tokenizeQuery(cleanPhrase);
+      if (!cleanPhrase || tokens.length === 0) {
         suggestionBar.classList.remove("visible");
         suggestionChips.innerHTML = "";
         return;
@@ -804,7 +856,9 @@
       const scored = KEYWORD_CATEGORY_MAP.map((group) => {
         let hits = 0;
         group.keywords.forEach((kw) => {
-          if (clean.includes(kw) || kw.includes(clean)) {
+          if (tokens.includes(kw)) {
+            hits += 2;
+          } else if (cleanPhrase.length >= 4 && cleanPhrase.includes(kw)) {
             hits += 1;
           }
         });
@@ -835,33 +889,45 @@
       suggestionBar.classList.add("visible");
     }
 
-    function openArticle(item) {
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+        lastTriggerEl.focus();
+      }
+      lastTriggerEl = null;
+    }
+
+    function openArticle(item, triggerEl) {
+      lastTriggerEl = triggerEl || document.activeElement;
+
       const plainHTML = item.plainLanguage
-        ? `<div class="info-card"><h3>En palabras sencillas</h3><p>${item.plainLanguage}</p></div>`
+        ? `<div class="info-card"><h3>En palabras sencillas</h3><p>${escapeHTML(item.plainLanguage)}</p></div>`
         : "";
+
       const pointsHTML = Array.isArray(item.keyPoints) && item.keyPoints.length
-        ? `<div class="info-card"><h3>Lo esencial en 3 puntos</h3><ul>${item.keyPoints.map((p) => `<li>${p}</li>`).join("")}</ul></div>`
+        ? `<div class="info-card"><h3>Lo esencial en 3 puntos</h3><ul>${item.keyPoints.map((p) => `<li>${escapeHTML(p)}</li>`).join("")}</ul></div>`
         : "";
+
       const tipHTML = item.dailyTip
-        ? `<div class="tip-card"><h3>Consejo práctico</h3><p>${item.dailyTip}</p></div>`
+        ? `<div class="tip-card"><h3>Consejo práctico</h3><p>${escapeHTML(item.dailyTip)}</p></div>`
         : "";
 
       modalPanel.innerHTML = `
-        <img src="${item.image}" alt="${item.title}" />
+        <img src="${safeImageSrc(item.image)}" alt="${escapeHTML(item.title)}" />
         <div class="modal-inner">
-          <span class="eyebrow">${item.category}</span>
-          <h2>${item.title}</h2>
-          <p style="font-size: 0.8rem; color: var(--muted);">Por ${item.author || "Sebastián Roque Vizcaino"} · ${item.date} · ${item.readTime || "3 min"}</p>
-          <p style="margin-top: 12px; color: var(--muted);">${item.summary}</p>
+          <span class="eyebrow">${escapeHTML(item.category)}${item.topic ? ` · ${escapeHTML(item.topic)}` : ""}</span>
+          <h2>${escapeHTML(item.title)}</h2>
+          <p style="font-size: 0.8rem; color: var(--muted);">Por ${escapeHTML(item.author || "Sebastián Roque Vizcaino")} · ${escapeHTML(item.date || "")} · ${escapeHTML(item.readTime || "3 min")}</p>
+          <p style="margin-top: 12px; color: var(--muted);">${escapeHTML(item.summary)}</p>
           ${plainHTML}
           ${pointsHTML}
           <div class="info-card">
             <h3>¿Qué pasó?</h3>
-            <p>${item.whatHappened || item.summary}</p>
+            <p>${escapeHTML(item.whatHappened || item.summary)}</p>
           </div>
           <div class="info-card">
             <h3>¿Por qué te importa?</h3>
-            <p>${item.whyItMatters || ""}</p>
+            <p>${escapeHTML(item.whyItMatters || "")}</p>
           </div>
           ${tipHTML}
           <div class="modal-foot">
@@ -870,17 +936,19 @@
         </div>
       `;
 
+      applyImageFallbacks(modalPanel);
       modalBackdrop.classList.add("open");
-      document.getElementById("closeModalBtn").addEventListener("click", () => {
-        modalBackdrop.classList.remove("open");
-      });
+      const closeBtn = document.getElementById("closeModalBtn");
+      closeBtn.addEventListener("click", closeModal);
+      closeBtn.focus();
     }
 
     function renderLayout() {
+      const needle = searchQuery.trim().toLowerCase();
       const filtered = articles.filter((item) => {
         const matchCat = currentCategory === "Todas" || item.category === currentCategory;
-        const text = `${item.title} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
-        return matchCat && text.includes(searchQuery.toLowerCase());
+        const text = `${item.title} ${item.topic || ""} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
+        return matchCat && (!needle || text.includes(needle));
       });
 
       heroContainer.innerHTML = "";
@@ -896,18 +964,19 @@
 
       heroContainer.innerHTML = `
         <article class="hero-showcase">
-          <img src="${lead.image}" alt="${lead.title}" />
+          <img src="${safeImageSrc(lead.image)}" alt="${escapeHTML(lead.title)}" />
           <div class="hero-gradient"></div>
           <div class="hero-copy">
-            <span class="eyebrow">Nota destacada · ${lead.category}</span>
-            <h1>${lead.title}</h1>
-            <p>${lead.summary}</p>
+            <span class="eyebrow">Nota destacada · ${escapeHTML(lead.category)}${lead.topic ? ` · ${escapeHTML(lead.topic)}` : ""}</span>
+            <h1>${escapeHTML(lead.title)}</h1>
+            <p>${escapeHTML(lead.summary)}</p>
             <button type="button" class="btn-pill" id="heroBtn">Leer nota completa</button>
           </div>
-          <div class="hero-foot">${lead.date} · Lectura de ${lead.readTime || "4 min"} · Explicado fácil</div>
+          <div class="hero-foot">${escapeHTML(lead.date || "")} · Lectura de ${escapeHTML(lead.readTime || "4 min")} · Explicado fácil</div>
         </article>
       `;
-      document.getElementById("heroBtn").addEventListener("click", () => openArticle(lead));
+      applyImageFallbacks(heroContainer);
+      document.getElementById("heroBtn").addEventListener("click", (e) => openArticle(lead, e.currentTarget));
 
       if (second) {
         const grid = document.createElement("div");
@@ -915,17 +984,24 @@
 
         const wideCard = document.createElement("article");
         wideCard.className = "bento-card bento-wide";
+        wideCard.tabIndex = 0;
         wideCard.innerHTML = `
-          <img src="${second.image}" alt="${second.title}" />
+          <img src="${safeImageSrc(second.image)}" alt="${escapeHTML(second.title)}" />
           <div class="bento-shade"></div>
           <div class="bento-content">
-            <span class="eyebrow">${second.category}</span>
-            <h2>${second.title}</h2>
-            <p>${second.summary}</p>
-            <div class="bento-meta">${second.date} · ${second.readTime || "4 min"}</div>
+            <span class="eyebrow">${escapeHTML(second.category)}${second.topic ? ` · ${escapeHTML(second.topic)}` : ""}</span>
+            <h2>${escapeHTML(second.title)}</h2>
+            <p>${escapeHTML(second.summary)}</p>
+            <div class="bento-meta">${escapeHTML(second.date || "")} · ${escapeHTML(second.readTime || "4 min")}</div>
           </div>
         `;
-        wideCard.addEventListener("click", () => openArticle(second));
+        wideCard.addEventListener("click", (e) => openArticle(second, e.currentTarget));
+        wideCard.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openArticle(second, wideCard);
+          }
+        });
         grid.appendChild(wideCard);
 
         const introCard = document.createElement("div");
@@ -940,26 +1016,34 @@
             <button type="button" class="btn-pill" id="introLeadBtn">Explorar portada</button>
           </div>
         `;
-        introCard.querySelector("#introLeadBtn").addEventListener("click", () => openArticle(lead));
+        introCard.querySelector("#introLeadBtn").addEventListener("click", (e) => openArticle(lead, e.currentTarget));
         grid.appendChild(introCard);
 
         const subItems = [third, ...extra].filter(Boolean);
         subItems.slice(0, 2).forEach((item) => {
           const card = document.createElement("article");
           card.className = "bento-card";
+          card.tabIndex = 0;
           card.innerHTML = `
-            <img src="${item.image}" alt="${item.title}" />
+            <img src="${safeImageSrc(item.image)}" alt="${escapeHTML(item.title)}" />
             <div class="bento-shade"></div>
             <div class="bento-content">
-              <span class="eyebrow">${item.category}</span>
-              <h2>${item.title}</h2>
-              <div class="bento-meta">${item.date} · ${item.readTime || "3 min"}</div>
+              <span class="eyebrow">${escapeHTML(item.category)}${item.topic ? ` · ${escapeHTML(item.topic)}` : ""}</span>
+              <h2>${escapeHTML(item.title)}</h2>
+              <div class="bento-meta">${escapeHTML(item.date || "")} · ${escapeHTML(item.readTime || "3 min")}</div>
             </div>
           `;
-          card.addEventListener("click", () => openArticle(item));
+          card.addEventListener("click", (e) => openArticle(item, e.currentTarget));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openArticle(item, card);
+            }
+          });
           grid.appendChild(card);
         });
 
+        applyImageFallbacks(grid);
         bentoContainer.appendChild(grid);
       }
 
@@ -968,16 +1052,16 @@
       spotlightContainer.innerHTML = `
         <article class="spotlight-box">
           <div class="spotlight-media">
-            <img src="${spotlightItem.image}" alt="${spotlightItem.title}" />
+            <img src="${safeImageSrc(spotlightItem.image)}" alt="${escapeHTML(spotlightItem.title)}" />
           </div>
           <div class="spotlight-body">
-            <span class="eyebrow">Guía rápida · ${spotlightItem.category}</span>
-            <h2>${spotlightItem.title}</h2>
-            <p>${spotlightItem.plainLanguage || spotlightItem.summary}</p>
+            <span class="eyebrow">Guía rápida · ${escapeHTML(spotlightItem.category)}</span>
+            <h2>${escapeHTML(spotlightItem.title)}</h2>
+            <p>${escapeHTML(spotlightItem.plainLanguage || spotlightItem.summary)}</p>
             <div class="stats-strip">
               <div class="stat-item">
                 <span>Lectura</span>
-                <strong>${spotlightItem.readTime || "3 MIN"}</strong>
+                <strong>${escapeHTML(spotlightItem.readTime || "3 MIN")}</strong>
               </div>
               <div class="stat-item">
                 <span>Claves</span>
@@ -988,7 +1072,8 @@
           </div>
         </article>
       `;
-      document.getElementById("spotlightBtn").addEventListener("click", () => openArticle(spotlightItem));
+      applyImageFallbacks(spotlightContainer);
+      document.getElementById("spotlightBtn").addEventListener("click", (e) => openArticle(spotlightItem, e.currentTarget));
     }
 
     async function loadNews() {
@@ -998,7 +1083,8 @@
         if (!res.ok) throw new Error("Error cargando noticias.json");
         const data = await res.json();
         articles = Array.isArray(data) ? data : [];
-        statusLine.textContent = "Edición diaria activa · Por Sebastián Roque Vizcaino";
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        statusLine.textContent = `Edición activa (${now}) · Por Sebastián Roque Vizcaino`;
         renderCats();
         renderLayout();
       } catch (err) {
@@ -1017,15 +1103,28 @@
 
     themeBtn.addEventListener("click", () => {
       document.body.classList.toggle("light");
-      themeBtn.textContent = document.body.classList.contains("light") ? "Modo oscuro" : "Modo claro";
+      const mode = document.body.classList.contains("light") ? "light" : "dark";
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, mode);
+      } catch (e) {
+        // Ignorar si localStorage no está disponible
+      }
+      syncThemeButton();
     });
 
     modalBackdrop.addEventListener("click", (e) => {
       if (e.target === modalBackdrop) {
-        modalBackdrop.classList.remove("open");
+        closeModal();
       }
     });
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalBackdrop.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    initSavedTheme();
     renderCats();
     loadNews();
   </script>
