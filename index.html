@@ -298,7 +298,7 @@
     }
 
     main {
-      padding: 24px 0 60px;
+      padding: 24px 0 56px;
     }
 
     .hero-showcase {
@@ -500,6 +500,7 @@
       overflow: hidden;
       display: grid;
       grid-template-columns: 1fr;
+      margin-bottom: 24px;
     }
 
     @media (min-width: 760px) {
@@ -564,6 +565,103 @@
     .stat-item strong {
       font-size: 1.25rem;
       font-weight: 700;
+    }
+
+    /* Archivo adicional limpio cuando hay más notas */
+    .more-section {
+      margin-bottom: 24px;
+    }
+
+    .more-heading {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .more-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .more-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .more-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .more-item:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .more-item h3 {
+      font-size: 1.02rem;
+      line-height: 1.32;
+      margin: 4px 0;
+    }
+
+    .more-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Bloque minimalista "De qué va / Quiénes somos" */
+    .about-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 760px) {
+      .about-strip {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 28px 30px;
+      }
+    }
+
+    .about-strip h2 {
+      font-size: 1.15rem;
+      letter-spacing: -0.015em;
+      margin: 4px 0 8px;
+    }
+
+    .about-strip p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .about-divider {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .about-divider {
+        border-top: none;
+        border-left: 1px solid var(--line);
+        padding-top: 0;
+        padding-left: 26px;
+      }
     }
 
     .modal-backdrop {
@@ -659,13 +757,14 @@
       padding: 36px 20px;
       text-align: center;
       color: var(--muted);
+      margin-bottom: 24px;
     }
 
     footer {
       border-top: 1px solid var(--line);
-      padding: 28px 0 40px;
+      padding: 26px 0 38px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
   </style>
@@ -704,6 +803,20 @@
     <section id="heroContainer"></section>
     <section id="bentoContainer"></section>
     <section id="spotlightContainer"></section>
+    <section id="moreContainer" class="more-section"></section>
+
+    <section class="about-strip" aria-label="De qué va y quiénes somos">
+      <div>
+        <span class="eyebrow">De qué va</span>
+        <h2>Tecnología sin enredos</h2>
+        <p>Un espacio diario para entender cómo funcionan los autos modernos, celulares, redes Wi-Fi, herramientas de IA y seguridad digital con ejemplos claros y consejos útiles.</p>
+      </div>
+      <div class="about-divider">
+        <span class="eyebrow">Quiénes somos</span>
+        <h2>Curaduría directa</h2>
+        <p>Proyecto editorial y técnico impulsado por Sebastián Roque Vizcaino, enfocado en explicar lo importante con claridad y sin saturar al lector.</p>
+      </div>
+    </section>
   </main>
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
@@ -736,7 +849,7 @@
         keywords: [
           "ia", "inteligencia artificial", "asistente", "software", "app", "apps", "aplicacion", "aplicación",
           "aplicaciones", "actualizacion", "actualización", "actualizaciones", "sistema", "espacio",
-          "almacenamiento", "escribir", "buscar", "organizar", "programa"
+          "almacenamiento", "escribir", "buscar", "organizar", "programa", "cerrar", "mito"
         ]
       },
       {
@@ -744,7 +857,8 @@
         keywords: [
           "seguridad", "ciberseguridad", "contrasena", "contraseña", "contraseñas", "clave",
           "permiso", "permisos", "privacidad", "enlace", "enlaces", "engano", "engaño", "estafa",
-          "fraude", "respaldo", "respaldos", "copia", "cuenta", "cuentas", "doble factor", "verificacion", "verificación"
+          "fraude", "respaldo", "respaldos", "copia", "cuenta", "cuentas", "doble factor",
+          "verificacion", "verificación", "incognito", "incógnito"
         ]
       }
     ];
@@ -761,6 +875,7 @@
     const heroContainer = document.getElementById("heroContainer");
     const bentoContainer = document.getElementById("bentoContainer");
     const spotlightContainer = document.getElementById("spotlightContainer");
+    const moreContainer = document.getElementById("moreContainer");
     const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
     const themeBtn = document.getElementById("themeBtn");
@@ -922,12 +1037,9 @@
           ${plainHTML}
           ${pointsHTML}
           <div class="info-card">
-            <h3>¿Qué pasó?</h3>
+            <h3>Qué pasó y por qué importa</h3>
             <p>${escapeHTML(item.whatHappened || item.summary)}</p>
-          </div>
-          <div class="info-card">
-            <h3>¿Por qué te importa?</h3>
-            <p>${escapeHTML(item.whyItMatters || "")}</p>
+            ${item.whyItMatters ? `<p style="margin-top: 8px;">${escapeHTML(item.whyItMatters)}</p>` : ""}
           </div>
           ${tipHTML}
           <div class="modal-foot">
@@ -954,13 +1066,14 @@
       heroContainer.innerHTML = "";
       bentoContainer.innerHTML = "";
       spotlightContainer.innerHTML = "";
+      moreContainer.innerHTML = "";
 
       if (filtered.length === 0) {
         heroContainer.innerHTML = `<div class="empty-state">No hay noticias que coincidan con tu búsqueda o categoría actual.</div>`;
         return;
       }
 
-      const [lead, second, third, ...extra] = filtered;
+      const [lead, second, third, fourth, fifth, ...remaining] = filtered;
 
       heroContainer.innerHTML = `
         <article class="hero-showcase">
@@ -1008,9 +1121,9 @@
         introCard.className = "bento-intro";
         introCard.innerHTML = `
           <div>
-            <span class="eyebrow">Edición diaria</span>
+            <span class="eyebrow">Enfoque claro</span>
             <h3>Lo esencial de hoy</h3>
-            <p style="margin-top: 8px;">Notas explicadas paso a paso y sin tecnicismos difíciles para entender cómo funciona la tecnología actual.</p>
+            <p style="margin-top: 8px;">Autos, celulares, redes, IA y seguridad explicados sin tecnicismos para entender qué cambia en tu día a día.</p>
           </div>
           <div>
             <button type="button" class="btn-pill" id="introLeadBtn">Explorar portada</button>
@@ -1019,8 +1132,7 @@
         introCard.querySelector("#introLeadBtn").addEventListener("click", (e) => openArticle(lead, e.currentTarget));
         grid.appendChild(introCard);
 
-        const subItems = [third, ...extra].filter(Boolean);
-        subItems.slice(0, 2).forEach((item) => {
+        [third, fourth].filter(Boolean).forEach((item) => {
           const card = document.createElement("article");
           card.className = "bento-card";
           card.tabIndex = 0;
@@ -1047,7 +1159,7 @@
         bentoContainer.appendChild(grid);
       }
 
-      const spotlightItem = third || lead;
+      const spotlightItem = fifth || third || lead;
       const pointsCount = Array.isArray(spotlightItem.keyPoints) ? spotlightItem.keyPoints.length : 3;
       spotlightContainer.innerHTML = `
         <article class="spotlight-box">
@@ -1074,6 +1186,33 @@
       `;
       applyImageFallbacks(spotlightContainer);
       document.getElementById("spotlightBtn").addEventListener("click", (e) => openArticle(spotlightItem, e.currentTarget));
+
+      const extraList = [fifth && spotlightItem !== fifth ? fifth : null, ...remaining].filter(Boolean);
+      if (extraList.length > 0) {
+        moreContainer.innerHTML = `<div class="more-heading">Más notas de la edición</div><div class="more-grid" id="moreGrid"></div>`;
+        const moreGrid = document.getElementById("moreGrid");
+        extraList.forEach((item) => {
+          const box = document.createElement("article");
+          box.className = "more-item";
+          box.tabIndex = 0;
+          box.innerHTML = `
+            <div>
+              <span class="eyebrow">${escapeHTML(item.category)}${item.topic ? ` · ${escapeHTML(item.topic)}` : ""}</span>
+              <h3>${escapeHTML(item.title)}</h3>
+              <p>${escapeHTML(item.summary)}</p>
+            </div>
+            <div class="bento-meta">${escapeHTML(item.date || "")} · ${escapeHTML(item.readTime || "3 min")}</div>
+          `;
+          box.addEventListener("click", (e) => openArticle(item, e.currentTarget));
+          box.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openArticle(item, box);
+            }
+          });
+          moreGrid.appendChild(box);
+        });
+      }
     }
 
     async function loadNews() {
