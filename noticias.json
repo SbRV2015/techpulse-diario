@@ -1,59 +1,78 @@
 [
   {
     "id": 1,
-    "title": "Memorias y discos más rápidos hacen que las funciones de IA respondan mejor en casa y oficina",
+    "title": "Por qué el Wi-Fi y el router de casa o la oficina a veces fallan aunque tengas buen internet",
     "category": "Hardware y Redes",
     "date": "2026-12-14",
     "readTime": "4 min",
     "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Las nuevas piezas internas de las computadoras mueven datos a mayor velocidad para que las herramientas inteligentes funcionen más fluidas sin depender tanto del internet.",
-    "whatHappened": "Las marcas que fabrican los componentes internos de las computadoras y equipos compactos presentaron memorias y unidades de almacenamiento más rápidas y eficientes. Piénsalo como ampliar los carriles de una avenida: si la información viaja más rápido entre el almacenamiento y el procesador, el equipo tarda menos en abrir archivos grandes o ejecutar funciones de inteligencia artificial.",
-    "whyItMatters": "Cuando un equipo responde más rápido y consume menos energía, todo se siente más ágil en el día a día y se reduce la necesidad de enviar todo a servidores externos. Para quien aprende o usa la tecnología a diario, significa menos esperas, menos calentamiento y mayor privacidad al trabajar con sus propios archivos.",
-    "plainLanguage": "Memoria y almacenamiento trabajan juntos: la memoria es como tu escritorio donde tienes abiertas las cosas que estás usando hoy, y el almacenamiento es el archivero donde guardas todo.",
-    "dailyTip": "Si notas tu computadora lenta, revisa primero si tiene espacio libre en el disco y si sus actualizaciones del sistema están al día antes de pensar en cambiar de equipo.",
+    "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80",
+    "summary": "La ubicación del router, las paredes y la cantidad de dispositivos conectados influyen tanto en la señal como el plan contratado.",
+    "whatHappened": "Muchos problemas de conexión lenta o cortes momentáneos ocurren en la red local antes de llegar a internet: routers encerrados, colocados en el suelo o lejos del área de uso, interferencias entre bandas de frecuencia o demasiados celulares, televisores y equipos compitiendo al mismo tiempo. Entender cómo viaja la señal ayuda a resolver fallos comunes sin complicarse.",
+    "whyItMatters": "De nada sirve pagar buena velocidad si la señal se pierde a mitad de camino o se satura cuando todos se conectan. Mejorar el acomodo y el orden de la red hace que videollamadas, videos y descargas sean mucho más estables.",
+    "plainLanguage": "El internet es la carretera que llega a tu casa, y el Wi-Fi es cómo se reparte el tránsito dentro de ella: si el distribuidor está escondido o saturado, el tráfico se atora.",
+    "dailyTip": "Coloca el router en un lugar alto, ventilado y centrado en el espacio donde más usas tus equipos, lejos de muros gruesos o zonas encerradas.",
     "keyPoints": [
-      "Componentes más rápidos reducen las pausas al usar herramientas pesadas.",
-      "Mejor aprovechamiento de energía en equipos compactos y de escritorio.",
-      "Menos dependencia de la conexión a internet para tareas locales."
+      "La ubicación del router afecta directamente el alcance y la estabilidad de la señal.",
+      "Varios dispositivos activos al mismo tiempo comparten el mismo ancho de banda local.",
+      "Reiniciar el equipo de red con orden suele resolver bloqueos temporales."
     ]
   },
   {
     "id": 2,
-    "title": "Cómo proteger mejor tus cuentas y dispositivos conectados ante engaños digitales",
-    "category": "Ciberseguridad",
+    "title": "Cómo la inteligencia artificial cotidiana está cambiando la forma de buscar, escribir y organizarse",
+    "category": "IA y Software",
     "date": "2026-12-14",
     "readTime": "4 min",
     "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Usar contraseñas distintas, doble confirmación y separar dispositivos ayuda a evitar que un descuido en una cuenta o aparato afecte todo lo demás.",
-    "whatHappened": "Los expertos en seguridad digital insisten en reforzar las barreras básicas: no repetir la misma contraseña en varios servicios, activar la verificación en dos pasos y mantener separados los dispositivos de la casa u oficina. Muchos problemas no ocurren por trucos de película, sino por enlaces engañosos, contraseñas repetidas o equipos sin actualizar.",
-    "whyItMatters": "Hoy casi todo pasa por una cuenta: correo, redes sociales, banca, fotos y documentos. Si alguien entra a una sola cuenta o a un dispositivo descuidado, puede intentar acceder a lo demás; aplicar hábitos sencillos corta ese camino desde el principio.",
-    "plainLanguage": "La verificación en dos pasos es como tener una cerradura normal y además un segundo candado que solo tú puedes abrir desde tu teléfono.",
-    "dailyTip": "Activa la verificación en dos pasos en tu correo principal y evita repetir la misma contraseña en cuentas importantes.",
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Los asistentes y herramientas inteligentes ya ayudan a resumir información, redactar borradores y ordenar ideas, aunque conviene revisar siempre el resultado.",
+    "whatHappened": "Las funciones de inteligencia artificial se han integrado en navegadores, correos, documentos y aplicaciones del día a día para resumir textos largos, proponer estructuras, traducir o responder dudas rápidas. Son herramientas de apoyo que aceleran tareas repetitivas cuando se les da una instrucción clara.",
+    "whyItMatters": "Saber pedir bien y verificar lo que responde una herramienta inteligente ahorra tiempo valioso en el estudio, el trabajo o los proyectos personales. Al mismo tiempo, revisar los datos evita confiar a ciegas en respuestas incompletas o imprecisas.",
+    "plainLanguage": "Una herramienta de IA es como un asistente rápido que redacta borradores y busca patrones en segundos, pero tú sigues siendo quien revisa y decide.",
+    "dailyTip": "Pide explicaciones paso a paso o con ejemplos sencillos cuando aprendas un tema nuevo, y comprueba siempre los datos importantes.",
     "keyPoints": [
-      "No repetir contraseñas evita que un fallo en un sitio afecte a los demás.",
-      "La verificación en dos pasos frena accesos incluso si adivinan tu clave.",
-      "Tener respaldos de tus fotos y archivos importantes te protege ante cualquier imprevisto."
+      "La IA acelera borradores, resúmenes y organización de ideas en apps cotidianas.",
+      "Una pregunta clara y con contexto produce respuestas mucho más útiles.",
+      "Revisar el resultado final sigue siendo indispensable para evitar errores."
     ]
   },
   {
     "id": 3,
-    "title": "Por qué las páginas ligeras y automáticas son ideales para publicar contenido todos los días",
+    "title": "Cuidar batería, espacio y permisos: lo esencial para que tu celular rinda mejor cada día",
+    "category": "Ciberseguridad",
+    "date": "2026-12-14",
+    "readTime": "4 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Evitar el calor al cargar, liberar almacenamiento y controlar permisos de apps mantiene el teléfono más ágil y protege tu información.",
+    "whatHappened": "En el uso diario de cualquier teléfono móvil, el desgaste de la batería por calor o carga continua, la saturación de memoria por videos y archivos temporales, y los permisos excesivos de aplicaciones son tres de los motivos más frecuentes de fallos o molestias. Pequeños ajustes preventivos resuelven gran parte de estos escenarios.",
+    "whyItMatters": "El celular concentra comunicación, fotos, cuentas y acceso a servicios básicos. Mantenerlo limpio, actualizado y con permisos bajo control evita lentitud, sustos por falta de espacio y riesgos innecesarios en tus cuentas.",
+    "plainLanguage": "Cuidar tu teléfono es como cuidar tu mochila diaria: si llevas peso muerto, dejas las llaves sueltas y la expones al sol, todo cuesta más trabajo.",
+    "dailyTip": "Revisa periódicamente qué apps tienen permiso de ubicación o cámara y respalda tus fotos importantes para liberar espacio sin miedo.",
+    "keyPoints": [
+      "El exceso de calor y el almacenamiento casi lleno afectan el rendimiento del equipo.",
+      "Limitar permisos innecesarios protege tu privacidad en el uso cotidiano.",
+      "Los respaldos regulares evitan perder fotos y archivos ante cualquier falla."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Por qué las actualizaciones del sistema y las copias de respaldo son tu mejor seguro tecnológico",
     "category": "IA y Software",
     "date": "2026-12-14",
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Crear sitios sencillos que cargan rápido y actualizan su información de forma ordenada permite publicar con constancia sin complicarse con sistemas pesados.",
-    "whatHappened": "Cada vez más proyectos informativos y blogs optan por páginas web ligeras que leen su contenido desde un archivo ordenado de datos y pueden actualizarse de forma programada. En lugar de depender de paneles complicados o servidores pesados, todo queda limpio, rápido de abrir en el celular y fácil de revisar.",
-    "whyItMatters": "Para quien lee desde el teléfono con datos móviles o con señal variable, una página ligera abre casi al instante y gasta menos datos. Para quien publica, permite mantener información fresca cada día sin perder tiempo peleando con herramientas complejas.",
-    "plainLanguage": "Un sitio estático es como una revista impresa bien armada que se actualiza reemplazando las hojas nuevas de forma ordenada.",
-    "dailyTip": "Al leer artículos técnicos, busca siempre explicaciones que respondan qué pasó, por qué te afecta y qué puedes hacer con esa información.",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Instalar parches pendientes y mantener respaldos al día reduce fallos conocidos y te salva ante pérdidas accidentales de información.",
+    "whatHappened": "Los sistemas operativos y programas liberan actualizaciones frecuentes para corregir errores de funcionamiento, mejorar compatibilidad y tapar fallos de seguridad descubiertos. A la par, contar con respaldos automáticos o periódicos garantiza recuperar archivos si un equipo se daña, se pierde o sufre un problema grave.",
+    "whyItMatters": "Posponer actualizaciones durante meses deja expuestos equipos y aplicaciones a fallos ya corregidos, y no tener respaldo convierte cualquier accidente en una pérdida definitiva. Ambos hábitos son simples y dan mucha tranquilidad.",
+    "plainLanguage": "Actualizar es cambiar las piezas gastadas a tiempo, y respaldar es tener una copia de seguridad de lo que no quieres perder.",
+    "dailyTip": "Haz una copia de seguridad de tus archivos clave y deja que el sistema instale sus actualizaciones cuando no estés usando el equipo.",
     "keyPoints": [
-      "Las páginas ligeras cargan más rápido y consumen menos datos en el celular.",
-      "Separar el diseño del contenido hace más ordenado actualizar la información.",
-      "La constancia y la claridad valen más que los tecnicismos difíciles."
+      "Las actualizaciones corrigen fallos de estabilidad y cierran huecos de seguridad.",
+      "Tener un respaldo evita perder documentos o recuerdos por un fallo de hardware.",
+      "Dedicar unos minutos a estos hábitos ahorra horas de recuperación después."
     ]
   }
 ]
