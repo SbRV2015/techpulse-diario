@@ -31,28 +31,28 @@
 
   <style>
     :root {
-      --bg: #f8f9fa;
-      --surface: #ffffff;
-      --surface-soft: #f1f3f5;
-      --ink: #14181f;
-      --muted: #5c6675;
-      --line: #e6e9ee;
-      --pill-active-bg: #14181f;
-      --pill-active-fg: #ffffff;
-      --tip-bg: #f3f8f5;
-      --tip-line: #2e7d5b;
+      --bg: #f6f7f8;
+      --paper: #ffffff;
+      --tint: #eef3f6;
+      --ink: #172026;
+      --muted: #5b6770;
+      --line: #e2e7eb;
+      --pill-bg: #1d2b36;
+      --pill-fg: #ffffff;
+      --tip-bg: #f1f7f4;
+      --tip-line: #2d7a59;
     }
 
     body.dark {
-      --bg: #0f1217;
-      --surface: #161b22;
-      --surface-soft: #1e2530;
-      --ink: #f1f5f9;
-      --muted: #94a3b8;
-      --line: #27303f;
-      --pill-active-bg: #f1f5f9;
-      --pill-active-fg: #0f1217;
-      --tip-bg: rgba(46, 125, 91, 0.14);
+      --bg: #0e1216;
+      --paper: #151b21;
+      --tint: #1b232c;
+      --ink: #eef2f6;
+      --muted: #9aa7b4;
+      --line: #26303b;
+      --pill-bg: #e2e8f0;
+      --pill-fg: #0e1216;
+      --tip-bg: rgba(45, 122, 89, 0.16);
       --tip-line: #4ade80;
     }
 
@@ -70,39 +70,39 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .wrap {
-      max-width: 1020px;
+    .container {
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
+    /* Barra superior limpia */
     header {
-      background: var(--surface);
+      background: var(--paper);
       border-bottom: 1px solid var(--line);
     }
 
-    .topbar {
+    .header-main {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 22px 0 16px;
+      gap: 14px;
+      padding: 18px 0 12px;
     }
 
-    .brand-title {
-      font-size: 1.5rem;
+    .brand-name {
+      font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
 
-    .brand-sub {
-      font-size: 0.86rem;
+    .brand-tag {
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 2px;
     }
 
-    .tools {
+    .actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -111,209 +111,221 @@
     }
 
     @media (min-width: 720px) {
-      .tools {
+      .actions {
         width: auto;
       }
     }
 
-    .search-box {
+    .search-input {
       flex: 1;
-      min-width: 180px;
-      padding: 9px 14px;
+      min-width: 170px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--surface-soft);
+      background: var(--bg);
       color: var(--ink);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       outline: none;
-    }
-
-    .search-box:focus {
-      border-color: var(--ink);
     }
 
     .btn {
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--paper);
       color: var(--ink);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--ink);
-    }
-
-    .btn-dark {
-      background: var(--pill-active-bg);
-      color: var(--pill-active-fg);
-      border-color: var(--pill-active-bg);
-    }
-
-    .nav-cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 6px 0 18px;
-      scrollbar-width: none;
-    }
-
-    .nav-cats::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-btn {
-      white-space: nowrap;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 14px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .cat-btn.active {
-      background: var(--pill-active-bg);
-      color: var(--pill-active-fg);
-      border-color: var(--pill-active-bg);
+    .btn:hover {
+      border-color: var(--ink);
+    }
+
+    .btn-solid {
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      border-color: var(--pill-bg);
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 0 16px;
+      scrollbar-width: none;
+    }
+
+    .cats::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat {
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat.active {
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      border-color: var(--pill-bg);
     }
 
     main {
-      padding: 28px 0 56px;
+      padding: 24px 0 52px;
     }
 
-    /* Bloque principal estilo editorial limpio */
-    .lead-story {
-      background: var(--surface);
+    /* Portada tipo banner panorámico como la imagen */
+    .hero-banner {
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border: 1px solid var(--line);
+    }
+
+    .hero-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      margin: 24px 16px;
+      padding: 28px 24px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #172026;
+    }
+
+    body.dark .hero-overlay {
+      background: rgba(14, 18, 22, 0.88);
+      color: #eef2f6;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .hero-overlay h1 {
+      font-size: 1.55rem;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-overlay p {
+      font-size: 0.92rem;
+      opacity: 0.9;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      font-size: 0.78rem;
+      opacity: 0.78;
+      margin-bottom: 16px;
+    }
+
+    /* Bloques alternados 50/50 como el cuerpo de la imagen */
+    .split-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .split-row {
+      background: var(--paper);
       border: 1px solid var(--line);
       display: grid;
       grid-template-columns: 1fr;
-      margin-bottom: 28px;
     }
 
-    @media (min-width: 780px) {
-      .lead-story {
-        grid-template-columns: 1.05fr 1fr;
+    @media (min-width: 720px) {
+      .split-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .split-row.reverse .split-media {
+        order: 2;
+      }
+
+      .split-row.reverse .split-copy {
+        order: 1;
       }
     }
 
-    .lead-story img {
-      width: 100%;
-      height: 250px;
-      object-fit: cover;
-      display: block;
-    }
-
-    @media (min-width: 780px) {
-      .lead-story img {
-        height: 100%;
-        min-height: 330px;
-      }
-    }
-
-    .lead-body {
-      padding: 28px 24px;
+    .split-copy {
+      padding: 32px 24px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
+      align-items: flex-start;
+      gap: 12px;
     }
 
-    @media (min-width: 780px) {
-      .lead-body {
-        padding: 36px 34px;
+    @media (min-width: 720px) {
+      .split-copy {
+        padding: 40px 36px;
       }
     }
 
-    .tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .split-copy h2 {
+      font-size: 1.28rem;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+    .split-copy p {
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
-    .lead-body h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-
-    .excerpt {
+    .row-meta {
+      font-size: 0.78rem;
       color: var(--muted);
-      font-size: 0.94rem;
     }
 
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding-top: 6px;
+    .split-media {
+      background: var(--tint);
+      min-height: 230px;
     }
 
-    /* Grid esencial de notas */
-    .stories-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 680px) {
-      .stories-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 960px) {
-      .stories-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .story-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .story-card img {
+    .split-media img {
       width: 100%;
-      height: 190px;
+      height: 100%;
+      min-height: 230px;
+      max-height: 360px;
       object-fit: cover;
       display: block;
     }
 
-    .story-content {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 14px;
-    }
-
-    .story-content h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1.32;
-      margin: 6px 0 8px;
-    }
-
-    /* Ventana de lectura detallada */
-    .modal-bg {
+    /* Modal de lectura */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 18, 23, 0.65);
+      background: rgba(14, 18, 22, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -321,55 +333,55 @@
       z-index: 50;
     }
 
-    .modal-bg.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-box {
-      background: var(--surface);
+    .modal-card {
+      background: var(--paper);
       color: var(--ink);
       border: 1px solid var(--line);
-      max-width: 700px;
+      max-width: 680px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
     }
 
-    .modal-box img {
+    .modal-card img {
       width: 100%;
-      max-height: 270px;
+      max-height: 260px;
       object-fit: cover;
       display: block;
     }
 
-    .modal-inner {
+    .modal-body {
       padding: 24px;
     }
 
-    .modal-inner h2 {
-      font-size: 1.42rem;
+    .modal-body h2 {
+      font-size: 1.38rem;
       line-height: 1.28;
-      margin: 8px 0 10px;
+      margin: 6px 0 10px;
     }
 
-    .section-box {
+    .box {
       margin-top: 14px;
       padding: 14px 16px;
-      background: var(--surface-soft);
+      background: var(--tint);
     }
 
-    .section-box h4 {
-      font-size: 0.86rem;
+    .box h3 {
+      font-size: 0.85rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
 
-    .section-box ul {
+    .box ul {
       padding-left: 18px;
       font-size: 0.9rem;
     }
 
-    .section-box li {
+    .box li {
       margin-bottom: 4px;
     }
 
@@ -380,246 +392,261 @@
       border-left: 3px solid var(--tip-line);
     }
 
-    .tip-box h4 {
-      font-size: 0.86rem;
+    .tip-box h3 {
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--tip-line);
       margin-bottom: 6px;
     }
 
-    .modal-footer {
+    .modal-end {
       display: flex;
       justify-content: flex-end;
       margin-top: 20px;
     }
 
-    .empty {
-      background: var(--surface);
+    .empty-box {
+      background: var(--paper);
       border: 1px solid var(--line);
       padding: 36px 20px;
       text-align: center;
       color: var(--muted);
-      grid-column: 1 / -1;
     }
 
+    /* Pie de página estructurado como la imagen */
     footer {
-      background: var(--surface);
+      background: var(--paper);
       border-top: 1px solid var(--line);
-      padding: 24px 0;
-      text-align: center;
+      padding: 36px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
       font-size: 0.84rem;
       color: var(--muted);
+    }
+
+    @media (min-width: 720px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+    }
+
+    .footer-grid h4 {
+      color: var(--ink);
+      font-size: 0.86rem;
+      margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap">
-      <div class="topbar">
+    <div class="container">
+      <div class="header-main">
         <div>
-          <div class="brand-title">TechPulse Diario</div>
-          <p class="brand-sub" id="statusLabel">Cargando edición diaria · Por Sebastián Roque Vizcaino</p>
+          <div class="brand-name">TechPulse Diario</div>
+          <p class="brand-tag" id="statusText">Cargando edición diaria · Por Sebastián Roque Vizcaino</p>
         </div>
-        <div class="tools">
-          <input type="search" class="search-box" id="searchInput" placeholder="Buscar tema..." aria-label="Buscar tema" />
+        <div class="actions">
+          <input type="search" class="search-input" id="searchInput" placeholder="Buscar tema..." aria-label="Buscar tema" />
           <button type="button" class="btn" id="refreshBtn">Actualizar</button>
           <button type="button" class="btn" id="themeBtn">Modo oscuro</button>
         </div>
       </div>
-      <nav class="nav-cats" id="catBar" aria-label="Categorías"></nav>
+      <nav class="cats" id="catBar" aria-label="Categorías"></nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section id="leadArea"></section>
-    <section class="stories-grid" id="gridArea"></section>
+  <main class="container">
+    <section id="heroArea"></section>
+    <section class="split-list" id="listArea"></section>
   </main>
 
-  <div class="modal-bg" id="readerModal" role="dialog" aria-modal="true">
-    <article class="modal-box" id="readerContent"></article>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <article class="modal-card" id="modalCard"></article>
   </div>
 
   <footer>
-    <div class="wrap">
-      <p>TechPulse Diario · Tecnología explicada fácil por Sebastián Roque Vizcaino</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>TechPulse Diario</h4>
+          <p>Tecnología explicada de forma clara y cotidiana para quien empieza o quiere aprender sin tecnicismos.</p>
+        </div>
+        <div>
+          <h4>Secciones</h4>
+          <p>IA y Software · Hardware y Redes · Ciberseguridad</p>
+        </div>
+        <div>
+          <h4>Autoría</h4>
+          <p>Curaduría y redacción por Sebastián Roque Vizcaino.</p>
+        </div>
+      </div>
     </div>
   </footer>
 
   <script>
     const CATEGORIES = ["Todas", "IA y Software", "Hardware y Redes", "Ciberseguridad"];
     let articles = [];
-    let currentCat = "Todas";
-    let queryText = "";
+    let selectedCat = "Todas";
+    let searchTerm = "";
 
-    const statusLabel = document.getElementById("statusLabel");
+    const statusText = document.getElementById("statusText");
     const catBar = document.getElementById("catBar");
-    const leadArea = document.getElementById("leadArea");
-    const gridArea = document.getElementById("gridArea");
+    const heroArea = document.getElementById("heroArea");
+    const listArea = document.getElementById("listArea");
     const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
     const themeBtn = document.getElementById("themeBtn");
-    const readerModal = document.getElementById("readerModal");
-    const readerContent = document.getElementById("readerContent");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalCard = document.getElementById("modalCard");
 
-    function drawCategories() {
+    function renderCats() {
       catBar.innerHTML = "";
       CATEGORIES.forEach((cat) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "cat-btn" + (cat === currentCat ? " active" : "");
+        btn.className = "cat" + (cat === selectedCat ? " active" : "");
         btn.textContent = cat;
         btn.addEventListener("click", () => {
-          currentCat = cat;
-          drawCategories();
-          drawArticles();
+          selectedCat = cat;
+          renderCats();
+          renderFeed();
         });
         catBar.appendChild(btn);
       });
     }
 
-    function openReader(item) {
-      const pointsHTML = Array.isArray(item.keyPoints) && item.keyPoints.length
-        ? `<div class="section-box"><h4>Lo esencial en 3 puntos</h4><ul>${item.keyPoints.map((p) => `<li>${p}</li>`).join("")}</ul></div>`
+    function openDetail(item) {
+      const simpleSection = item.plainLanguage
+        ? `<div class="box"><h3>En palabras sencillas</h3><p>${item.plainLanguage}</p></div>`
+        : "";
+      const pointsSection = Array.isArray(item.keyPoints) && item.keyPoints.length
+        ? `<div class="box"><h3>Lo esencial en 3 puntos</h3><ul>${item.keyPoints.map((p) => `<li>${p}</li>`).join("")}</ul></div>`
+        : "";
+      const tipSection = item.dailyTip
+        ? `<div class="tip-box"><h3>Consejo práctico</h3><p>${item.dailyTip}</p></div>`
         : "";
 
-      const simpleHTML = item.plainLanguage
-        ? `<div class="section-box"><h4>En palabras sencillas</h4><p>${item.plainLanguage}</p></div>`
-        : "";
-
-      const tipHTML = item.dailyTip
-        ? `<div class="tip-box"><h4>Consejo práctico</h4><p>${item.dailyTip}</p></div>`
-        : "";
-
-      readerContent.innerHTML = `
+      modalCard.innerHTML = `
         <img src="${item.image}" alt="${item.title}" />
-        <div class="modal-inner">
-          <span class="tag">${item.category}</span>
+        <div class="modal-body">
+          <span class="kicker">${item.category}</span>
           <h2>${item.title}</h2>
-          <div class="meta-row">
-            <span>Por ${item.author || "Sebastián Roque Vizcaino"} · ${item.date}</span>
-            <span>${item.readTime || "3 min"}</span>
-          </div>
-          <p class="excerpt" style="margin-top: 12px;">${item.summary}</p>
-          ${simpleHTML}
-          ${pointsHTML}
-          <div class="section-box">
-            <h4>¿Qué pasó?</h4>
+          <p class="row-meta">Por ${item.author || "Sebastián Roque Vizcaino"} · ${item.date} · ${item.readTime || "3 min"}</p>
+          <p style="margin-top: 12px; color: var(--muted);">${item.summary}</p>
+          ${simpleSection}
+          ${pointsSection}
+          <div class="box">
+            <h3>¿Qué pasó?</h3>
             <p>${item.whatHappened || item.summary}</p>
           </div>
-          <div class="section-box">
-            <h4>¿Por qué te importa?</h4>
+          <div class="box">
+            <h3>¿Por qué te importa?</h3>
             <p>${item.whyItMatters || ""}</p>
           </div>
-          ${tipHTML}
-          <div class="modal-footer">
-            <button type="button" class="btn btn-dark" id="closeReader">Cerrar</button>
+          ${tipSection}
+          <div class="modal-end">
+            <button type="button" class="btn btn-solid" id="closeModal">Cerrar</button>
           </div>
         </div>
       `;
 
-      readerModal.classList.add("open");
-      document.getElementById("closeReader").addEventListener("click", () => {
-        readerModal.classList.remove("open");
+      modalBackdrop.classList.add("open");
+      document.getElementById("closeModal").addEventListener("click", () => {
+        modalBackdrop.classList.remove("open");
       });
     }
 
-    function drawArticles() {
-      const list = articles.filter((item) => {
-        const matchCat = currentCat === "Todas" || item.category === currentCat;
-        const haystack = `${item.title} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
-        const matchText = haystack.includes(queryText.toLowerCase());
-        return matchCat && matchText;
+    function renderFeed() {
+      const items = articles.filter((item) => {
+        const okCat = selectedCat === "Todas" || item.category === selectedCat;
+        const pool = `${item.title} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
+        const okSearch = pool.includes(searchTerm.toLowerCase());
+        return okCat && okSearch;
       });
 
-      leadArea.innerHTML = "";
-      gridArea.innerHTML = "";
+      heroArea.innerHTML = "";
+      listArea.innerHTML = "";
 
-      if (list.length === 0) {
-        gridArea.innerHTML = `<div class="empty">No se encontraron notas con ese filtro.</div>`;
+      if (items.length === 0) {
+        listArea.innerHTML = `<div class="empty-box">No hay notas para mostrar con este filtro.</div>`;
         return;
       }
 
-      const [lead, ...others] = list;
+      const [lead, ...rest] = items;
 
-      leadArea.innerHTML = `
-        <article class="lead-story">
+      heroArea.innerHTML = `
+        <article class="hero-banner">
           <img src="${lead.image}" alt="${lead.title}" />
-          <div class="lead-body">
-            <span class="tag">${lead.category}</span>
-            <h2>${lead.title}</h2>
-            <p class="excerpt">${lead.summary}</p>
-            <div class="meta-row">
-              <span>${lead.date}</span>
-              <span>${lead.readTime || "3 min"}</span>
-            </div>
-            <div>
-              <button type="button" class="btn btn-dark" id="openLeadBtn">Leer nota</button>
-            </div>
+          <div class="hero-overlay">
+            <span class="kicker">${lead.category}</span>
+            <h1>${lead.title}</h1>
+            <p>${lead.summary}</p>
+            <div class="hero-meta">${lead.date} · ${lead.readTime || "3 min"}</div>
+            <button type="button" class="btn btn-solid" id="heroReadBtn">Leer nota</button>
           </div>
         </article>
       `;
-      document.getElementById("openLeadBtn").addEventListener("click", () => openReader(lead));
+      document.getElementById("heroReadBtn").addEventListener("click", () => openDetail(lead));
 
-      others.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "story-card";
-        card.innerHTML = `
-          <img src="${item.image}" alt="${item.title}" />
-          <div class="story-content">
-            <div>
-              <span class="tag">${item.category}</span>
-              <h3>${item.title}</h3>
-              <p class="excerpt">${item.summary}</p>
-            </div>
-            <div>
-              <div class="meta-row">
-                <span>${item.date}</span>
-                <span>${item.readTime || "3 min"}</span>
-              </div>
-              <button type="button" class="btn open-card-btn" style="margin-top: 12px; width: 100%;">Leer nota</button>
-            </div>
+      rest.forEach((item, index) => {
+        const row = document.createElement("article");
+        row.className = "split-row" + (index % 2 === 1 ? " reverse" : "");
+        row.innerHTML = `
+          <div class="split-copy">
+            <span class="kicker">${item.category}</span>
+            <h2>${item.title}</h2>
+            <p>${item.summary}</p>
+            <div class="row-meta">${item.date} · ${item.readTime || "3 min"}</div>
+            <button type="button" class="btn btn-solid read-row-btn">Leer nota</button>
+          </div>
+          <div class="split-media">
+            <img src="${item.image}" alt="${item.title}" />
           </div>
         `;
-        card.querySelector(".open-card-btn").addEventListener("click", () => openReader(item));
-        gridArea.appendChild(card);
+        row.querySelector(".read-row-btn").addEventListener("click", () => openDetail(item));
+        listArea.appendChild(row);
       });
     }
 
-    async function fetchEdition() {
-      statusLabel.textContent = "Actualizando edición diaria · Por Sebastián Roque Vizcaino";
+    async function loadData() {
+      statusText.textContent = "Actualizando edición diaria · Por Sebastián Roque Vizcaino";
       try {
-        const res = await fetch(`./noticias.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("Error al cargar noticias.json");
-        const data = await res.json();
+        const resp = await fetch(`./noticias.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error("Error cargando noticias.json");
+        const data = await resp.json();
         articles = Array.isArray(data) ? data : [];
-        statusLabel.textContent = "Edición diaria activa · Por Sebastián Roque Vizcaino";
-        drawArticles();
+        statusText.textContent = "Edición diaria activa · Por Sebastián Roque Vizcaino";
+        renderFeed();
       } catch (err) {
-        statusLabel.textContent = "Sin conexión a noticias.json · Por Sebastián Roque Vizcaino";
-        gridArea.innerHTML = `<div class="empty">No se pudo cargar noticias.json. Revisa el formato del archivo en el repositorio.</div>`;
+        statusText.textContent = "Error al cargar noticias.json · Por Sebastián Roque Vizcaino";
+        listArea.innerHTML = `<div class="empty-box">No se pudo cargar noticias.json. Revisa que el archivo esté bien escrito en el repositorio.</div>`;
       }
     }
 
     searchInput.addEventListener("input", (e) => {
-      queryText = e.target.value;
-      drawArticles();
+      searchTerm = e.target.value;
+      renderFeed();
     });
 
-    refreshBtn.addEventListener("click", fetchEdition);
+    refreshBtn.addEventListener("click", loadData);
 
     themeBtn.addEventListener("click", () => {
       document.body.classList.toggle("dark");
       themeBtn.textContent = document.body.classList.contains("dark") ? "Modo claro" : "Modo oscuro";
     });
 
-    readerModal.addEventListener("click", (e) => {
-      if (e.target === readerModal) {
-        readerModal.classList.remove("open");
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) {
+        modalBackdrop.classList.remove("open");
       }
     });
 
-    drawCategories();
-    fetchEdition();
+    renderCats();
+    loadData();
   </script>
 </body>
 </html>
