@@ -31,29 +31,29 @@
 
   <style>
     :root {
-      --bg: #f6f7f8;
-      --paper: #ffffff;
-      --tint: #eef3f6;
-      --ink: #172026;
-      --muted: #5b6770;
-      --line: #e2e7eb;
-      --pill-bg: #1d2b36;
-      --pill-fg: #ffffff;
-      --tip-bg: #f1f7f4;
-      --tip-line: #2d7a59;
+      --bg: #08090b;
+      --surface: #111317;
+      --surface-2: #181b20;
+      --ink: #f5f7fa;
+      --muted: #9ca3af;
+      --line: rgba(255, 255, 255, 0.09);
+      --pill-bg: #ffffff;
+      --pill-fg: #08090b;
+      --tip-bg: rgba(16, 185, 129, 0.12);
+      --tip-line: #34d399;
     }
 
-    body.dark {
-      --bg: #0e1216;
-      --paper: #151b21;
-      --tint: #1b232c;
-      --ink: #eef2f6;
-      --muted: #9aa7b4;
-      --line: #26303b;
-      --pill-bg: #e2e8f0;
-      --pill-fg: #0e1216;
-      --tip-bg: rgba(45, 122, 89, 0.16);
-      --tip-line: #4ade80;
+    body.light {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #eceef2;
+      --ink: #111317;
+      --muted: #525866;
+      --line: rgba(17, 19, 23, 0.1);
+      --pill-bg: #111317;
+      --pill-fg: #ffffff;
+      --tip-bg: #ecfdf5;
+      --tip-line: #059669;
     }
 
     * {
@@ -66,43 +66,56 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.55;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .container {
-      max-width: 980px;
+    .wrap {
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Barra superior limpia */
+    /* Navegación superior minimalista */
     header {
-      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
-    .header-main {
+    body.light header {
+      background: rgba(244, 245, 247, 0.88);
+    }
+
+    .nav-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 18px 0 12px;
+      gap: 12px;
+      padding: 14px 0 10px;
     }
 
-    .brand-name {
-      font-size: 1.35rem;
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
-    .brand-tag {
-      font-size: 0.82rem;
+    .brand-sub {
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
-    .actions {
+    .nav-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -111,532 +124,722 @@
     }
 
     @media (min-width: 720px) {
-      .actions {
+      .nav-controls {
         width: auto;
       }
     }
 
     .search-input {
       flex: 1;
-      min-width: 170px;
-      padding: 8px 14px;
+      min-width: 165px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       outline: none;
     }
 
-    .btn {
+    .btn-ghost {
       border: 1px solid var(--line);
-      background: var(--paper);
+      background: var(--surface);
       color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      border-color: var(--ink);
-    }
-
-    .btn-solid {
-      background: var(--pill-bg);
-      color: var(--pill-fg);
-      border-color: var(--pill-bg);
-    }
-
-    .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 6px 0 16px;
-      scrollbar-width: none;
-    }
-
-    .cats::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat {
-      white-space: nowrap;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      padding: 5px 13px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .cat.active {
+    .btn-ghost:hover {
+      border-color: var(--ink);
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .cats-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      scrollbar-width: none;
+    }
+
+    .cats-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
       background: var(--pill-bg);
       color: var(--pill-fg);
       border-color: var(--pill-bg);
     }
 
     main {
-      padding: 24px 0 52px;
+      padding: 24px 0 60px;
     }
 
-    /* Portada tipo banner panorámico como la imagen */
-    .hero-banner {
+    /* HERO PRINCIPAL (inspirado en "Where technology meets design") */
+    .hero-showcase {
       position: relative;
-      min-height: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      border-radius: 22px;
       overflow: hidden;
-      margin-bottom: 24px;
+      background: #0c0e12;
       border: 1px solid var(--line);
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 44px 22px 36px;
+      margin-bottom: 24px;
     }
 
-    .hero-banner img {
+    .hero-showcase img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      opacity: 0.42;
+      filter: contrast(1.08);
     }
 
-    .hero-overlay {
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 9, 11, 0.92) 0%,
+        rgba(8, 9, 11, 0.68) 48%,
+        rgba(8, 9, 11, 0.95) 100%
+      );
+    }
+
+    .hero-copy {
       position: relative;
       z-index: 2;
-      max-width: 620px;
-      margin: 24px 16px;
-      padding: 28px 24px;
-      background: rgba(255, 255, 255, 0.9);
-      color: #172026;
+      max-width: 640px;
+      color: #f5f7fa;
     }
 
-    body.dark .hero-overlay {
-      background: rgba(14, 18, 22, 0.88);
-      color: #eef2f6;
-    }
-
-    .kicker {
+    .eyebrow {
+      display: inline-block;
       font-size: 0.72rem;
       font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .hero-overlay h1 {
-      font-size: 1.55rem;
-      line-height: 1.24;
-      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #cbd5e1;
       margin-bottom: 10px;
     }
 
-    .hero-overlay p {
-      font-size: 0.92rem;
-      opacity: 0.9;
-      margin-bottom: 16px;
+    .hero-copy h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
     }
 
-    .hero-meta {
+    @media (min-width: 720px) {
+      .hero-copy h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    .hero-copy p {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+
+    .hero-foot {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      padding-top: 28px;
       font-size: 0.78rem;
-      opacity: 0.78;
-      margin-bottom: 16px;
+      color: #9ca3af;
     }
 
-    /* Bloques alternados 50/50 como el cuerpo de la imagen */
-    .split-list {
+    /* BENTO GRID (inspirado en el bloque medio de tarjetas sobre imagen) */
+    .bento-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 760px) {
+      .bento-section {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .bento-wide {
+        grid-column: 1 / -1;
+        min-height: 280px;
+      }
+    }
+
+    .bento-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      min-height: 235px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      justify-content: flex-end;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .split-row {
-      background: var(--paper);
+    .bento-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .bento-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.52;
+    }
+
+    .bento-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 9, 11, 0.12) 0%,
+        rgba(8, 9, 11, 0.88) 78%,
+        rgba(8, 9, 11, 0.96) 100%
+      );
+    }
+
+    .bento-content {
+      position: relative;
+      z-index: 2;
+      color: #f5f7fa;
+    }
+
+    .bento-content h2 {
+      font-size: 1.2rem;
+      line-height: 1.28;
+      margin-bottom: 6px;
+    }
+
+    .bento-wide .bento-content h2 {
+      font-size: 1.45rem;
+      max-width: 540px;
+    }
+
+    .bento-content p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      max-width: 520px;
+    }
+
+    .bento-meta {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    /* Bloque de resumen editorial (inspirado en "Key features") */
+    .bento-intro {
+      background: var(--surface);
       border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bento-intro h3 {
+      font-size: 1.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .bento-intro p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Bloque inferior destacado (inspirado en "Introducing OmniBot Gen 2") */
+    .spotlight-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
       display: grid;
       grid-template-columns: 1fr;
     }
 
-    @media (min-width: 720px) {
-      .split-row {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .split-row.reverse .split-media {
-        order: 2;
-      }
-
-      .split-row.reverse .split-copy {
-        order: 1;
+    @media (min-width: 760px) {
+      .spotlight-box {
+        grid-template-columns: 1fr 1.05fr;
       }
     }
 
-    .split-copy {
-      padding: 32px 24px;
+    .spotlight-media {
+      min-height: 240px;
+      background: #0c0e12;
+    }
+
+    .spotlight-media img {
+      width: 100%;
+      height: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spotlight-body {
+      padding: 30px 24px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      gap: 12px;
+      gap: 14px;
     }
 
-    @media (min-width: 720px) {
-      .split-copy {
-        padding: 40px 36px;
+    @media (min-width: 760px) {
+      .spotlight-body {
+        padding: 38px 36px;
       }
     }
 
-    .split-copy h2 {
-      font-size: 1.28rem;
-      line-height: 1.28;
-      letter-spacing: -0.015em;
+    .spotlight-body h2 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
     }
 
-    .split-copy p {
-      font-size: 0.92rem;
+    .spotlight-body p {
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
-    .row-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .stats-strip {
+      display: flex;
+      gap: 28px;
+      padding: 6px 0;
     }
 
-    .split-media {
-      background: var(--tint);
-      min-height: 230px;
-    }
-
-    .split-media img {
-      width: 100%;
-      height: 100%;
-      min-height: 230px;
-      max-height: 360px;
-      object-fit: cover;
+    .stat-item span {
       display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-item strong {
+      font-size: 1.25rem;
+      font-weight: 700;
     }
 
     /* Modal de lectura */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(14, 18, 22, 0.65);
+      background: rgba(0, 0, 0, 0.76);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-card {
-      background: var(--paper);
+    .modal-panel {
+      background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line);
+      border-radius: 20px;
       max-width: 680px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
     }
 
-    .modal-card img {
+    .modal-panel img {
       width: 100%;
       max-height: 260px;
       object-fit: cover;
       display: block;
     }
 
-    .modal-body {
+    .modal-inner {
       padding: 24px;
     }
 
-    .modal-body h2 {
+    .modal-inner h2 {
       font-size: 1.38rem;
       line-height: 1.28;
       margin: 6px 0 10px;
     }
 
-    .box {
+    .info-card {
       margin-top: 14px;
       padding: 14px 16px;
-      background: var(--tint);
+      border-radius: 14px;
+      background: var(--surface-2);
     }
 
-    .box h3 {
-      font-size: 0.85rem;
+    .info-card h3 {
+      font-size: 0.84rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
 
-    .box ul {
+    .info-card ul {
       padding-left: 18px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .box li {
+    .info-card li {
       margin-bottom: 4px;
     }
 
-    .tip-box {
+    .tip-card {
       margin-top: 14px;
       padding: 14px 16px;
+      border-radius: 14px;
       background: var(--tip-bg);
       border-left: 3px solid var(--tip-line);
     }
 
-    .tip-box h3 {
-      font-size: 0.85rem;
+    .tip-card h3 {
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--tip-line);
       margin-bottom: 6px;
     }
 
-    .modal-end {
+    .modal-foot {
       display: flex;
       justify-content: flex-end;
       margin-top: 20px;
     }
 
-    .empty-box {
-      background: var(--paper);
+    .empty-state {
+      background: var(--surface);
       border: 1px solid var(--line);
+      border-radius: 18px;
       padding: 36px 20px;
       text-align: center;
       color: var(--muted);
     }
 
-    /* Pie de página estructurado como la imagen */
     footer {
-      background: var(--paper);
       border-top: 1px solid var(--line);
-      padding: 36px 0;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      font-size: 0.84rem;
+      padding: 28px 0 40px;
+      text-align: center;
+      font-size: 0.82rem;
       color: var(--muted);
-    }
-
-    @media (min-width: 720px) {
-      .footer-grid {
-        grid-template-columns: 1.4fr 1fr 1fr;
-      }
-    }
-
-    .footer-grid h4 {
-      color: var(--ink);
-      font-size: 0.86rem;
-      margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container">
-      <div class="header-main">
-        <div>
-          <div class="brand-name">TechPulse Diario</div>
-          <p class="brand-tag" id="statusText">Cargando edición diaria · Por Sebastián Roque Vizcaino</p>
+    <div class="wrap">
+      <div class="nav-bar">
+        <div class="brand">
+          <div class="brand-title">TechPulse Diario</div>
+          <span class="brand-sub" id="statusLine">Cargando edición diaria · Por Sebastián Roque Vizcaino</span>
         </div>
-        <div class="actions">
+        <div class="nav-controls">
           <input type="search" class="search-input" id="searchInput" placeholder="Buscar tema..." aria-label="Buscar tema" />
-          <button type="button" class="btn" id="refreshBtn">Actualizar</button>
-          <button type="button" class="btn" id="themeBtn">Modo oscuro</button>
+          <button type="button" class="btn-ghost" id="refreshBtn">Actualizar</button>
+          <button type="button" class="btn-ghost" id="themeBtn">Modo claro</button>
         </div>
       </div>
-      <nav class="cats" id="catBar" aria-label="Categorías"></nav>
+      <nav class="cats-strip" id="catsBar" aria-label="Categorías"></nav>
     </div>
   </header>
 
-  <main class="container">
-    <section id="heroArea"></section>
-    <section class="split-list" id="listArea"></section>
+  <main class="wrap">
+    <section id="heroContainer"></section>
+    <section id="bentoContainer"></section>
+    <section id="spotlightContainer"></section>
   </main>
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <article class="modal-card" id="modalCard"></article>
+    <article class="modal-panel" id="modalPanel"></article>
   </div>
 
   <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>TechPulse Diario</h4>
-          <p>Tecnología explicada de forma clara y cotidiana para quien empieza o quiere aprender sin tecnicismos.</p>
-        </div>
-        <div>
-          <h4>Secciones</h4>
-          <p>IA y Software · Hardware y Redes · Ciberseguridad</p>
-        </div>
-        <div>
-          <h4>Autoría</h4>
-          <p>Curaduría y redacción por Sebastián Roque Vizcaino.</p>
-        </div>
-      </div>
+    <div class="wrap">
+      <p>TechPulse Diario · Tecnología explicada fácil por Sebastián Roque Vizcaino</p>
     </div>
   </footer>
 
   <script>
     const CATEGORIES = ["Todas", "IA y Software", "Hardware y Redes", "Ciberseguridad"];
     let articles = [];
-    let selectedCat = "Todas";
-    let searchTerm = "";
+    let currentCategory = "Todas";
+    let searchQuery = "";
 
-    const statusText = document.getElementById("statusText");
-    const catBar = document.getElementById("catBar");
-    const heroArea = document.getElementById("heroArea");
-    const listArea = document.getElementById("listArea");
+    const statusLine = document.getElementById("statusLine");
+    const catsBar = document.getElementById("catsBar");
+    const heroContainer = document.getElementById("heroContainer");
+    const bentoContainer = document.getElementById("bentoContainer");
+    const spotlightContainer = document.getElementById("spotlightContainer");
     const searchInput = document.getElementById("searchInput");
     const refreshBtn = document.getElementById("refreshBtn");
     const themeBtn = document.getElementById("themeBtn");
     const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalCard = document.getElementById("modalCard");
+    const modalPanel = document.getElementById("modalPanel");
 
     function renderCats() {
-      catBar.innerHTML = "";
+      catsBar.innerHTML = "";
       CATEGORIES.forEach((cat) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "cat" + (cat === selectedCat ? " active" : "");
+        btn.className = "cat-chip" + (cat === currentCategory ? " active" : "");
         btn.textContent = cat;
         btn.addEventListener("click", () => {
-          selectedCat = cat;
+          currentCategory = cat;
           renderCats();
-          renderFeed();
+          renderLayout();
         });
-        catBar.appendChild(btn);
+        catsBar.appendChild(btn);
       });
     }
 
-    function openDetail(item) {
-      const simpleSection = item.plainLanguage
-        ? `<div class="box"><h3>En palabras sencillas</h3><p>${item.plainLanguage}</p></div>`
+    function openArticle(item) {
+      const plainHTML = item.plainLanguage
+        ? `<div class="info-card"><h3>En palabras sencillas</h3><p>${item.plainLanguage}</p></div>`
         : "";
-      const pointsSection = Array.isArray(item.keyPoints) && item.keyPoints.length
-        ? `<div class="box"><h3>Lo esencial en 3 puntos</h3><ul>${item.keyPoints.map((p) => `<li>${p}</li>`).join("")}</ul></div>`
+      const pointsHTML = Array.isArray(item.keyPoints) && item.keyPoints.length
+        ? `<div class="info-card"><h3>Lo esencial en 3 puntos</h3><ul>${item.keyPoints.map((p) => `<li>${p}</li>`).join("")}</ul></div>`
         : "";
-      const tipSection = item.dailyTip
-        ? `<div class="tip-box"><h3>Consejo práctico</h3><p>${item.dailyTip}</p></div>`
+      const tipHTML = item.dailyTip
+        ? `<div class="tip-card"><h3>Consejo práctico</h3><p>${item.dailyTip}</p></div>`
         : "";
 
-      modalCard.innerHTML = `
+      modalPanel.innerHTML = `
         <img src="${item.image}" alt="${item.title}" />
-        <div class="modal-body">
-          <span class="kicker">${item.category}</span>
+        <div class="modal-inner">
+          <span class="eyebrow">${item.category}</span>
           <h2>${item.title}</h2>
-          <p class="row-meta">Por ${item.author || "Sebastián Roque Vizcaino"} · ${item.date} · ${item.readTime || "3 min"}</p>
+          <p style="font-size: 0.8rem; color: var(--muted);">Por ${item.author || "Sebastián Roque Vizcaino"} · ${item.date} · ${item.readTime || "3 min"}</p>
           <p style="margin-top: 12px; color: var(--muted);">${item.summary}</p>
-          ${simpleSection}
-          ${pointsSection}
-          <div class="box">
+          ${plainHTML}
+          ${pointsHTML}
+          <div class="info-card">
             <h3>¿Qué pasó?</h3>
             <p>${item.whatHappened || item.summary}</p>
           </div>
-          <div class="box">
+          <div class="info-card">
             <h3>¿Por qué te importa?</h3>
             <p>${item.whyItMatters || ""}</p>
           </div>
-          ${tipSection}
-          <div class="modal-end">
-            <button type="button" class="btn btn-solid" id="closeModal">Cerrar</button>
+          ${tipHTML}
+          <div class="modal-foot">
+            <button type="button" class="btn-pill" id="closeModalBtn">Cerrar</button>
           </div>
         </div>
       `;
 
       modalBackdrop.classList.add("open");
-      document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
         modalBackdrop.classList.remove("open");
       });
     }
 
-    function renderFeed() {
-      const items = articles.filter((item) => {
-        const okCat = selectedCat === "Todas" || item.category === selectedCat;
-        const pool = `${item.title} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
-        const okSearch = pool.includes(searchTerm.toLowerCase());
-        return okCat && okSearch;
+    function renderLayout() {
+      const filtered = articles.filter((item) => {
+        const matchCat = currentCategory === "Todas" || item.category === currentCategory;
+        const text = `${item.title} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
+        const matchSearch = text.includes(searchQuery.toLowerCase());
+        return matchCat && matchText(text, searchQuery);
       });
 
-      heroArea.innerHTML = "";
-      listArea.innerHTML = "";
+      heroContainer.innerHTML = "";
+      bentoContainer.innerHTML = "";
+      spotlightContainer.innerHTML = "";
 
-      if (items.length === 0) {
-        listArea.innerHTML = `<div class="empty-box">No hay notas para mostrar con este filtro.</div>`;
+      if (filtered.length === 0) {
+        heroContainer.innerHTML = `<div class="empty-state">No hay noticias que coincidan con tu búsqueda o categoría.</div>`;
         return;
       }
 
-      const [lead, ...rest] = items;
+      const [lead, second, third, ...extra] = filtered;
 
-      heroArea.innerHTML = `
-        <article class="hero-banner">
+      // 1. Encabezado protagonista de la nota más relevante
+      heroContainer.innerHTML = `
+        <article class="hero-showcase">
           <img src="${lead.image}" alt="${lead.title}" />
-          <div class="hero-overlay">
-            <span class="kicker">${lead.category}</span>
+          <div class="hero-gradient"></div>
+          <div class="hero-copy">
+            <span class="eyebrow">Nota destacada · ${lead.category}</span>
             <h1>${lead.title}</h1>
             <p>${lead.summary}</p>
-            <div class="hero-meta">${lead.date} · ${lead.readTime || "3 min"}</div>
-            <button type="button" class="btn btn-solid" id="heroReadBtn">Leer nota</button>
+            <button type="button" class="btn-pill" id="heroBtn">Leer nota completa</button>
+          </div>
+          <div class="hero-foot">${lead.date} · Lectura de ${lead.readTime || "4 min"} · Explicado fácil</div>
+        </article>
+      `;
+      document.getElementById("heroBtn").addEventListener("click", () => openArticle(lead));
+
+      // 2. Cuadrícula Bento intermedia
+      if (second) {
+        const grid = document.createElement("div");
+        grid.className = "bento-section";
+
+        const wideCard = document.createElement("article");
+        wideCard.className = "bento-card bento-wide";
+        wideCard.innerHTML = `
+          <img src="${second.image}" alt="${second.title}" />
+          <div class="bento-shade"></div>
+          <div class="bento-content">
+            <span class="eyebrow">${second.category}</span>
+            <h2>${second.title}</h2>
+            <p>${second.summary}</p>
+            <div class="bento-meta">${second.date} · ${second.readTime || "4 min"}</div>
+          </div>
+        `;
+        wideCard.addEventListener("click", () => openArticle(second));
+        grid.appendChild(wideCard);
+
+        const introCard = document.createElement("div");
+        introCard.className = "bento-intro";
+        introCard.innerHTML = `
+          <div>
+            <span class="eyebrow">Edición diaria</span>
+            <h3>Lo esencial de hoy</h3>
+            <p style="margin-top: 8px;">Notas explicadas paso a paso y sin tecnicismos difíciles para entender cómo funciona la tecnología actual.</p>
+          </div>
+          <div>
+            <button type="button" class="btn-pill" id="introLeadBtn">Explorar portada</button>
+          </div>
+        `;
+        introCard.querySelector("#introLeadBtn").addEventListener("click", () => openArticle(lead));
+        grid.appendChild(introCard);
+
+        const subItems = [third, ...extra].filter(Boolean);
+        subItems.slice(0, 2).forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "bento-card";
+          card.innerHTML = `
+            <img src="${item.image}" alt="${item.title}" />
+            <div class="bento-shade"></div>
+            <div class="bento-content">
+              <span class="eyebrow">${item.category}</span>
+              <h2>${item.title}</h2>
+              <div class="bento-meta">${item.date} · ${item.readTime || "3 min"}</div>
+            </div>
+          `;
+          card.addEventListener("click", () => openArticle(item));
+          grid.appendChild(card);
+        });
+
+        bentoContainer.appendChild(grid);
+      }
+
+      // 3. Bloque inferior tipo ficha destacada (toma la 3ra nota o la principal si solo hay 1)
+      const spotlightItem = third || lead;
+      const pointsCount = Array.isArray(spotlightItem.keyPoints) ? spotlightItem.keyPoints.length : 3;
+      spotlightContainer.innerHTML = `
+        <article class="spotlight-box">
+          <div class="spotlight-media">
+            <img src="${spotlightItem.image}" alt="${spotlightItem.title}" />
+          </div>
+          <div class="spotlight-body">
+            <span class="eyebrow">Guía rápida · ${spotlightItem.category}</span>
+            <h2>${spotlightItem.title}</h2>
+            <p>${spotlightItem.plainLanguage || spotlightItem.summary}</p>
+            <div class="stats-strip">
+              <div class="stat-item">
+                <span>Lectura</span>
+                <strong>${spotlightItem.readTime || "3 MIN"}</strong>
+              </div>
+              <div class="stat-item">
+                <span>Claves</span>
+                <strong>${pointsCount} PUNTOS</strong>
+              </div>
+            </div>
+            <button type="button" class="btn-pill" id="spotlightBtn">Abrir guía</button>
           </div>
         </article>
       `;
-      document.getElementById("heroReadBtn").addEventListener("click", () => openDetail(lead));
-
-      rest.forEach((item, index) => {
-        const row = document.createElement("article");
-        row.className = "split-row" + (index % 2 === 1 ? " reverse" : "");
-        row.innerHTML = `
-          <div class="split-copy">
-            <span class="kicker">${item.category}</span>
-            <h2>${item.title}</h2>
-            <p>${item.summary}</p>
-            <div class="row-meta">${item.date} · ${item.readTime || "3 min"}</div>
-            <button type="button" class="btn btn-solid read-row-btn">Leer nota</button>
-          </div>
-          <div class="split-media">
-            <img src="${item.image}" alt="${item.title}" />
-          </div>
-        `;
-        row.querySelector(".read-row-btn").addEventListener("click", () => openDetail(item));
-        listArea.appendChild(row);
-      });
+      document.getElementById("spotlightBtn").addEventListener("click", () => openArticle(spotlightItem));
     }
 
-    async function loadData() {
-      statusText.textContent = "Actualizando edición diaria · Por Sebastián Roque Vizcaino";
+    function matchText(haystack, needle) {
+      return haystack.includes(needle.toLowerCase());
+    }
+
+    async function loadNews() {
+      statusLine.textContent = "Actualizando edición diaria · Por Sebastián Roque Vizcaino";
       try {
-        const resp = await fetch(`./noticias.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!resp.ok) throw new Error("Error cargando noticias.json");
-        const data = await resp.json();
+        const res = await fetch(`./noticias.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Error cargando noticias.json");
+        const data = await res.json();
         articles = Array.isArray(data) ? data : [];
-        statusText.textContent = "Edición diaria activa · Por Sebastián Roque Vizcaino";
-        renderFeed();
+        statusLine.textContent = "Edición diaria activa · Por Sebastián Roque Vizcaino";
+        renderLayout();
       } catch (err) {
-        statusText.textContent = "Error al cargar noticias.json · Por Sebastián Roque Vizcaino";
-        listArea.innerHTML = `<div class="empty-box">No se pudo cargar noticias.json. Revisa que el archivo esté bien escrito en el repositorio.</div>`;
+        statusLine.textContent = "Error al cargar noticias.json · Por Sebastián Roque Vizcaino";
+        heroContainer.innerHTML = `<div class="empty-state">No se pudo cargar noticias.json. Revisa que el archivo esté bien guardado en el repositorio.</div>`;
       }
     }
 
     searchInput.addEventListener("input", (e) => {
-      searchTerm = e.target.value;
-      renderFeed();
+      searchQuery = e.target.value;
+      renderLayout();
     });
 
-    refreshBtn.addEventListener("click", loadData);
+    refreshBtn.addEventListener("click", loadNews);
 
     themeBtn.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-      themeBtn.textContent = document.body.classList.contains("dark") ? "Modo claro" : "Modo oscuro";
+      document.body.classList.toggle("light");
+      themeBtn.textContent = document.body.classList.contains("light") ? "Modo oscuro" : "Modo claro";
     });
 
     modalBackdrop.addEventListener("click", (e) => {
@@ -646,7 +849,7 @@
     });
 
     renderCats();
-    loadData();
+    loadNews();
   </script>
 </body>
 </html>
