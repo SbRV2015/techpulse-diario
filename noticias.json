@@ -1,51 +1,50 @@
-‎[
-‎  {
-‎    "id": 1,
-‎    "title": "Nuevas arquitecturas de memoria y almacenamiento aceleran los servidores locales de IA",
-‎    "category": "Hardware y Redes",
-‎    "date": "2026-12-14",
-‎    "readTime": "3 min",
-‎    "author": "Sebastián Roque Vizcaino",
-‎    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80",
-‎    "summary": "Los fabricantes de semiconductores presentan soluciones de mayor ancho de banda y menor latencia para cargas de trabajo locales.",
-‎    "whatHappened": "Se anunciaron módulos de memoria y unidades de almacenamiento optimizadas para reducir los cuellos de botella al cargar modelos y conjuntos de datos en equipos compactos y estaciones de trabajo.",
-‎    "whyItMatters": "Permite operar herramientas de análisis y automatización en infraestructura propia con mayor control de datos y menor dependencia de la nube."
-‎  },
-‎  {
-‎    "id": 2,
-‎    "title": "Refuerzan protocolos de autenticación y segmentación de red en entornos híbridos",
-‎    "category": "Ciberseguridad",
-‎    "date": "2026-12-14",
-‎    "readTime": "3 min",
-‎    "author": "Sebastián Roque Vizcaino",
-‎    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
-‎    "summary": "Las organizaciones priorizan controles de acceso granular y segmentación de tráfico ante amenazas automatizadas.",
-‎    "whatHappened": "Especialistas en seguridad destacaron la adopción de llaves de acceso, políticas de mínimo privilegio y separación de redes para dispositivos conectados y estaciones de trabajo.",
-‎    "whyItMatters": "Limita el impacto de un incidente en un equipo aislado y protege información sensible frente a movimientos laterales."
-‎  },
-‎  {
-‎    "id": 3,
-‎    "title": "Flujos de automatización y asistentes integrados transforman el soporte técnico diario",
-‎    "category": "IA y Software",
-‎    "date": "2026-12-14",
-‎    "readTime": "4 min",
-‎    "author": "Sebastián Roque Vizcaino",
-‎    "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1000&q=80",
-‎    "summary": "El diagnóstico inicial, la documentación de incidencias y las revisiones repetitivas ganan rapidez con flujos asistidos.",
-‎    "whatHappened": "Nuevas integraciones en plataformas de gestión y desarrollo permiten resumir registros, clasificar tickets y preparar borradores técnicos con supervisión humana.",
-‎    "whyItMatters": "Libera tiempo operativo para resolver problemas complejos de red, hardware y configuración con mayor consistencia."
-‎  },
-‎  {
-‎    "id": 4,
-‎    "title": "Mini-PCs y equipos compactos ganan terreno en oficinas y espacios de trabajo reducidos",
-‎    "category": "Gadgets",
-‎    "date": "2026-12-14",
-‎    "readTime": "3 min",
-‎    "author": "Sebastián Roque Vizcaino",
-‎    "image": "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1000&q=80",
-‎    "summary": "El equilibrio entre tamaño reducido, bajo consumo eléctrico y facilidad de actualización impulsa su adopción.",
-‎    "whatHappened": "Los modelos compactos actuales ofrecen puertos modernos, soporte para múltiples pantallas y opciones prácticas para ampliar memoria o almacenamiento.",
-‎    "whyItMatters": "Representan una alternativa versátil y silenciosa para tareas administrativas, estaciones de consulta y proyectos de laboratorio."
-‎  }
-‎]
-‎
+[
+  {
+    "id": 1,
+    "title": "Nuevas arquitecturas de memoria y almacenamiento aceleran los servidores locales de IA",
+    "category": "Hardware y Redes",
+    "date": "2026-12-14",
+    "readTime": "3 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80",
+    "summary": "Los fabricantes de semiconductores presentan soluciones de mayor ancho de banda y menor latencia para cargas de trabajo locales.",
+    "whatHappened": "Se anunciaron módulos de memoria y unidades de almacenamiento optimizadas para reducir los cuellos de botella al cargar modelos y conjuntos de datos en equipos compactos y estaciones de trabajo.",
+    "whyItMatters": "Permite operar herramientas de análisis y automatización en infraestructura propia con mayor control de datos y menor dependencia de la nube."
+  },
+  {
+    "id": 2,
+    "title": "Refuerzan protocolos de autenticación y segmentación de red en entornos híbridos",
+    "category": "Ciberseguridad",
+    "date": "2026-12-14",
+    "readTime": "3 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
+    "summary": "Las organizaciones priorizan controles de acceso granular y segmentación de tráfico ante amenazas automatizadas.",
+    "whatHappened": "Especialistas en seguridad destacaron la adopción de llaves de acceso, políticas de mínimo privilegio y separación de redes para dispositivos conectados y estaciones de trabajo.",
+    "whyItMatters": "Limita el impacto de un incidente en un equipo aislado y protege información sensible frente a movimientos laterales."
+  },
+  {
+    "id": 3,
+    "title": "Flujos de automatización y asistentes integrados transforman el soporte técnico diario",
+    "category": "IA y Software",
+    "date": "2026-12-14",
+    "readTime": "4 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1000&q=80",
+    "summary": "El diagnóstico inicial, la documentación de incidencias y las revisiones repetitivas ganan rapidez con flujos asistidos.",
+    "whatHappened": "Nuevas integraciones en plataformas de gestión y desarrollo permiten resumir registros, clasificar tickets y preparar borradores técnicos con supervisión humana.",
+    "whyItMatters": "Libera tiempo operativo para resolver problemas complejos de red, hardware y configuración con mayor consistencia."
+  },
+  {
+    "id": 4,
+    "title": "Mini-PCs y equipos compactos ganan terreno en oficinas y espacios de trabajo reducidos",
+    "category": "Gadgets",
+    "date": "2026-12-14",
+    "readTime": "3 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1000&q=80",
+    "summary": "El equilibrio entre tamaño reducido, bajo consumo eléctrico y facilidad de actualización impulsa su adopción.",
+    "whatHappened": "Los modelos compactos actuales ofrecen puertos modernos, soporte para múltiples pantallas y opciones prácticas para ampliar memoria o almacenamiento.",
+    "whyItMatters": "Representan una alternativa versátil y silenciosa para tareas administrativas, estaciones de consulta y proyectos de laboratorio."
+  }
+]
