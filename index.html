@@ -92,7 +92,7 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
-      padding: 26px 0 16px;
+      padding: 26px 0 14px;
     }
 
     @media (min-width: 780px) {
@@ -179,7 +179,7 @@
 
     .search-input {
       flex: 1;
-      min-width: 170px;
+      min-width: 175px;
       padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
@@ -228,34 +228,76 @@
       transform: translateY(-1px);
     }
 
+    /* Botones dedicados de categorías */
     .cats-strip {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      padding: 4px 0 16px;
-      scrollbar-width: none;
+      padding: 6px 0 14px;
     }
 
-    .cats-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-chip {
-      white-space: nowrap;
+    .cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 14px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .cat-chip.active {
+    .cat-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .cat-btn.active {
       background: var(--pill-bg);
       color: var(--pill-fg);
       border-color: var(--pill-bg);
+    }
+
+    .cat-count {
+      font-size: 0.72rem;
+      opacity: 0.72;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(156, 163, 175, 0.18);
+    }
+
+    /* Sugerencia de categoría al buscar palabras clave */
+    .suggestion-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 0 0 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .suggestion-bar.visible {
+      display: flex;
+    }
+
+    .suggest-chip {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .suggest-chip:hover {
+      background: var(--pill-bg);
+      color: var(--pill-fg);
     }
 
     main {
@@ -650,12 +692,18 @@
           </div>
         </div>
         <div class="nav-controls">
-          <input type="search" class="search-input" id="searchInput" placeholder="Buscar tema..." aria-label="Buscar tema" />
+          <input type="search" class="search-input" id="searchInput" placeholder="Buscar auto, wifi, batería, ia..." aria-label="Buscar palabra clave" />
           <button type="button" class="btn-ghost" id="refreshBtn">Actualizar</button>
           <button type="button" class="btn-ghost" id="themeBtn">Modo claro</button>
         </div>
       </div>
+
       <nav class="cats-strip" id="catsBar" aria-label="Categorías"></nav>
+
+      <div class="suggestion-bar" id="suggestionBar" aria-live="polite">
+        <span>Categorías recomendadas:</span>
+        <div id="suggestionChips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+      </div>
     </div>
   </header>
 
@@ -677,12 +725,43 @@
 
   <script>
     const CATEGORIES = ["Todas", "IA y Software", "Hardware y Redes", "Ciberseguridad"];
+
+    const KEYWORD_CATEGORY_MAP = [
+      {
+        category: "Hardware y Redes",
+        keywords: [
+          "auto", "autos", "carro", "carros", "coche", "coches", "vehiculo", "vehículo",
+          "camara", "cámara", "sensor", "sensores", "pantalla", "gps", "mapa", "navegacion", "navegación",
+          "wifi", "wi-fi", "router", "red", "redes", "internet", "senal", "señal",
+          "bateria", "batería", "carga", "cargador", "disco", "memoria", "hardware", "pieza", "piezas"
+        ]
+      },
+      {
+        category: "IA y Software",
+        keywords: [
+          "ia", "inteligencia artificial", "asistente", "software", "app", "apps", "aplicacion", "aplicación",
+          "aplicaciones", "actualizacion", "actualización", "actualizaciones", "sistema", "espacio",
+          "almacenamiento", "escribir", "buscar", "organizar", "programa"
+        ]
+      },
+      {
+        category: "Ciberseguridad",
+        keywords: [
+          "seguridad", "ciberseguridad", "contrasena", "contraseña", "contraseñas", "clave",
+          "permiso", "permisos", "privacidad", "enlace", "enlaces", "engano", "engaño", "estafa",
+          "fraude", "respaldo", "respaldos", "copia", "cuenta", "cuentas", "doble factor", "verificacion", "verificación"
+        ]
+      }
+    ];
+
     let articles = [];
     let currentCategory = "Todas";
     let searchQuery = "";
 
     const statusLine = document.getElementById("statusLine");
     const catsBar = document.getElementById("catsBar");
+    const suggestionBar = document.getElementById("suggestionBar");
+    const suggestionChips = document.getElementById("suggestionChips");
     const heroContainer = document.getElementById("heroContainer");
     const bentoContainer = document.getElementById("bentoContainer");
     const spotlightContainer = document.getElementById("spotlightContainer");
@@ -692,13 +771,19 @@
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalPanel = document.getElementById("modalPanel");
 
+    function countByCategory(cat) {
+      if (cat === "Todas") return articles.length;
+      return articles.filter((a) => a.category === cat).length;
+    }
+
     function renderCats() {
       catsBar.innerHTML = "";
       CATEGORIES.forEach((cat) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "cat-chip" + (cat === currentCategory ? " active" : "");
-        btn.textContent = cat;
+        btn.className = "cat-btn" + (cat === currentCategory ? " active" : "");
+        const total = countByCategory(cat);
+        btn.innerHTML = `<span>${cat}</span><span class="cat-count">${total}</span>`;
         btn.addEventListener("click", () => {
           currentCategory = cat;
           renderCats();
@@ -706,6 +791,48 @@
         });
         catsBar.appendChild(btn);
       });
+    }
+
+    function recommendCategories(term) {
+      const clean = term.trim().toLowerCase();
+      if (!clean) {
+        suggestionBar.classList.remove("visible");
+        suggestionChips.innerHTML = "";
+        return;
+      }
+
+      const scored = KEYWORD_CATEGORY_MAP.map((group) => {
+        let hits = 0;
+        group.keywords.forEach((kw) => {
+          if (clean.includes(kw) || kw.includes(clean)) {
+            hits += 1;
+          }
+        });
+        return { category: group.category, hits };
+      })
+        .filter((item) => item.hits > 0)
+        .sort((a, b) => b.hits - a.hits);
+
+      if (scored.length === 0) {
+        suggestionBar.classList.remove("visible");
+        suggestionChips.innerHTML = "";
+        return;
+      }
+
+      suggestionChips.innerHTML = "";
+      scored.forEach((item) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "suggest-chip";
+        chip.textContent = `${item.category} (${countByCategory(item.category)})`;
+        chip.addEventListener("click", () => {
+          currentCategory = item.category;
+          renderCats();
+          renderLayout();
+        });
+        suggestionChips.appendChild(chip);
+      });
+      suggestionBar.classList.add("visible");
     }
 
     function openArticle(item) {
@@ -761,7 +888,7 @@
       spotlightContainer.innerHTML = "";
 
       if (filtered.length === 0) {
-        heroContainer.innerHTML = `<div class="empty-state">No hay noticias que coincidan con tu búsqueda o categoría.</div>`;
+        heroContainer.innerHTML = `<div class="empty-state">No hay noticias que coincidan con tu búsqueda o categoría actual.</div>`;
         return;
       }
 
@@ -872,6 +999,7 @@
         const data = await res.json();
         articles = Array.isArray(data) ? data : [];
         statusLine.textContent = "Edición diaria activa · Por Sebastián Roque Vizcaino";
+        renderCats();
         renderLayout();
       } catch (err) {
         statusLine.textContent = "Error al cargar noticias.json · Por Sebastián Roque Vizcaino";
@@ -881,6 +1009,7 @@
 
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
+      recommendCategories(searchQuery);
       renderLayout();
     });
 
