@@ -520,9 +520,9 @@
       padding: 0 0 12px;
     }
 
-    /* Barra superior del apartado con tache (✕) para volver al inicio */
+    /* Solo visible cuando estás dentro de otro menú/filtro o búsqueda */
     .section-top-bar {
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -531,6 +531,10 @@
       border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--line);
+    }
+
+    .section-top-bar.visible {
+      display: flex;
     }
 
     .section-top-label {
@@ -1170,7 +1174,6 @@
       color: var(--muted);
     }
 
-    /* Galería visual inferior para repartir imágenes y dar atractivo al cierre */
     .visual-footer-strip {
       display: grid;
       grid-template-columns: 1fr;
@@ -1295,7 +1298,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1308,6 +1311,7 @@
     }
 
     .modal-panel {
+      position: relative;
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line);
@@ -1318,11 +1322,43 @@
       overflow-y: auto;
     }
 
+    .modal-hero-wrap {
+      position: relative;
+    }
+
     .modal-panel img {
       width: 100%;
       max-height: 260px;
       object-fit: cover;
       display: block;
+    }
+
+    /* Botón tache (✕) arriba a la derecha al leer una nota */
+    .modal-x-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(7, 8, 10, 0.82);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .modal-x-btn:hover {
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      transform: scale(1.05);
     }
 
     .modal-inner {
@@ -1446,10 +1482,10 @@
   <main class="wrap">
     <div class="section-top-bar" id="sectionTopBar">
       <span class="section-top-label">
-        <span>Apartado activo:</span>
+        <span>Vista activa:</span>
         <strong id="activeSectionLabel">Tecnología</strong>
       </span>
-      <button type="button" class="btn-close-section" id="closeSectionBtn" title="Salir al inicio" aria-label="Salir del apartado y volver al inicio">
+      <button type="button" class="btn-close-section" id="closeSectionBtn" title="Volver al inicio" aria-label="Volver al inicio">
         <span>✕</span>
         <span>Inicio</span>
       </button>
@@ -1668,6 +1704,7 @@
     const suggestionBar = document.getElementById("suggestionBar");
     const suggestionChips = document.getElementById("suggestionChips");
     const filterSummary = document.getElementById("filterSummary");
+    const sectionTopBar = document.getElementById("sectionTopBar");
     const activeSectionLabel = document.getElementById("activeSectionLabel");
     const closeSectionBtn = document.getElementById("closeSectionBtn");
     const visualFooterStrip = document.getElementById("visualFooterStrip");
@@ -1752,6 +1789,22 @@
       clearSearchBtn.classList.toggle("visible", searchQuery.trim().length > 0);
     }
 
+    function syncSubMenuBar() {
+      const cfg = getSecCfg();
+      const hasSearch = searchQuery.trim().length > 0;
+      const isOtherMenu = currentSection !== "tech" || currentCategory !== "Todas" || hasSearch;
+
+      if (hasSearch) {
+        activeSectionLabel.textContent = `${cfg.label} · Búsqueda "${searchQuery.trim()}"`;
+      } else if (currentCategory !== "Todas") {
+        activeSectionLabel.textContent = `${cfg.label} · ${currentCategory}`;
+      } else {
+        activeSectionLabel.textContent = cfg.label;
+      }
+
+      sectionTopBar.classList.toggle("visible", isOtherMenu);
+    }
+
     function applySectionTheme() {
       const cfg = getSecCfg();
       document.body.classList.remove("theme-gaming", "theme-sports", "theme-movies");
@@ -1759,7 +1812,6 @@
         document.body.classList.add(cfg.bodyClass);
       }
       brandMark.textContent = cfg.mark;
-      activeSectionLabel.textContent = cfg.label;
       aboutBgImg.src = cfg.fallbackImage;
     }
 
@@ -1767,11 +1819,11 @@
       try {
         const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
         if (savedTheme === "light") document.body.classList.add("light");
-        const savedSec = localStorage.getItem(SECTION_STORAGE_KEY);
-        if (savedSec && SECTIONS_CONFIG[savedSec]) currentSection = savedSec;
       } catch (e) {}
+      currentSection = "tech";
       applySectionTheme();
       syncThemeButton();
+      syncSubMenuBar();
     }
 
     function renderSectionsBar() {
@@ -1794,6 +1846,7 @@
           } catch (e) {}
           applySectionTheme();
           applySectionChrome();
+          syncSubMenuBar();
           loadNews();
         });
         sectionsBar.appendChild(btn);
@@ -1809,17 +1862,26 @@
       renderSectionsBar();
       renderCats();
       recommendCategories(searchQuery);
+      syncSubMenuBar();
     }
 
     function goToStartPage() {
+      const sectionChanged = currentSection !== "tech";
+      currentSection = "tech";
       currentCategory = "Todas";
       searchQuery = "";
       searchInput.value = "";
       syncClearButton();
       recommendCategories("");
-      renderCats();
-      renderLayout();
+      applySectionTheme();
+      applySectionChrome();
+      syncSubMenuBar();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      if (sectionChanged) {
+        loadNews();
+      } else {
+        renderLayout();
+      }
     }
 
     function countByCategory(cat) {
@@ -1839,6 +1901,7 @@
         btn.addEventListener("click", () => {
           currentCategory = cat;
           renderCats();
+          syncSubMenuBar();
           renderLayout();
         });
         catsBar.appendChild(btn);
@@ -1890,6 +1953,7 @@
         chip.addEventListener("click", () => {
           currentCategory = item.category;
           renderCats();
+          syncSubMenuBar();
           renderLayout();
         });
         suggestionChips.appendChild(chip);
@@ -1959,7 +2023,10 @@
         : "";
 
       modalPanel.innerHTML = `
-        <img src="${safeImageSrc(item.image)}" alt="${escapeHTML(item.title)}" />
+        <div class="modal-hero-wrap">
+          <img src="${safeImageSrc(item.image)}" alt="${escapeHTML(item.title)}" />
+          <button type="button" class="modal-x-btn" id="modalTopCloseBtn" title="Cerrar lectura" aria-label="Cerrar lectura">✕</button>
+        </div>
         <div class="modal-inner">
           <span class="eyebrow">${escapeHTML(item.category)}${item.topic ? ` · ${escapeHTML(item.topic)}` : ""}</span>
           <h2>${escapeHTML(item.title)}</h2>
@@ -1982,9 +2049,11 @@
 
       applyImageFallbacks(modalPanel);
       modalBackdrop.classList.add("open");
-      const closeBtn = document.getElementById("closeModalBtn");
-      closeBtn.addEventListener("click", closeModal);
-      closeBtn.focus();
+      const topCloseBtn = document.getElementById("modalTopCloseBtn");
+      const bottomCloseBtn = document.getElementById("closeModalBtn");
+      topCloseBtn.addEventListener("click", closeModal);
+      bottomCloseBtn.addEventListener("click", closeModal);
+      topCloseBtn.focus();
     }
 
     function resetFilters() {
@@ -1994,6 +2063,7 @@
       syncClearButton();
       recommendCategories("");
       renderCats();
+      syncSubMenuBar();
       renderLayout();
     }
 
@@ -2364,6 +2434,7 @@
       searchQuery = e.target.value;
       syncClearButton();
       recommendCategories(searchQuery);
+      syncSubMenuBar();
       renderLayout();
     });
 
@@ -2372,6 +2443,7 @@
       searchInput.value = "";
       syncClearButton();
       recommendCategories("");
+      syncSubMenuBar();
       renderLayout();
       searchInput.focus();
     });
