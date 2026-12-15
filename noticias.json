@@ -1,182 +1,132 @@
- [
+[
   {
-    "id": 1,
-    "title": "Pantallas, cámaras y sensores en los autos: cómo funcionan y qué cuidar en el día a día",
-    "category": "Hardware y Redes",
-    "topic": "Autos y tecnología",
-    "date": "2026-12-14",
-    "readTime": "4 min",
-    "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Cámaras, radares y pantallas facilitan maniobras y navegación, pero necesitan lentes limpios y buena energía eléctrica para funcionar sin fallos.",
-    "whatHappened": "Los vehículos actuales combinan pantallas táctiles, cámaras de reversa, sensores de proximidad y electrónica de asistencia. Si el lente está sucio o el voltaje del auto baja, pueden aparecer alertas confusas o desconexiones.",
-    "whyItMatters": "Saber qué limpia o estabiliza estos sistemas te ahorra sustos en el tablero y mantiene la ayuda visual en su punto cuando estacionas o avanzas en tráfico pesado.",
-    "plainLanguage": "Los sensores y cámaras son como los ojos de apoyo del auto: con polvo, lluvia o baja energía, ven a medias.",
-    "dailyTip": "Limpia cámaras y sensores con un paño suave y evita conectar cargadores o accesorios defectuosos en la toma del auto.",
-    "keyPoints": [
-      "Lentes sucios o con lodo alteran la lectura de cámaras y sensores.",
-      "Una batería de auto sana evita reinicios o avisos falsos en pantalla.",
-      "La asistencia electrónica apoya al conductor, no reemplaza su atención."
-    ]
-  },
-  {
-    "id": 2,
-    "title": "Mito vs. realidad: cerrar todas las apps a la fuerza no siempre ahorra batería ni acelera el celular",
+    "id": "glob-tech-1",
     "category": "IA y Software",
-    "topic": "Mitos en celulares",
+    "topic": "Interfaz por voz",
+    "title": "OpenAI presenta Skydive para controlar la computadora por voz",
     "date": "2026-12-14",
     "readTime": "3 min",
-    "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Los sistemas actuales gestionan la memoria automáticamente; matar apps a cada rato puede gastar más energía al volver a abrirlas desde cero.",
-    "whatHappened": "Existe la costumbre de deslizar y cerrar todas las aplicaciones abiertas cada pocos minutos creyendo que así rinde más el teléfono o dura más la pila. En realidad, los sistemas modernos pausan apps en segundo plano y volver a cargarlas desde cero exige trabajo extra del procesador.",
-    "whyItMatters": "Entender qué sí gasta energía —como el brillo alto, el calor, la mala señal o una app con ubicación continua— te ayuda a cuidar el celular con acciones que de verdad funcionan.",
-    "plainLanguage": "Dejar una app pausada en la lista es como dejar un libro marcado; cerrarla y abrirla de nuevo cada cinco minutos es guardarlo y sacarlo de la caja a cada rato.",
-    "dailyTip": "Cierra a la fuerza solo una app que se haya quedado trabada o comportándose mal; para lo demás, deja que el sistema administre la memoria.",
+    "author": "Mtro. Sebastián Roque Vizcaino",
+    "summary": "La compañía anunció una interfaz enfocada en ejecutar acciones en el sistema mediante comandos de voz en tiempo real.",
+    "plainLanguage": "Permite operar tareas de escritorio y flujos de trabajo hablando, sin depender tanto del teclado o el ratón.",
+    "whatHappened": "OpenAI dio a conocer Skydive con demostraciones de gestión de correo, agenda y tareas de diseño asistidas por voz.",
+    "whyItMatters": "Acelera el paso de asistentes de texto a agentes operativos dentro del entorno de trabajo diario.",
     "keyPoints": [
-      "Reabrir una app desde cero puede requerir más energía que retomarla pausada.",
-      "El calor, el brillo de pantalla y el uso continuo pesan más en la batería.",
-      "Forzar el cierre sirve cuando una aplicación se congela o falla."
-    ]
-  },
-  {
-    "id": 3,
-    "title": "Por qué el Wi-Fi y el router de casa o la oficina a veces fallan aunque tengas buen internet",
-    "category": "Hardware y Redes",
-    "topic": "Wi-Fi y redes",
-    "date": "2026-12-13",
-    "readTime": "4 min",
-    "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80",
-    "summary": "El lugar donde pones el router, los muros y la cantidad de equipos conectados influyen tanto en la estabilidad como el plan contratado.",
-    "whatHappened": "Muchos cortes o lentitudes ocurren dentro de casa o la oficina antes de salir a internet: equipos encerrados, puestos en el suelo o rodeados de obstáculos, además de varios dispositivos descargando o transmitiendo a la vez.",
-    "whyItMatters": "Mejorar la ubicación del router y mantener la red ventilada hace que videollamadas, clases y videos corran más parejos sin tener que cambiar de plan.",
-    "plainLanguage": "El internet es la tubería de afuera y el Wi-Fi es cómo se reparte el agua adentro: si la llave está tapada o gotea por todos lados, llega menos presión.",
-    "dailyTip": "Pon el router en un sitio alto, abierto y cercano a donde más trabajas o navegas, lejos de rincones cerrados.",
-    "keyPoints": [
-      "La altura y ventilación del router mejoran el alcance de la señal.",
-      "Varios equipos activos al tiempo reparten la conexión disponible.",
-      "Reiniciar el router de vez en cuando limpia bloqueos temporales."
-    ]
-  },
-  {
-    "id": 4,
-    "title": "Cómo pedir mejor a la inteligencia artificial para obtener respuestas claras y útiles",
-    "category": "IA y Software",
-    "topic": "IA cotidiana",
-    "date": "2026-12-13",
-    "readTime": "3 min",
-    "author": "Sebastián Roque Vizcaino",
+      "Control de tareas en tiempo real mediante voz.",
+      "Automatización de flujos cotidianos de productividad.",
+      "Enfoque en rapidez frente a pasos manuales."
+    ],
+    "dailyTip": "Revisa permisos de micrófono y accesibilidad antes de activar automatizaciones sobre cuentas activas.",
     "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Dar contexto, pedir un formato sencillo y verificar los datos clave marca la diferencia entre una respuesta vaga y una ayuda práctica.",
-    "whatHappened": "Las herramientas de IA responden mejor cuando se les explica para quién es la respuesta, qué objetivo buscas y cómo quieres verla (por ejemplo, en pasos cortos o con un ejemplo cotidiano).",
-    "whyItMatters": "Aprender a formular buenas preguntas te ahorra tiempo al estudiar, redactar o resolver dudas técnicas sin perderte en respuestas demasiado largas o abstractas.",
-    "plainLanguage": "Pedir algo a la IA es como darle indicaciones a un ayudante: cuanto más claro le digas qué necesitas y en qué tono, mejor sale el borrador.",
-    "dailyTip": "Agrega siempre el nivel y el formato que quieres, por ejemplo: 'Explícalo como para principiante en 4 puntos'.",
-    "keyPoints": [
-      "El contexto y el formato pedido mejoran mucho la calidad de la respuesta.",
-      "Dividir una duda grande en pasos evita respuestas confusas.",
-      "Siempre conviene revisar los datos importantes antes de darlos por buenos."
+    "links": [
+      {
+        "label": "Al Jazeera Tech",
+        "url": "https://www.aljazeera.com/economy/2026/12/15/openai-launches-ai-interface-for-controlling-computer-by-voice"
+      }
     ]
   },
   {
-    "id": 5,
-    "title": "Mito vs. realidad: navegar en modo incógnito no te vuelve invisible en internet",
+    "id": "glob-tech-2",
     "category": "Ciberseguridad",
-    "topic": "Privacidad web",
-    "date": "2026-12-12",
+    "topic": "G20 y defensa digital",
+    "title": "Gobiernos y líderes de IA debaten defensa ante ciberataques",
+    "date": "2026-12-14",
     "readTime": "3 min",
-    "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1200&q=80",
-    "summary": "La ventana privada evita guardar historial o sesiones en ese dispositivo, pero no oculta tu actividad ante la red, el proveedor o los sitios que visitas.",
-    "whatHappened": "Mucha gente usa el modo incógnito pensando que nadie puede rastrear lo que hace. Ese modo solo impide que el navegador guarde tu historial, cookies o contraseñas al cerrar la ventana en ese equipo.",
-    "whyItMatters": "Saber qué hace y qué no hace el modo incógnito evita confianzas excesivas en redes públicas o al abrir enlaces dudosos.",
-    "plainLanguage": "El modo incógnito es como no anotar en tu libreta personal lo que leíste, no como ponerte una capa invisible en la calle.",
-    "dailyTip": "Usa ventana privada cuando entres a una cuenta en un equipo prestado o quieras evitar sesiones guardadas, y cuida igual los enlaces que abres.",
+    "author": "Mtro. Sebastián Roque Vizcaino",
+    "summary": "En la antesala de encuentros internacionales, autoridades y empresas tecnológicas revisan riesgos de ciberataques impulsados por IA.",
+    "plainLanguage": "A mayor capacidad de los modelos de IA, más urgente es reforzar defensas y estándares de seguridad digital.",
+    "whatHappened": "Representantes de países del G20 y ejecutivos del sector tecnológico abordaron medidas de contención y resiliencia frente a amenazas automatizadas.",
+    "whyItMatters": "Marca la agenda regulatoria y de seguridad para organizaciones y usuarios en el cierre del año.",
     "keyPoints": [
-      "No guarda historial ni sesiones locales al cerrar la ventana.",
-      "No oculta tu conexión ante la red ni ante los sitios visitados.",
-      "No sustituye buenas prácticas de seguridad ni contraseñas sólidas."
+      "Foco en prevención frente a amenazas asistidas por IA.",
+      "Coordinación entre sector público y proveedores tecnológicos.",
+      "Mayor exigencia en auditoría y control de accesos."
+    ],
+    "dailyTip": "Mantén autenticación en dos pasos activa y desconfía de mensajes urgentes o solicitudes fuera de canal.",
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+    "links": [
+      {
+        "label": "The Guardian",
+        "url": "https://www.theguardian.com/us-news/2026/dec/13/ai-leaders-g20-meeting-miami-cyberattacks"
+      }
     ]
   },
   {
-    "id": 6,
-    "title": "Mapas, GPS y conexión en el auto: cómo evitar sustos o distracciones en ruta",
+    "id": "glob-tech-3",
     "category": "Hardware y Redes",
-    "topic": "Autos y navegación",
-    "date": "2026-12-12",
-    "readTime": "3 min",
-    "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Programar la ruta antes de salir, descargar mapas de tu zona y fijar bien el celular hace el trayecto más tranquilo y seguro.",
-    "whatHappened": "Las caídas de señal móvil en zonas de paso o cambios de ruta repentinos suelen llevar a manipular el teléfono mientras se conduce. Descargar mapas sin conexión y fijar la ruta antes de arrancar evita ese problema.",
-    "whyItMatters": "Menos distracciones al volante y mapas listos sin señal significan traslados más ordenados en ciudad o carretera.",
-    "plainLanguage": "Bajar el mapa antes de salir es como llevar la ruta lista aunque el teléfono pierda cobertura a mitad del camino.",
-    "dailyTip": "Configura tu destino antes de iniciar la marcha y descarga los mapas de tu ciudad para usarlos sin datos.",
+    "topic": "Infraestructura global",
+    "title": "Meta restablece servicios tras interrupciones globales",
+    "date": "2026-12-14",
+    "readTime": "2 min",
+    "author": "Mtro. Sebastián Roque Vizcaino",
+    "summary": "Se reportaron incidencias en servicios y herramientas de comunicación a nivel internacional antes de su restablecimiento.",
+    "plainLanguage": "Cuando falla una plataforma masiva, los canales alternativos de contacto evitan frenar la operación.",
+    "whatHappened": "Usuarios y negocios en distintos países reportaron fallas en plataformas y herramientas de Meta que fueron atendidas y restablecidas.",
+    "whyItMatters": "Evidencia lo dependientes que son la atención a clientes y la comunicación diaria de una sola nube o plataforma.",
     "keyPoints": [
-      "Definir la ruta antes de avanzar evita manipular el equipo manejando.",
-      "Los mapas descargados respaldan cuando baja o se corta la señal.",
-      "Un soporte firme mantiene la guía visible sin estorbar la vista."
+      "Incidencias reportadas en múltiples regiones del mundo.",
+      "Afectación puntual en herramientas empresariales y mensajería.",
+      "Servicio restablecido tras intervención técnica."
+    ],
+    "dailyTip": "Conserva un medio de contacto directo (correo o teléfono) fuera de aplicaciones de mensajería para avisos críticos.",
+    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    "links": [
+      {
+        "label": "La Jornada",
+        "url": "https://www.jornada.com.mx/noticia/2026/12/14/ciencia-y-tecnologia/instagram-y-whatsapp-caidos-meta-restablece-sus-servicios-tras-falla-mundial"
+      }
     ]
   },
   {
-    "id": 7,
-    "title": "Contraseñas seguras y doble confirmación: cómo blindar tus cuentas sin complicarte",
-    "category": "Ciberseguridad",
-    "topic": "Seguridad en cuentas",
-    "date": "2026-12-11",
+    "id": "glob-tech-4",
+    "category": "Hardware y Redes",
+    "topic": "Semiconductores",
+    "title": "Controles de exportación y desvíos tensan el mercado de chips",
+    "date": "2026-12-08",
     "readTime": "3 min",
-    "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80",
-    "summary": "No repetir claves y activar un segundo paso de confirmación frena la mayoría de los intentos de acceso no autorizado.",
-    "whatHappened": "Reutilizar la misma contraseña en distintos servicios facilita que un problema en un sitio comprometa otros. Combinar claves distintas con la verificación en dos pasos agrega una segunda barrera real.",
-    "whyItMatters": "Proteger tu correo principal y tus cuentas sensibles evita pérdidas de acceso o molestias difíciles de recuperar.",
-    "plainLanguage": "La doble confirmación es como pedir un segundo pase de seguridad aunque ya conozcan tu contraseña.",
-    "dailyTip": "Activa la verificación en dos pasos primero en tu correo y en las cuentas donde guardas archivos o pagos.",
+    "author": "Mtro. Sebastián Roque Vizcaino",
+    "summary": "Las restricciones comerciales sobre procesadores avanzados siguen reconfigurando rutas logísticas y presupuestos de cómputo.",
+    "plainLanguage": "Las reglas sobre chips de alto rendimiento encarecen y retrasan hardware clave para centros de datos e IA.",
+    "whatHappened": "Reportes internacionales señalan desvíos logísticos, mayor vigilancia aduanera y revisiones de gasto en infraestructura de inteligencia artificial.",
+    "whyItMatters": "La disponibilidad de hardware especializado define costos, tiempos de entrega y ritmo de despliegue tecnológico.",
     "keyPoints": [
-      "No repetir contraseñas limita el impacto de cualquier filtración.",
-      "La doble confirmación bloquea accesos aunque adivinen tu clave.",
-      "Revisar sesiones activas ayuda a detectar entradas desconocidas."
-    ]
-  },
-  {
-    "id": 8,
-    "title": "Por qué las actualizaciones y las copias de respaldo son tu mejor red de seguridad",
-    "category": "IA y Software",
-    "topic": "Mantenimiento y respaldos",
-    "date": "2026-12-10",
-    "readTime": "3 min",
-    "author": "Sebastián Roque Vizcaino",
+      "Mayor control aduanero sobre hardware de cómputo avanzado.",
+      "Ajustes en logística y ensamblaje de componentes.",
+      "Revisión de retorno de inversión en proyectos de IA."
+    ],
+    "dailyTip": "Planifica compras de hardware con anticipación y prioriza equipos compatibles con tus cargas reales.",
     "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Instalar actualizaciones corrige fallos y huecos conocidos, mientras que los respaldos te salvan si un equipo falla o se pierde.",
-    "whatHappened": "Los sistemas reciben parches para mejorar estabilidad y cerrar fallos de seguridad, y los respaldos mantienen a salvo fotos y documentos ante fallos físicos o extravíos.",
-    "whyItMatters": "Tener respaldos al día convierte un imprevisto grave en algo recuperable en minutos, y actualizar mantiene estables tus apps y equipos.",
-    "plainLanguage": "Actualizar es mantener al día el sistema, y respaldar es tener una copia guardada por si algo pasa con el equipo.",
-    "dailyTip": "Programa respaldos periódicos de tus archivos importantes y deja que las actualizaciones se instalen en momentos de descanso.",
-    "keyPoints": [
-      "Las actualizaciones corrigen errores y cierran fallos conocidos.",
-      "Un respaldo evita perder fotos o documentos ante un accidente.",
-      "Son dos hábitos sencillos con gran impacto en el día a día."
+    "links": [
+      {
+        "label": "Infobae Tecno",
+        "url": "https://www.infobae.com/america/mundo/2026/12/08/contrabando-de-chips-de-nvidia-a-china-las-redes-buscan-abastecerse-en-europa-ante-el-bloqueo-al-mercado-en-el-sureste-asiatico/"
+      }
     ]
   },
   {
-    "id": 9,
-    "title": "Qué revisar antes de comprar o cambiar un celular o equipo para no pagar de más",
-    "category": "Hardware y Redes",
-    "topic": "Guía de compra",
-    "date": "2026-12-09",
-    "readTime": "4 min",
-    "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Fijarte en el almacenamiento real, la batería, las actualizaciones y tu uso cotidiano evita gastar en funciones que no vas a aprovechar.",
-    "whatHappened": "Al elegir un teléfono o equipo nuevo, las fichas técnicas suelen destacar números llamativos que no siempre importan tanto como el espacio disponible, la autonomía real o el tiempo de soporte del fabricante.",
-    "whyItMatters": "Elegir según tu uso real —y no solo por moda o publicidad— te da un equipo más útil por más tiempo y cuida tu presupuesto.",
-    "plainLanguage": "Comprar tecnología con cabeza es elegir lo que encaja con tu rutina diaria, no pagar por extras que nunca vas a usar.",
-    "dailyTip": "Haz una lista rápida de tus 3 usos principales diarios y prioriza buen almacenamiento, batería confiable y respaldo de software.",
+    "id": "glob-tech-5",
+    "category": "Ciberseguridad",
+    "topic": "Criptografía post-cuántica",
+    "title": "Agencias y firmas tech impulsan transición post-cuántica",
+    "date": "2026-12-04",
+    "readTime": "3 min",
+    "author": "Mtro. Sebastián Roque Vizcaino",
+    "summary": "El avance de modelos avanzados acelera el llamado a migrar sistemas de cifrado hacia estándares resistentes a amenazas futuras.",
+    "plainLanguage": "Actualizar protocolos de cifrado hoy protege datos sensibles frente a capacidades de cálculo más potentes.",
+    "whatHappened": "Entidades de ciberseguridad y empresas tecnológicas remarcaron la necesidad de actualizar cifrado y renovar dispositivos de red.",
+    "whyItMatters": "La transición criptográfica impacta servidores, cortafuegos, sensores conectados y políticas de cumplimiento.",
     "keyPoints": [
-      "El almacenamiento y la batería impactan directo en la comodidad diaria.",
-      "Tu uso real importa más que las especificaciones más llamativas.",
-      "Comparar con calma evita compras apresuradas o costosas."
+      "Impulso a estándares de cifrado post-cuántico.",
+      "Actualización gradual de redes y equipos perimetrales.",
+      "Prioridad sobre datos de largo plazo y accesos críticos."
+    ],
+    "dailyTip": "Mantén firmwares de routers, sistemas operativos y navegadores en versiones con soporte activo.",
+    "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+    "links": [
+      {
+        "label": "Morningstar",
+        "url": "https://global.morningstar.com/en-gb/stocks/why-ais-threat-encryption-is-good-news-cybersecurity-stocks"
+      }
     ]
   }
 ]
