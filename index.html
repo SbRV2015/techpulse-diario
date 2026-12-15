@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechPulse Diario – Tecnología, Videojuegos, Deportes y Series y Películas</title>
-  <meta name="description" content="Edición diaria por Mtro. Sebastián Roque Vizcaino: Tecnología, Videojuegos, Deportes y Series y Películas." />
+  <title>TechPulse – Tecnología, Videojuegos, Deportes y Series y Películas</title>
+  <meta name="description" content="Edición por Mtro. Sebastián Roque Vizcaino: Tecnología, Videojuegos, Deportes y Series y Películas." />
   <meta name="author" content="Mtro. Sebastián Roque Vizcaino" />
   <meta name="robots" content="index, follow" />
 
@@ -12,7 +12,7 @@
   <meta name="google-site-verification" content="TU_CODIGO_DE_VERIFICACION_AQUI" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="TechPulse Diario – Edición Editorial" />
+  <meta property="og:title" content="TechPulse – Edición Editorial" />
   <meta property="og:description" content="Tecnología, videojuegos, deportes y series y películas por Mtro. Sebastián Roque Vizcaino." />
   <meta property="og:locale" content="es_MX" />
 
@@ -20,8 +20,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": "TechPulse Diario",
-    "description": "Publicación editorial diaria sobre tecnología, videojuegos, deportes y series y películas.",
+    "name": "TechPulse",
+    "description": "Publicación editorial sobre tecnología, videojuegos, deportes y series y películas.",
     "author": {
       "@type": "Person",
       "name": "Mtro. Sebastián Roque Vizcaino"
@@ -203,10 +203,20 @@
       gap: 6px;
     }
 
-    .brand-row {
-      display: flex;
+    .brand-home-btn {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      width: fit-content;
+    }
+
+    .brand-home-btn:hover .brand-title {
+      opacity: 0.88;
     }
 
     .brand-mark {
@@ -225,7 +235,7 @@
     }
 
     .brand-title {
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.05;
@@ -236,7 +246,7 @@
 
     @media (min-width: 720px) {
       .brand-title {
-        font-size: 2.35rem;
+        font-size: 2.45rem;
       }
     }
 
@@ -381,7 +391,6 @@
       margin-top: 12px;
     }
 
-    /* Carrusel horizontal limpio en móvil para ahorrar espacio vertical */
     .sections-bar,
     .cats-strip {
       display: flex;
@@ -511,8 +520,55 @@
       padding: 0 0 12px;
     }
 
+    /* Barra superior del apartado con tache (✕) para volver al inicio */
+    .section-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .section-top-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .section-top-label strong {
+      color: var(--ink);
+    }
+
+    .btn-close-section {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-close-section:hover {
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      border-color: var(--pill-bg);
+    }
+
     main {
-      padding: 12px 0 56px;
+      padding: 8px 0 56px;
     }
 
     .hero-showcase {
@@ -1114,20 +1170,99 @@
       color: var(--muted);
     }
 
+    /* Galería visual inferior para repartir imágenes y dar atractivo al cierre */
+    .visual-footer-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 760px) {
+      .visual-footer-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .visual-tile {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 165px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .visual-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .visual-tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+
+    .visual-tile-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 8, 10, 0.15) 0%, rgba(7, 8, 10, 0.9) 100%);
+    }
+
+    .visual-tile-copy {
+      position: relative;
+      z-index: 2;
+      color: #f8fafc;
+    }
+
+    .visual-tile-copy strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
     .about-strip {
+      position: relative;
+      overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 24px 22px;
+      padding: 26px 22px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
     }
 
+    .about-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .about-col {
+      position: relative;
+      z-index: 2;
+    }
+
     @media (min-width: 760px) {
       .about-strip {
         grid-template-columns: 1.1fr 0.9fr;
-        padding: 28px 30px;
+        padding: 30px 32px;
       }
     }
 
@@ -1277,13 +1412,13 @@
     <div class="wrap">
       <div class="nav-bar">
         <div class="brand">
-          <div class="brand-row">
+          <button type="button" class="brand-home-btn" id="brandHomeBtn" title="Regresar al inicio" aria-label="TechPulse – Regresar al inicio">
             <span class="brand-mark" id="brandMark">TP</span>
-            <div class="brand-title">TechPulse Diario</div>
-          </div>
+            <span class="brand-title">TechPulse</span>
+          </button>
           <div class="brand-meta">
             <span class="live-dot"></span>
-            <span id="statusLine">Cargando edición diaria · Por Mtro. Sebastián Roque Vizcaino</span>
+            <span id="statusLine">Cargando edición · Por Mtro. Sebastián Roque Vizcaino</span>
           </div>
         </div>
         <div class="nav-controls">
@@ -1309,6 +1444,17 @@
   </header>
 
   <main class="wrap">
+    <div class="section-top-bar" id="sectionTopBar">
+      <span class="section-top-label">
+        <span>Apartado activo:</span>
+        <strong id="activeSectionLabel">Tecnología</strong>
+      </span>
+      <button type="button" class="btn-close-section" id="closeSectionBtn" title="Salir al inicio" aria-label="Salir del apartado y volver al inicio">
+        <span>✕</span>
+        <span>Inicio</span>
+      </button>
+    </div>
+
     <section id="heroContainer"></section>
     <section class="sports-ticker-bar" id="sportsTickerBar" aria-label="Próximo evento deportivo en vivo"></section>
     <section class="sports-schedule-box" id="sportsScheduleBox" aria-label="Agenda en vivo y dónde ver"></section>
@@ -1316,16 +1462,18 @@
     <section id="bentoContainer"></section>
     <section id="spotlightContainer"></section>
     <section id="moreContainer" class="more-section"></section>
+    <section class="visual-footer-strip" id="visualFooterStrip" aria-label="Destacados visuales"></section>
 
     <section class="about-strip" aria-label="Enfoque editorial y quiénes somos">
-      <div>
+      <img class="about-bg-img" id="aboutBgImg" src="" alt="" />
+      <div class="about-col">
         <span class="eyebrow" id="aboutEyebrow">Enfoque editorial</span>
         <h2 id="aboutTitle">Información clara y vigente</h2>
-        <p id="aboutSectionText">Publicación diaria centrada en tecnología, videojuegos, deportes y series y películas con estructura directa y fácil de consultar.</p>
+        <p id="aboutSectionText">Publicación centrada en tecnología, videojuegos, deportes y series y películas con estructura directa y fácil de consultar.</p>
       </div>
-      <div class="about-divider">
+      <div class="about-col about-divider">
         <span class="eyebrow">Quiénes somos</span>
-        <p>TechPulse Diario es una publicación independiente dirigida por el Mtro. Sebastián Roque Vizcaino, enfocada en presentar noticias, agendas en vivo, estrenos y referencias útiles con claridad y rigor.</p>
+        <p>TechPulse es una publicación independiente dirigida por el Mtro. Sebastián Roque Vizcaino, enfocada en presentar noticias, agendas en vivo, estrenos y referencias útiles con claridad y rigor.</p>
       </div>
     </section>
   </main>
@@ -1336,7 +1484,7 @@
 
   <footer>
     <div class="wrap">
-      <p id="footerCopy">TechPulse Diario · Tecnología, Videojuegos, Deportes y Series y Películas · Mtro. Sebastián Roque Vizcaino</p>
+      <p id="footerCopy">TechPulse · Tecnología, Videojuegos, Deportes y Series y Películas · Mtro. Sebastián Roque Vizcaino</p>
     </div>
   </footer>
 
@@ -1352,7 +1500,7 @@
         file: "./noticias.json",
         fallbackImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
         placeholder: "Buscar auto, wifi, batería, ia...",
-        heroEyebrow: "Destacado del día",
+        heroEyebrow: "Destacado",
         heroCta: "Leer nota completa →",
         bentoEyebrow: "Edición principal",
         bentoText: "Cobertura directa sobre hardware, software, redes e inteligencia artificial.",
@@ -1512,6 +1660,7 @@
     let lastTriggerEl = null;
     let countdownTimer = null;
 
+    const brandHomeBtn = document.getElementById("brandHomeBtn");
     const brandMark = document.getElementById("brandMark");
     const statusLine = document.getElementById("statusLine");
     const sectionsBar = document.getElementById("sectionsBar");
@@ -1519,6 +1668,10 @@
     const suggestionBar = document.getElementById("suggestionBar");
     const suggestionChips = document.getElementById("suggestionChips");
     const filterSummary = document.getElementById("filterSummary");
+    const activeSectionLabel = document.getElementById("activeSectionLabel");
+    const closeSectionBtn = document.getElementById("closeSectionBtn");
+    const visualFooterStrip = document.getElementById("visualFooterStrip");
+    const aboutBgImg = document.getElementById("aboutBgImg");
     const aboutEyebrow = document.getElementById("aboutEyebrow");
     const aboutTitle = document.getElementById("aboutTitle");
     const aboutSectionText = document.getElementById("aboutSectionText");
@@ -1606,6 +1759,8 @@
         document.body.classList.add(cfg.bodyClass);
       }
       brandMark.textContent = cfg.mark;
+      activeSectionLabel.textContent = cfg.label;
+      aboutBgImg.src = cfg.fallbackImage;
     }
 
     function initSavedPreferences() {
@@ -1654,6 +1809,17 @@
       renderSectionsBar();
       renderCats();
       recommendCategories(searchQuery);
+    }
+
+    function goToStartPage() {
+      currentCategory = "Todas";
+      searchQuery = "";
+      searchInput.value = "";
+      syncClearButton();
+      recommendCategories("");
+      renderCats();
+      renderLayout();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function countByCategory(cat) {
@@ -1831,6 +1997,35 @@
       renderLayout();
     }
 
+    function renderVisualFooter(list) {
+      visualFooterStrip.innerHTML = "";
+      if (!Array.isArray(list) || list.length === 0) return;
+
+      const picks = list.slice(0, 3);
+      picks.forEach((item) => {
+        const tile = document.createElement("article");
+        tile.className = "visual-tile";
+        tile.tabIndex = 0;
+        tile.innerHTML = `
+          <img src="${safeImageSrc(item.image)}" alt="${escapeHTML(item.title)}" />
+          <div class="visual-tile-shade"></div>
+          <div class="visual-tile-copy">
+            <span class="eyebrow">${escapeHTML(item.topic || item.category)}</span>
+            <strong>${escapeHTML(item.title)}</strong>
+          </div>
+        `;
+        tile.addEventListener("click", (e) => openArticle(item, e.currentTarget));
+        tile.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openArticle(item, tile);
+          }
+        });
+        visualFooterStrip.appendChild(tile);
+      });
+      applyImageFallbacks(visualFooterStrip);
+    }
+
     function renderLayout() {
       const cfg = getSecCfg();
       const needle = searchQuery.trim().toLowerCase();
@@ -1867,6 +2062,7 @@
       bentoContainer.innerHTML = "";
       spotlightContainer.innerHTML = "";
       moreContainer.innerHTML = "";
+      visualFooterStrip.innerHTML = "";
 
       if (countdownTimer) {
         clearInterval(countdownTimer);
@@ -2129,6 +2325,8 @@
           moreGrid.appendChild(box);
         });
       }
+
+      renderVisualFooter(filtered);
     }
 
     async function loadNews() {
@@ -2155,8 +2353,12 @@
         bentoContainer.innerHTML = "";
         spotlightContainer.innerHTML = "";
         moreContainer.innerHTML = "";
+        visualFooterStrip.innerHTML = "";
       }
     }
+
+    brandHomeBtn.addEventListener("click", goToStartPage);
+    closeSectionBtn.addEventListener("click", goToStartPage);
 
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
