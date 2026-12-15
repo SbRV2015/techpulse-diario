@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TechPulse Diario – Tecnología, Deportes y Series y Películas</title>
-  <meta name="description" content="Edición diaria explicada fácil por Sebastián Roque Vizcaino: Tecnología, Deportes y Series y Películas." />
-  <meta name="author" content="Sebastián Roque Vizcaino" />
+  <meta name="description" content="Edición diaria por Mtro. Sebastián Roque Vizcaino: Tecnología, Deportes y Series y Películas." />
+  <meta name="author" content="Mtro. Sebastián Roque Vizcaino" />
   <meta name="robots" content="index, follow" />
 
   <!-- Reemplaza el contenido por tu código de verificación de Google Search Console -->
   <meta name="google-site-verification" content="TU_CODIGO_DE_VERIFICACION_AQUI" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="TechPulse Diario – Explicado fácil" />
-  <meta property="og:description" content="Tecnología, deportes y series y películas con identidad propia por Sebastián Roque Vizcaino." />
+  <meta property="og:title" content="TechPulse Diario – Edición Editorial" />
+  <meta property="og:description" content="Tecnología, deportes y series y películas por Mtro. Sebastián Roque Vizcaino." />
   <meta property="og:locale" content="es_MX" />
 
   <script type="application/ld+json">
@@ -21,39 +21,39 @@
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "TechPulse Diario",
-    "description": "Contenido diario con ambiente propio en tecnología, deportes y series y películas.",
+    "description": "Publicación editorial diaria sobre tecnología, deportes y series y películas.",
     "author": {
       "@type": "Person",
-      "name": "Sebastián Roque Vizcaino"
+      "name": "Mtro. Sebastián Roque Vizcaino"
     }
   }
   </script>
 
   <style>
     :root {
-      --bg: #08090b;
-      --surface: #111317;
-      --surface-2: #181b20;
-      --ink: #f5f7fa;
-      --muted: #9ca3af;
-      --line: rgba(255, 255, 255, 0.1);
+      --bg: #07080a;
+      --surface: #0e1014;
+      --surface-2: #15181f;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --line: rgba(255, 255, 255, 0.09);
       --pill-bg: #ffffff;
-      --pill-fg: #08090b;
-      --accent: #e5e7eb;
-      --accent-soft: rgba(255, 255, 255, 0.08);
-      --tip-bg: rgba(16, 185, 129, 0.12);
-      --tip-line: #34d399;
-      --brand-grad: linear-gradient(180deg, #ffffff 30%, #9ca3af 100%);
+      --pill-fg: #07080a;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --tip-bg: rgba(59, 130, 246, 0.1);
+      --tip-line: #60a5fa;
+      --brand-grad: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
     }
 
-    /* Ambiente Deportes: estadio / marcador / pulso competitivo */
+    /* Ambiente Deportes: cancha / marcador / pulso competitivo */
     body.theme-sports {
       --bg: #07090d;
-      --surface: #10141c;
-      --surface-2: #181f2b;
+      --surface: #0f131b;
+      --surface-2: #161c28;
       --ink: #f8fafc;
       --muted: #9aa5b4;
-      --line: rgba(52, 211, 153, 0.18);
+      --line: rgba(52, 211, 153, 0.16);
       --pill-bg: #34d399;
       --pill-fg: #05120b;
       --accent: #34d399;
@@ -66,8 +66,8 @@
     /* Ambiente Series y Películas: cartelera nocturna / ámbar cinematográfico */
     body.theme-movies {
       --bg: #060708;
-      --surface: #111315;
-      --surface-2: #191c20;
+      --surface: #101215;
+      --surface-2: #171a1f;
       --ink: #f8fafc;
       --muted: #9ca3af;
       --line: rgba(250, 204, 21, 0.16);
@@ -81,24 +81,24 @@
     }
 
     body.light {
-      --bg: #f4f5f7;
+      --bg: #f5f6f8;
       --surface: #ffffff;
-      --surface-2: #eceef2;
-      --ink: #111317;
-      --muted: #525866;
-      --line: rgba(17, 19, 23, 0.1);
-      --pill-bg: #111317;
+      --surface-2: #eef0f4;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.09);
+      --pill-bg: #0f172a;
       --pill-fg: #ffffff;
-      --accent: #111317;
-      --accent-soft: rgba(17, 19, 23, 0.06);
-      --tip-bg: #ecfdf5;
-      --tip-line: #059669;
-      --brand-grad: linear-gradient(180deg, #08090b 35%, #4b5563 100%);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --tip-bg: #eff6ff;
+      --tip-line: #2563eb;
+      --brand-grad: linear-gradient(180deg, #0f172a 30%, #475569 100%);
     }
 
     body.light.theme-sports {
       --bg: #f2f6f4;
-      --line: rgba(5, 150, 105, 0.18);
+      --line: rgba(5, 150, 105, 0.16);
       --pill-bg: #059669;
       --pill-fg: #ffffff;
       --accent: #059669;
@@ -124,21 +124,30 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: 120px 120px;
       color: var(--ink);
       line-height: 1.55;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .wrap {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
     header {
-      background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 70%), var(--bg);
+      background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 68%), rgba(7, 8, 10, 0.88);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
+    }
+
+    body.light header {
+      background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 68%), rgba(245, 246, 248, 0.9);
     }
 
     .nav-bar {
@@ -171,22 +180,22 @@
     .brand-mark {
       width: 34px;
       height: 34px;
-      border-radius: 10px;
+      border-radius: 6px;
       background: var(--pill-bg);
       color: var(--pill-fg);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: -0.03em;
+      font-size: 0.82rem;
+      letter-spacing: -0.02em;
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.95rem;
+      font-size: 1.9rem;
       font-weight: 800;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.04em;
       line-height: 1.05;
       background: var(--brand-grad);
       -webkit-background-clip: text;
@@ -195,7 +204,7 @@
 
     @media (min-width: 720px) {
       .brand-title {
-        font-size: 2.5rem;
+        font-size: 2.35rem;
       }
     }
 
@@ -297,7 +306,7 @@
       border: none;
       background: var(--pill-bg);
       color: var(--pill-fg);
-      padding: 9px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 700;
@@ -401,7 +410,7 @@
       opacity: 0.75;
       padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(156, 163, 175, 0.18);
+      background: rgba(148, 163, 184, 0.18);
     }
 
     .suggestion-bar {
@@ -446,46 +455,31 @@
     }
 
     main {
-      padding: 8px 0 56px;
+      padding: 12px 0 56px;
     }
 
+    /* Portada minimalista de gran formato con título protagónico */
     .hero-showcase {
       position: relative;
-      border-radius: 22px;
+      border-radius: 12px;
       overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--line);
-      min-height: 410px;
-      display: flex;
-      flex-direction: column;
+      min-height: 440px;
+      display: grid;
+      grid-template-columns: 1fr;
       align-items: center;
-      justify-content: flex-start;
-      text-align: center;
-      padding: 42px 22px 34px;
+      padding: 36px 26px;
       margin-bottom: 24px;
     }
 
-    /* Estilo club / estadio para Deportes */
-    body.theme-sports .hero-showcase {
-      border-radius: 8px;
-      min-height: 420px;
-      text-align: left;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 40px 28px;
-      margin-bottom: 0;
-      border-bottom: none;
-    }
-
-    /* Estilo cartelera cinematográfica para Series y Películas */
-    body.theme-movies .hero-showcase {
-      border-radius: 8px;
-      min-height: 460px;
-      text-align: center;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 26px 36px;
-      border-color: rgba(250, 204, 21, 0.24);
+    @media (min-width: 820px) {
+      .hero-showcase {
+        grid-template-columns: 1.15fr 0.85fr;
+        min-height: 460px;
+        padding: 44px 40px;
+        gap: 28px;
+      }
     }
 
     .hero-showcase img {
@@ -494,53 +488,48 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.42;
-      filter: contrast(1.08);
-    }
-
-    body.theme-sports .hero-showcase img {
-      opacity: 0.46;
-      filter: contrast(1.12);
-    }
-
-    body.theme-movies .hero-showcase img {
-      opacity: 0.46;
-      filter: contrast(1.14) saturate(0.92);
+      opacity: 0.34;
+      filter: contrast(1.1);
     }
 
     .hero-gradient {
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        180deg,
-        rgba(8, 9, 11, 0.9) 0%,
-        rgba(8, 9, 11, 0.65) 50%,
-        rgba(8, 9, 11, 0.95) 100%
+        105deg,
+        rgba(7, 8, 10, 0.94) 0%,
+        rgba(7, 8, 10, 0.78) 58%,
+        rgba(7, 8, 10, 0.45) 100%
       );
     }
 
-    body.theme-sports .hero-gradient {
+    body.light .hero-gradient {
       background: linear-gradient(
-        90deg,
-        rgba(7, 9, 13, 0.92) 0%,
-        rgba(7, 9, 13, 0.68) 55%,
-        rgba(7, 9, 13, 0.35) 100%
+        105deg,
+        rgba(15, 23, 42, 0.92) 0%,
+        rgba(15, 23, 42, 0.76) 60%,
+        rgba(15, 23, 42, 0.42) 100%
       );
-    }
-
-    body.theme-movies .hero-gradient {
-      background: radial-gradient(circle at 50% 45%, rgba(6, 7, 8, 0.35), rgba(6, 7, 8, 0.92) 82%);
     }
 
     .hero-copy {
       position: relative;
       z-index: 2;
-      max-width: 680px;
-      color: #f5f7fa;
+      max-width: 640px;
+      color: #f8fafc;
     }
 
-    body.theme-sports .hero-copy p {
-      margin-left: 0;
+    .eyebrow-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--pill-fg);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin-bottom: 14px;
     }
 
     .eyebrow {
@@ -550,67 +539,69 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-copy h1 {
-      font-size: 1.7rem;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin-bottom: 12px;
-    }
-
-    body.theme-sports .hero-copy h1 {
-      font-size: 1.95rem;
-      text-transform: uppercase;
-    }
-
-    body.theme-movies .hero-copy h1 {
       font-size: 2rem;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
       text-transform: uppercase;
+      margin-bottom: 14px;
     }
 
-    @media (min-width: 720px) {
+    @media (min-width: 760px) {
       .hero-copy h1 {
-        font-size: 2.15rem;
-      }
-
-      body.theme-sports .hero-copy h1 {
-        font-size: 2.6rem;
-      }
-
-      body.theme-movies .hero-copy h1 {
-        font-size: 2.75rem;
+        font-size: 2.95rem;
       }
     }
 
     .hero-copy p {
-      font-size: 0.94rem;
-      color: #d1d5db;
-      max-width: 580px;
-      margin: 0 auto 20px;
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      border-left: 2px solid var(--accent);
+      padding-left: 14px;
+      margin-bottom: 22px;
+      max-width: 540px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 10px;
     }
 
-    body.theme-sports .hero-actions {
-      justify-content: flex-start;
-    }
-
-    .hero-foot {
+    .hero-side-panel {
       position: relative;
       z-index: 2;
-      margin-top: auto;
-      padding-top: 24px;
-      font-size: 0.78rem;
-      color: #9ca3af;
+      background: rgba(14, 16, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      padding: 20px;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-side-metric {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    .hero-side-note {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    body.theme-sports .hero-showcase {
+      margin-bottom: 0;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
     }
 
     /* Franja de Próximo Evento / Transmisión en Vivo para Deportes */
@@ -619,7 +610,7 @@
       background: var(--surface-2);
       border: 1px solid var(--line);
       border-top: 3px solid var(--accent);
-      border-radius: 0 0 8px 8px;
+      border-radius: 0 0 12px 12px;
       margin-bottom: 24px;
       overflow: hidden;
     }
@@ -677,12 +668,11 @@
       color: var(--accent);
     }
 
-    /* Tabla / agenda de eventos en vivo y dónde ver para Deportes */
     .sports-schedule-box {
       display: none;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 12px;
       padding: 24px 22px;
       margin-bottom: 24px;
     }
@@ -723,7 +713,7 @@
     }
 
     .schedule-title {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 700;
     }
 
@@ -735,16 +725,15 @@
     .laurel-strip {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 22px;
+      gap: 10px;
+      margin-top: 18px;
     }
 
     .laurel-badge {
       border: 1px solid rgba(250, 204, 21, 0.35);
       background: rgba(6, 7, 8, 0.72);
       color: #f8fafc;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 4px;
       font-size: 0.7rem;
       font-weight: 700;
@@ -756,7 +745,7 @@
       display: none;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 12px;
       padding: 28px 24px;
       margin-bottom: 24px;
       gap: 24px;
@@ -775,10 +764,10 @@
     }
 
     .synopsis-left h2 {
-      font-size: 1.35rem;
-      line-height: 1.22;
+      font-size: 1.4rem;
+      line-height: 1.18;
       text-transform: uppercase;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       margin-top: 6px;
     }
 
@@ -801,31 +790,23 @@
 
       .bento-wide {
         grid-column: 1 / -1;
-        min-height: 280px;
+        min-height: 270px;
       }
     }
 
     .bento-card {
       position: relative;
-      border-radius: 18px;
+      border-radius: 12px;
       overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--line);
-      min-height: 235px;
+      min-height: 240px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       padding: 22px;
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    body.theme-sports .bento-card {
-      border-radius: 8px;
-    }
-
-    body.theme-movies .bento-card {
-      border-radius: 8px;
     }
 
     .bento-card:hover {
@@ -839,7 +820,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.52;
+      opacity: 0.48;
     }
 
     .bento-shade {
@@ -847,45 +828,48 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(8, 9, 11, 0.14) 0%,
-        rgba(8, 9, 11, 0.88) 78%,
-        rgba(8, 9, 11, 0.96) 100%
+        rgba(7, 8, 10, 0.14) 0%,
+        rgba(7, 8, 10, 0.88) 76%,
+        rgba(7, 8, 10, 0.96) 100%
       );
     }
 
     .bento-content {
       position: relative;
       z-index: 2;
-      color: #f5f7fa;
+      color: #f8fafc;
     }
 
     .bento-content h2 {
-      font-size: 1.2rem;
-      line-height: 1.28;
+      font-size: 1.28rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
     .bento-wide .bento-content h2 {
-      font-size: 1.45rem;
-      max-width: 560px;
+      font-size: 1.65rem;
+      max-width: 600px;
     }
 
     .bento-content p {
-      font-size: 0.85rem;
-      color: #d1d5db;
-      max-width: 540px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      max-width: 560px;
     }
 
     .bento-meta {
       margin-top: 10px;
       font-size: 0.75rem;
-      color: #9ca3af;
+      color: #94a3b8;
     }
 
     .bento-intro {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
       padding: 24px 22px;
       display: flex;
       flex-direction: column;
@@ -893,18 +877,10 @@
       gap: 14px;
     }
 
-    body.theme-sports .bento-intro {
-      border-radius: 8px;
-      border-left: 3px solid var(--accent);
-    }
-
-    body.theme-movies .bento-intro {
-      border-radius: 8px;
-    }
-
     .bento-intro h3 {
-      font-size: 1.25rem;
-      letter-spacing: -0.015em;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .bento-intro p {
@@ -915,16 +891,11 @@
     .spotlight-box {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 22px;
+      border-radius: 12px;
       overflow: hidden;
       display: grid;
       grid-template-columns: 1fr;
       margin-bottom: 24px;
-    }
-
-    body.theme-sports .spotlight-box,
-    body.theme-movies .spotlight-box {
-      border-radius: 8px;
     }
 
     @media (min-width: 760px) {
@@ -962,9 +933,10 @@
     }
 
     .spotlight-body h2 {
-      font-size: 1.45rem;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
     }
 
     .spotlight-body p {
@@ -988,7 +960,7 @@
 
     .stat-item strong {
       font-size: 1.25rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .more-section {
@@ -1019,7 +991,7 @@
     .more-item {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 12px;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
@@ -1029,56 +1001,49 @@
       transition: border-color 0.15s ease;
     }
 
-    body.theme-sports .more-item,
-    body.theme-movies .more-item {
-      border-radius: 8px;
-    }
-
     .more-item:hover {
       border-color: var(--accent);
     }
 
     .more-item h3 {
-      font-size: 1.02rem;
-      line-height: 1.32;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
       margin: 4px 0;
     }
 
     .more-item p {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     .about-strip {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 12px;
       padding: 24px 22px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
     }
 
-    body.theme-sports .about-strip,
-    body.theme-movies .about-strip {
-      border-radius: 8px;
-    }
-
     @media (min-width: 760px) {
       .about-strip {
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 1.1fr 0.9fr;
         padding: 28px 30px;
       }
     }
 
     .about-strip h2 {
-      font-size: 1.15rem;
-      letter-spacing: -0.015em;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin: 4px 0 8px;
     }
 
     .about-strip p {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -1115,7 +1080,7 @@
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 14px;
       max-width: 680px;
       width: 100%;
       max-height: 90vh;
@@ -1134,15 +1099,17 @@
     }
 
     .modal-inner h2 {
-      font-size: 1.38rem;
-      line-height: 1.28;
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
       margin: 6px 0 10px;
     }
 
     .info-card {
       margin-top: 14px;
       padding: 14px 16px;
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--surface-2);
     }
 
@@ -1164,7 +1131,7 @@
     .tip-card {
       margin-top: 14px;
       padding: 14px 16px;
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--tip-bg);
       border-left: 3px solid var(--tip-line);
     }
@@ -1185,7 +1152,7 @@
     .empty-state {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 12px;
       padding: 32px 20px;
       text-align: center;
       color: var(--muted);
@@ -1220,7 +1187,7 @@
           </div>
           <div class="brand-meta">
             <span class="live-dot"></span>
-            <span id="statusLine">Cargando edición diaria · Por Sebastián Roque Vizcaino</span>
+            <span id="statusLine">Cargando edición diaria · Por Mtro. Sebastián Roque Vizcaino</span>
           </div>
         </div>
         <div class="nav-controls">
@@ -1256,14 +1223,13 @@
 
     <section class="about-strip" aria-label="De qué va y quiénes somos">
       <div>
-        <span class="eyebrow" id="aboutEyebrow">De qué va</span>
-        <h2 id="aboutTitle">Lo esencial, sin enredos</h2>
-        <p id="aboutSectionText">Un espacio diario para entender tecnología, deportes y series y películas con explicaciones claras y prácticas.</p>
+        <span class="eyebrow" id="aboutEyebrow">Enfoque editorial</span>
+        <h2 id="aboutTitle">Información clara y vigente</h2>
+        <p id="aboutSectionText">Publicación diaria centrada en tecnología, deportes y series y películas con estructura directa y fácil de consultar.</p>
       </div>
       <div class="about-divider">
         <span class="eyebrow">Quiénes somos</span>
-        <h2>Curaduría directa</h2>
-        <p>Proyecto editorial impulsado por Sebastián Roque Vizcaino, pensado para leer con calma y claridad sin saturar la pantalla.</p>
+        <p>TechPulse Diario es una publicación independiente dirigida por el Mtro. Sebastián Roque Vizcaino, enfocada en presentar noticias, agendas en vivo, estrenos y referencias útiles con claridad y rigor.</p>
       </div>
     </section>
   </main>
@@ -1274,11 +1240,13 @@
 
   <footer>
     <div class="wrap">
-      <p id="footerCopy">TechPulse Diario · Tecnología, Deportes y Series y Películas · Por Sebastián Roque Vizcaino</p>
+      <p id="footerCopy">TechPulse Diario · Tecnología, Deportes y Series y Películas · Mtro. Sebastián Roque Vizcaino</p>
     </div>
   </footer>
 
   <script>
+    const AUTHOR_SIGNATURE = "Mtro. Sebastián Roque Vizcaino";
+
     const SECTIONS_CONFIG = {
       tech: {
         id: "tech",
@@ -1287,21 +1255,21 @@
         bodyClass: "",
         file: "./noticias.json",
         placeholder: "Buscar auto, wifi, batería, ia...",
-        heroEyebrow: "Destacado",
-        heroCta: "Leer nota completa",
-        bentoEyebrow: "Lo esencial de hoy",
-        bentoText: "Notas directas y fáciles de entender para seguir el tema sin tecnicismos innecesarios.",
-        bentoCta: "Explorar portada",
-        spotlightEyebrow: "Guía rápida",
-        spotlightCta: "Abrir guía",
+        heroEyebrow: "Destacado del día",
+        heroCta: "Leer nota completa →",
+        bentoEyebrow: "Edición principal",
+        bentoText: "Cobertura directa sobre hardware, software, redes e inteligencia artificial.",
+        bentoCta: "Ver portada",
+        spotlightEyebrow: "Síntesis clave",
+        spotlightCta: "Abrir nota",
         moreHeading: "Más notas de tecnología",
         plainTitle: "En palabras sencillas",
-        pointsTitle: "Lo esencial en 3 puntos",
-        contextTitle: "Contexto y por qué importa",
-        tipTitle: "Consejo práctico",
-        aboutEyebrow: "De qué va",
-        aboutTitle: "Lo esencial, sin enredos",
-        about: "Autos modernos, celulares, redes Wi-Fi, herramientas de IA y seguridad digital explicados de forma sencilla.",
+        pointsTitle: "Puntos clave",
+        contextTitle: "Contexto y alcance",
+        tipTitle: "Recomendación práctica",
+        aboutEyebrow: "Enfoque editorial",
+        aboutTitle: "Tecnología sin rodeos",
+        about: "Novedades sobre dispositivos, conectividad, inteligencia artificial y seguridad presentadas de forma clara.",
         categories: ["Todas", "IA y Software", "Hardware y Redes", "Ciberseguridad"],
         keywords: [
           {
@@ -1326,20 +1294,20 @@
         file: "./deportes.json",
         placeholder: "Buscar nba, nfl, tenis, fútbol, béisbol...",
         heroEyebrow: "En vivo y ligas",
-        heroCta: "Ver detalle y dónde ver",
-        bentoEyebrow: "Marcador de actualidad",
-        bentoText: "Noticias, próximos eventos en vivo y dónde verlos en sus sitios oficiales.",
+        heroCta: "Ver detalle y dónde ver →",
+        bentoEyebrow: "Agenda y marcadores",
+        bentoText: "Eventos en vivo, resultados y acceso a transmisiones o sitios oficiales.",
         bentoCta: "Ver evento principal",
-        spotlightEyebrow: "Foco de jornada",
+        spotlightEyebrow: "Seguimiento destacado",
         spotlightCta: "Abrir ficha",
         moreHeading: "Más noticias y transmisiones",
         plainTitle: "Dónde ver y datos clave",
-        pointsTitle: "Puntos clave del evento",
-        contextTitle: "Qué pasa en la liga o torneo",
-        tipTitle: "Transmisión y seguimiento",
-        aboutEyebrow: "Centro de transmisiones",
-        aboutTitle: "Eventos en vivo y ligas del mundo",
-        about: "Noticias deportivas de México y el mundo, próximos eventos en vivo, dónde verlos y enlaces a sitios oficiales.",
+        pointsTitle: "Claves del evento",
+        contextTitle: "Panorama de la competencia",
+        tipTitle: "Consulta oficial",
+        aboutEyebrow: "Cobertura deportiva",
+        aboutTitle: "Ligas y transmisiones",
+        about: "Noticias deportivas de México y el mundo, próximos eventos en vivo y enlaces a sitios oficiales.",
         categories: ["Todas", "Análisis", "Reglas y Claves", "Tendencias"],
         keywords: [
           {
@@ -1363,21 +1331,21 @@
         bodyClass: "theme-movies",
         file: "./series_peliculas.json",
         placeholder: "Buscar serie, película, netflix, estreno...",
-        heroEyebrow: "Cartelera y estrenos",
-        heroCta: "Ver ficha y enlaces",
-        bentoEyebrow: "Radar de pantalla",
-        bentoText: "Estrenos, temporadas, galas y dónde ver cada título recomendado.",
+        heroEyebrow: "Estrenos y pantalla",
+        heroCta: "Ver ficha y enlaces →",
+        bentoEyebrow: "Radar de estrenos",
+        bentoText: "Lanzamientos en cine y plataformas con enlaces directos a servicios y sitios oficiales.",
         bentoCta: "Ver estreno principal",
         spotlightEyebrow: "Destacado en pantalla",
         spotlightCta: "Abrir ficha completa",
-        moreHeading: "Más estrenos, series y dónde ver",
-        plainTitle: "Dónde ver y sin spoilers",
+        moreHeading: "Más estrenos y plataformas",
+        plainTitle: "Dónde ver",
         pointsTitle: "Claves del lanzamiento",
-        contextTitle: "Qué se anunció o estrenó",
-        tipTitle: "Dato de cartelera",
-        aboutEyebrow: "Cartelera & Streaming",
-        aboutTitle: "Novedades y dónde verlas",
-        about: "Estrenos de cine y series, eventos y enlaces directos para consultar plataformas, carteleras o avances oficiales.",
+        contextTitle: "Detalles del estreno",
+        tipTitle: "Disponibilidad",
+        aboutEyebrow: "Cine y streaming",
+        aboutTitle: "Estrenos y dónde verlos",
+        about: "Novedades de películas y series, fechas de lanzamiento y enlaces a plataformas o sitios oficiales.",
         categories: ["Todas", "Recomendaciones", "Estrenos", "Detrás de cámara"],
         keywords: [
           {
@@ -1437,11 +1405,11 @@
 
     function escapeHTML(value) {
       return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
     }
 
     function safeImageSrc(url) {
@@ -1672,7 +1640,7 @@
         : "";
 
       const linksHTML = Array.isArray(item.links) && item.links.length
-        ? `<div class="info-card"><h3>Sitios oficiales y dónde ver</h3>${renderLinksHTML(item)}</div>`
+        ? `<div class="info-card"><h3>Sitios oficiales y dónde consultar</h3>${renderLinksHTML(item)}</div>`
         : "";
 
       const tipHTML = item.dailyTip
@@ -1684,7 +1652,7 @@
         <div class="modal-inner">
           <span class="eyebrow">${escapeHTML(item.category)}${item.topic ? ` · ${escapeHTML(item.topic)}` : ""}</span>
           <h2>${escapeHTML(item.title)}</h2>
-          <p style="font-size: 0.8rem; color: var(--muted);">Por ${escapeHTML(item.author || "Sebastián Roque Vizcaino")} · ${escapeHTML(item.date || "")} · ${escapeHTML(item.readTime || "3 min")}</p>
+          <p style="font-size: 0.8rem; color: var(--muted);">Por ${escapeHTML(item.author || AUTHOR_SIGNATURE)} · ${escapeHTML(item.date || "")} · ${escapeHTML(item.readTime || "3 min")}</p>
           <p style="margin-top: 12px; color: var(--muted);">${escapeHTML(item.summary)}</p>
           ${plainHTML}
           ${pointsHTML}
@@ -1779,6 +1747,7 @@
       }
 
       const [lead, second, third, fourth, fifth, ...remaining] = filtered;
+      const leadPointsCount = Array.isArray(lead.keyPoints) ? lead.keyPoints.length : 3;
 
       const laurelsHTML = currentSection === "movies"
         ? `<div class="laurel-strip">
@@ -1793,7 +1762,7 @@
           <img src="${safeImageSrc(lead.image)}" alt="${escapeHTML(lead.title)}" />
           <div class="hero-gradient"></div>
           <div class="hero-copy">
-            <span class="eyebrow">${escapeHTML(cfg.heroEyebrow)} · ${escapeHTML(lead.category)}${lead.topic ? ` · ${escapeHTML(lead.topic)}` : ""}</span>
+            <span class="eyebrow-tag">${escapeHTML(cfg.heroEyebrow)} · ${escapeHTML(lead.category)}</span>
             <h1>${escapeHTML(lead.title)}</h1>
             <p>${escapeHTML(lead.summary)}</p>
             <div class="hero-actions">
@@ -1802,7 +1771,12 @@
             ${renderLinksHTML(lead)}
             ${laurelsHTML}
           </div>
-          <div class="hero-foot">${escapeHTML(lead.date || "")} · Lectura de ${escapeHTML(lead.readTime || "4 min")}</div>
+          <div class="hero-side-panel">
+            <span class="eyebrow">${escapeHTML(lead.topic || cfg.label)}</span>
+            <div class="hero-side-metric">${escapeHTML(lead.readTime || "3 MIN")}</div>
+            <div class="hero-side-note">Fecha: ${escapeHTML(lead.date || "Actualidad")} · ${leadPointsCount} puntos clave registrados.</div>
+            <div class="hero-side-note">Editor: ${escapeHTML(itemAuthorOrDefault(lead.author))}</div>
+          </div>
         </article>
       `;
       applyImageFallbacks(heroContainer);
@@ -1850,7 +1824,7 @@
 
         sportsScheduleBox.innerHTML = `
           <span class="eyebrow">Agenda en vivo y dónde ver</span>
-          <h2 style="font-size: 1.25rem; margin-top: 2px;">Próximos eventos y sitios oficiales</h2>
+          <h2 style="font-size: 1.3rem; font-weight: 800; margin-top: 2px;">Próximos eventos y sitios oficiales</h2>
           <div class="schedule-list">${rowsHTML}</div>
         `;
         sportsScheduleBox.classList.add("visible");
@@ -2007,16 +1981,21 @@
       }
     }
 
+    function itemAuthorOrDefault(author) {
+      if (!author || author === "Sebastián Roque Vizcaino") return AUTHOR_SIGNATURE;
+      return author.startsWith("Mtro.") ? author : `Mtro. ${author}`;
+    }
+
     async function loadNews() {
       const cfg = getSecCfg();
-      statusLine.textContent = `Cargando ${cfg.label} · Por Sebastián Roque Vizcaino`;
+      statusLine.textContent = `Cargando ${cfg.label} · Por ${AUTHOR_SIGNATURE}`;
       try {
         const res = await fetch(`${cfg.file}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("Archivo no encontrado");
         const data = await res.json();
         articles = Array.isArray(data) ? data : [];
         const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        statusLine.textContent = `${cfg.label} · Actualizado (${now}) · Por Sebastián Roque Vizcaino`;
+        statusLine.textContent = `${cfg.label} · Actualizado (${now}) · Por ${AUTHOR_SIGNATURE}`;
         renderCats();
         renderLayout();
       } catch (err) {
