@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechPulse Diario – Tecnología, Deportes y Series y Películas</title>
-  <meta name="description" content="Edición diaria por Mtro. Sebastián Roque Vizcaino: Tecnología, Deportes y Series y Películas." />
+  <title>TechPulse Diario – Tecnología, Videojuegos, Deportes y Series y Películas</title>
+  <meta name="description" content="Edición diaria por Mtro. Sebastián Roque Vizcaino: Tecnología, Videojuegos, Deportes y Series y Películas." />
   <meta name="author" content="Mtro. Sebastián Roque Vizcaino" />
   <meta name="robots" content="index, follow" />
 
@@ -13,7 +13,7 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TechPulse Diario – Edición Editorial" />
-  <meta property="og:description" content="Tecnología, deportes y series y películas por Mtro. Sebastián Roque Vizcaino." />
+  <meta property="og:description" content="Tecnología, videojuegos, deportes y series y películas por Mtro. Sebastián Roque Vizcaino." />
   <meta property="og:locale" content="es_MX" />
 
   <script type="application/ld+json">
@@ -21,7 +21,7 @@
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "TechPulse Diario",
-    "description": "Publicación editorial diaria sobre tecnología, deportes y series y películas.",
+    "description": "Publicación editorial diaria sobre tecnología, videojuegos, deportes y series y películas.",
     "author": {
       "@type": "Person",
       "name": "Mtro. Sebastián Roque Vizcaino"
@@ -44,6 +44,23 @@
       --tip-bg: rgba(59, 130, 246, 0.1);
       --tip-line: #60a5fa;
       --brand-grad: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+    }
+
+    /* Ambiente Videojuegos: HUD minimalista / neón cian & consola */
+    body.theme-gaming {
+      --bg: #05080f;
+      --surface: #0b111e;
+      --surface-2: #111a2e;
+      --ink: #f8fafc;
+      --muted: #93a5be;
+      --line: rgba(56, 189, 248, 0.18);
+      --pill-bg: #38bdf8;
+      --pill-fg: #04101a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --tip-bg: rgba(56, 189, 248, 0.11);
+      --tip-line: #38bdf8;
+      --brand-grad: linear-gradient(180deg, #ffffff 25%, #38bdf8 100%);
     }
 
     /* Ambiente Deportes: cancha / marcador / pulso competitivo */
@@ -96,6 +113,16 @@
       --brand-grad: linear-gradient(180deg, #0f172a 30%, #475569 100%);
     }
 
+    body.light.theme-gaming {
+      --bg: #f1f7fc;
+      --line: rgba(2, 132, 199, 0.16);
+      --pill-bg: #0284c7;
+      --pill-fg: #ffffff;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.08);
+      --brand-grad: linear-gradient(180deg, #0c4a6e 25%, #0284c7 100%);
+    }
+
     body.light.theme-sports {
       --bg: #f2f6f4;
       --line: rgba(5, 150, 105, 0.16);
@@ -132,6 +159,10 @@
       color: var(--ink);
       line-height: 1.55;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.theme-gaming {
+      background-size: 72px 72px;
     }
 
     .wrap {
@@ -187,7 +218,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       letter-spacing: -0.02em;
       flex-shrink: 0;
     }
@@ -458,7 +489,6 @@
       padding: 12px 0 56px;
     }
 
-    /* Portada minimalista de gran formato con título protagónico */
     .hero-showcase {
       position: relative;
       border-radius: 12px;
@@ -471,6 +501,11 @@
       align-items: center;
       padding: 36px 26px;
       margin-bottom: 24px;
+    }
+
+    body.theme-gaming .hero-showcase {
+      border-radius: 6px;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.16), 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
     @media (min-width: 820px) {
@@ -492,6 +527,11 @@
       filter: contrast(1.1);
     }
 
+    body.theme-gaming .hero-showcase img {
+      opacity: 0.42;
+      filter: contrast(1.15) saturate(1.12);
+    }
+
     .hero-gradient {
       position: absolute;
       inset: 0;
@@ -500,6 +540,15 @@
         rgba(7, 8, 10, 0.94) 0%,
         rgba(7, 8, 10, 0.78) 58%,
         rgba(7, 8, 10, 0.45) 100%
+      );
+    }
+
+    body.theme-gaming .hero-gradient {
+      background: linear-gradient(
+        105deg,
+        rgba(5, 8, 15, 0.95) 0%,
+        rgba(5, 8, 15, 0.78) 58%,
+        rgba(5, 8, 15, 0.36) 100%
       );
     }
 
@@ -575,7 +624,7 @@
     .hero-side-panel {
       position: relative;
       z-index: 2;
-      background: rgba(14, 16, 20, 0.78);
+      background: rgba(14, 16, 20, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(10px);
       border-radius: 10px;
@@ -584,6 +633,12 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    body.theme-gaming .hero-side-panel {
+      background: rgba(8, 14, 26, 0.86);
+      border-color: rgba(56, 189, 248, 0.26);
+      border-radius: 6px;
     }
 
     .hero-side-metric {
@@ -604,7 +659,6 @@
       border-radius: 12px 12px 0 0;
     }
 
-    /* Franja de Próximo Evento / Transmisión en Vivo para Deportes */
     .sports-ticker-bar {
       display: none;
       background: var(--surface-2);
@@ -809,6 +863,10 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
+    body.theme-gaming .bento-card {
+      border-radius: 6px;
+    }
+
     .bento-card:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
@@ -877,6 +935,10 @@
       gap: 14px;
     }
 
+    body.theme-gaming .bento-intro {
+      border-radius: 6px;
+    }
+
     .bento-intro h3 {
       font-size: 1.35rem;
       font-weight: 800;
@@ -896,6 +958,10 @@
       display: grid;
       grid-template-columns: 1fr;
       margin-bottom: 24px;
+    }
+
+    body.theme-gaming .spotlight-box {
+      border-radius: 6px;
     }
 
     @media (min-width: 760px) {
@@ -999,6 +1065,10 @@
       gap: 12px;
       cursor: pointer;
       transition: border-color 0.15s ease;
+    }
+
+    body.theme-gaming .more-item {
+      border-radius: 6px;
     }
 
     .more-item:hover {
@@ -1221,11 +1291,11 @@
     <section id="spotlightContainer"></section>
     <section id="moreContainer" class="more-section"></section>
 
-    <section class="about-strip" aria-label="De qué va y quiénes somos">
+    <section class="about-strip" aria-label="Enfoque editorial y quiénes somos">
       <div>
         <span class="eyebrow" id="aboutEyebrow">Enfoque editorial</span>
         <h2 id="aboutTitle">Información clara y vigente</h2>
-        <p id="aboutSectionText">Publicación diaria centrada en tecnología, deportes y series y películas con estructura directa y fácil de consultar.</p>
+        <p id="aboutSectionText">Publicación diaria centrada en tecnología, videojuegos, deportes y series y películas con estructura directa y fácil de consultar.</p>
       </div>
       <div class="about-divider">
         <span class="eyebrow">Quiénes somos</span>
@@ -1240,7 +1310,7 @@
 
   <footer>
     <div class="wrap">
-      <p id="footerCopy">TechPulse Diario · Tecnología, Deportes y Series y Películas · Mtro. Sebastián Roque Vizcaino</p>
+      <p id="footerCopy">TechPulse Diario · Tecnología, Videojuegos, Deportes y Series y Películas · Mtro. Sebastián Roque Vizcaino</p>
     </div>
   </footer>
 
@@ -1283,6 +1353,44 @@
           {
             category: "Ciberseguridad",
             words: ["seguridad", "ciberseguridad", "contrasena", "contraseña", "permiso", "permisos", "privacidad", "enlace", "enlaces", "respaldo", "respaldos", "cuenta", "cuentas", "incognito", "incógnito"]
+          }
+        ]
+      },
+      gaming: {
+        id: "gaming",
+        label: "Videojuegos",
+        mark: "LVL",
+        bodyClass: "theme-gaming",
+        file: "./videojuegos.json",
+        placeholder: "Buscar xbox, playstation, nintendo, pc, estreno...",
+        heroEyebrow: "HUD · Últimas noticias",
+        heroCta: "Ver ficha y enlaces →",
+        bentoEyebrow: "Radar de partidas",
+        bentoText: "Lanzamientos, actualizaciones, consolas, PC y novedades de la industria.",
+        bentoCta: "Ver noticia principal",
+        spotlightEyebrow: "Foco de sesión",
+        spotlightCta: "Abrir informe",
+        moreHeading: "Más noticias de videojuegos",
+        plainTitle: "Resumen directo",
+        pointsTitle: "Datos clave de la partida",
+        contextTitle: "Qué ocurre en el ecosistema",
+        tipTitle: "Nota para jugadores",
+        aboutEyebrow: "Universo de videojuegos",
+        aboutTitle: "Consolas, PC y novedades",
+        about: "Lo más reciente en videojuegos, lanzamientos, actualizaciones y enlaces a sitios o tiendas oficiales.",
+        categories: ["Todas", "Lanzamientos", "Análisis y Guías", "Industria y Hardware"],
+        keywords: [
+          {
+            category: "Lanzamientos",
+            words: ["lanzamiento", "estreno", "juego", "juegos", "dlc", "expansion", "expansión", "temporada", "game pass", "gta", "xbox", "playstation", "nintendo"]
+          },
+          {
+            category: "Análisis y Guías",
+            words: ["guia", "guía", "analisis", "análisis", "jugabilidad", "historia", "modo", "consejo", "rendimiento", "fps"]
+          },
+          {
+            category: "Industria y Hardware",
+            words: ["consola", "pc", "hardware", "estudio", "actualizacion", "actualización", "parche", "industria", "tienda"]
           }
         ]
       },
@@ -1463,7 +1571,7 @@
 
     function applySectionTheme() {
       const cfg = getSecCfg();
-      document.body.classList.remove("theme-sports", "theme-movies");
+      document.body.classList.remove("theme-gaming", "theme-sports", "theme-movies");
       if (cfg.bodyClass) {
         document.body.classList.add(cfg.bodyClass);
       }
@@ -1627,6 +1735,11 @@
       lastTriggerEl = null;
     }
 
+    function itemAuthorOrDefault(author) {
+      if (!author || author === "Sebastián Roque Vizcaino") return AUTHOR_SIGNATURE;
+      return author.startsWith("Mtro.") ? author : `Mtro. ${author}`;
+    }
+
     function openArticle(item, triggerEl) {
       const cfg = getSecCfg();
       lastTriggerEl = triggerEl || document.activeElement;
@@ -1640,7 +1753,7 @@
         : "";
 
       const linksHTML = Array.isArray(item.links) && item.links.length
-        ? `<div class="info-card"><h3>Sitios oficiales y dónde consultar</h3>${renderLinksHTML(item)}</div>`
+        ? `<div class="info-card"><h3>Sitios oficiales y referencias</h3>${renderLinksHTML(item)}</div>`
         : "";
 
       const tipHTML = item.dailyTip
@@ -1652,7 +1765,7 @@
         <div class="modal-inner">
           <span class="eyebrow">${escapeHTML(item.category)}${item.topic ? ` · ${escapeHTML(item.topic)}` : ""}</span>
           <h2>${escapeHTML(item.title)}</h2>
-          <p style="font-size: 0.8rem; color: var(--muted);">Por ${escapeHTML(item.author || AUTHOR_SIGNATURE)} · ${escapeHTML(item.date || "")} · ${escapeHTML(item.readTime || "3 min")}</p>
+          <p style="font-size: 0.8rem; color: var(--muted);">Por ${escapeHTML(itemAuthorOrDefault(item.author))} · ${escapeHTML(item.date || "")} · ${escapeHTML(item.readTime || "3 min")}</p>
           <p style="margin-top: 12px; color: var(--muted);">${escapeHTML(item.summary)}</p>
           ${plainHTML}
           ${pointsHTML}
@@ -1757,6 +1870,11 @@
            </div>`
         : "";
 
+      const sidePanelTitle = currentSection === "gaming" ? "TELEMETRÍA · NOTICIA" : (lead.topic || cfg.label);
+      const sidePanelSub = currentSection === "gaming"
+        ? `Plataforma / Eje: ${lead.topic || "Videojuegos"} · ${lead.date || "Actualidad"}`
+        : `Fecha: ${lead.date || "Actualidad"} · ${leadPointsCount} puntos clave registrados.`;
+
       heroContainer.innerHTML = `
         <article class="hero-showcase">
           <img src="${safeImageSrc(lead.image)}" alt="${escapeHTML(lead.title)}" />
@@ -1772,9 +1890,9 @@
             ${laurelsHTML}
           </div>
           <div class="hero-side-panel">
-            <span class="eyebrow">${escapeHTML(lead.topic || cfg.label)}</span>
+            <span class="eyebrow">${escapeHTML(sidePanelTitle)}</span>
             <div class="hero-side-metric">${escapeHTML(lead.readTime || "3 MIN")}</div>
-            <div class="hero-side-note">Fecha: ${escapeHTML(lead.date || "Actualidad")} · ${leadPointsCount} puntos clave registrados.</div>
+            <div class="hero-side-note">${escapeHTML(sidePanelSub)}</div>
             <div class="hero-side-note">Editor: ${escapeHTML(itemAuthorOrDefault(lead.author))}</div>
           </div>
         </article>
@@ -1979,11 +2097,6 @@
           moreGrid.appendChild(box);
         });
       }
-    }
-
-    function itemAuthorOrDefault(author) {
-      if (!author || author === "Sebastián Roque Vizcaino") return AUTHOR_SIGNATURE;
-      return author.startsWith("Mtro.") ? author : `Mtro. ${author}`;
     }
 
     async function loadNews() {
