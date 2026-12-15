@@ -63,21 +63,21 @@
       --brand-grad: linear-gradient(180deg, #ecfdf5 25%, #34d399 100%);
     }
 
-    /* Ambiente Series y Películas: sala oscura / cartelera / ámbar cinematográfico */
+    /* Ambiente Series y Películas: cartelera nocturna / ámbar cinematográfico */
     body.theme-movies {
-      --bg: #0b0908;
-      --surface: #151110;
-      --surface-2: #1f1917;
-      --ink: #faf5f0;
-      --muted: #ada097;
-      --line: rgba(251, 191, 36, 0.16);
-      --pill-bg: #fbbf24;
-      --pill-fg: #140e04;
-      --accent: #fbbf24;
-      --accent-soft: rgba(251, 191, 36, 0.12);
-      --tip-bg: rgba(251, 191, 36, 0.12);
-      --tip-line: #fbbf24;
-      --brand-grad: linear-gradient(180deg, #fffbeb 25%, #fbbf24 100%);
+      --bg: #060708;
+      --surface: #111315;
+      --surface-2: #191c20;
+      --ink: #f8fafc;
+      --muted: #9ca3af;
+      --line: rgba(250, 204, 21, 0.16);
+      --pill-bg: #facc15;
+      --pill-fg: #090a0c;
+      --accent: #facc15;
+      --accent-soft: rgba(250, 204, 21, 0.12);
+      --tip-bg: rgba(250, 204, 21, 0.11);
+      --tip-line: #facc15;
+      --brand-grad: linear-gradient(180deg, #ffffff 25%, #facc15 100%);
     }
 
     body.light {
@@ -107,13 +107,13 @@
     }
 
     body.light.theme-movies {
-      --bg: #faf6f0;
-      --line: rgba(217, 119, 6, 0.18);
-      --pill-bg: #d97706;
+      --bg: #faf7f0;
+      --line: rgba(202, 138, 4, 0.18);
+      --pill-bg: #ca8a04;
       --pill-fg: #ffffff;
-      --accent: #d97706;
-      --accent-soft: rgba(217, 119, 6, 0.08);
-      --brand-grad: linear-gradient(180deg, #451a03 25%, #d97706 100%);
+      --accent: #ca8a04;
+      --accent-soft: rgba(202, 138, 4, 0.08);
+      --brand-grad: linear-gradient(180deg, #18181b 25%, #ca8a04 100%);
     }
 
     * {
@@ -302,12 +302,40 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-pill:hover {
       opacity: 0.92;
       transform: translateY(-1px);
+    }
+
+    .btn-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-link-chip:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
     }
 
     .sections-bar {
@@ -421,7 +449,6 @@
       padding: 8px 0 56px;
     }
 
-    /* Variaciones de diseño por ambiente */
     .hero-showcase {
       position: relative;
       border-radius: 22px;
@@ -447,10 +474,15 @@
       padding: 36px 28px;
     }
 
+    /* Estilo cinematográfico inspirado en la referencia para Series y Películas */
     body.theme-movies .hero-showcase {
-      border-radius: 26px;
-      min-height: 440px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-radius: 8px;
+      min-height: 460px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 26px 36px;
+      border-color: rgba(250, 204, 21, 0.24);
     }
 
     .hero-showcase img {
@@ -461,6 +493,11 @@
       object-fit: cover;
       opacity: 0.42;
       filter: contrast(1.08);
+    }
+
+    body.theme-movies .hero-showcase img {
+      opacity: 0.46;
+      filter: contrast(1.14) saturate(0.92);
     }
 
     .hero-gradient {
@@ -474,10 +511,14 @@
       );
     }
 
+    body.theme-movies .hero-gradient {
+      background: radial-gradient(circle at 50% 45%, rgba(6, 7, 8, 0.35), rgba(6, 7, 8, 0.92) 82%);
+    }
+
     .hero-copy {
       position: relative;
       z-index: 2;
-      max-width: 660px;
+      max-width: 680px;
       color: #f5f7fa;
     }
 
@@ -497,23 +538,44 @@
 
     .hero-copy h1 {
       font-size: 1.7rem;
-      font-weight: 700;
-      line-height: 1.2;
+      font-weight: 800;
+      line-height: 1.15;
       letter-spacing: -0.025em;
       margin-bottom: 12px;
+    }
+
+    body.theme-movies .hero-copy h1 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
     }
 
     @media (min-width: 720px) {
       .hero-copy h1 {
         font-size: 2.15rem;
       }
+
+      body.theme-movies .hero-copy h1 {
+        font-size: 2.75rem;
+      }
     }
 
     .hero-copy p {
       font-size: 0.94rem;
       color: #d1d5db;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    body.theme-sports .hero-actions {
+      justify-content: flex-start;
     }
 
     .hero-foot {
@@ -523,6 +585,62 @@
       padding-top: 24px;
       font-size: 0.78rem;
       color: #9ca3af;
+    }
+
+    .laurel-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .laurel-badge {
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: rgba(6, 7, 8, 0.72);
+      color: #f8fafc;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Bloque tipo Synopsis a dos columnas para Series y Películas */
+    .synopsis-band {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      gap: 24px;
+    }
+
+    body.theme-movies .synopsis-band.visible {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 760px) {
+      body.theme-movies .synopsis-band.visible {
+        grid-template-columns: 0.95fr 1.05fr;
+        padding: 34px 36px;
+      }
+    }
+
+    .synopsis-left h2 {
+      font-size: 1.35rem;
+      line-height: 1.22;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      margin-top: 6px;
+    }
+
+    .synopsis-right p {
+      font-size: 0.92rem;
+      color: var(--muted);
     }
 
     .bento-section {
@@ -563,7 +681,7 @@
     }
 
     body.theme-movies .bento-card {
-      border-radius: 22px;
+      border-radius: 8px;
     }
 
     .bento-card:hover {
@@ -637,7 +755,7 @@
     }
 
     body.theme-movies .bento-intro {
-      border-radius: 22px;
+      border-radius: 8px;
     }
 
     .bento-intro h3 {
@@ -665,7 +783,7 @@
     }
 
     body.theme-movies .spotlight-box {
-      border-radius: 26px;
+      border-radius: 8px;
     }
 
     @media (min-width: 760px) {
@@ -765,7 +883,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
       transition: border-color 0.15s ease;
     }
@@ -775,7 +893,7 @@
     }
 
     body.theme-movies .more-item {
-      border-radius: 20px;
+      border-radius: 8px;
     }
 
     .more-item:hover {
@@ -801,6 +919,10 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
+    }
+
+    body.theme-movies .about-strip {
+      border-radius: 8px;
     }
 
     @media (min-width: 760px) {
@@ -838,7 +960,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
@@ -854,7 +976,7 @@
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 16px;
       max-width: 680px;
       width: 100%;
       max-height: 90vh;
@@ -881,7 +1003,7 @@
     .info-card {
       margin-top: 14px;
       padding: 14px 16px;
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--surface-2);
     }
 
@@ -903,7 +1025,7 @@
     .tip-card {
       margin-top: 14px;
       padding: 14px 16px;
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--tip-bg);
       border-left: 3px solid var(--tip-line);
     }
@@ -986,6 +1108,7 @@
 
   <main class="wrap">
     <section id="heroContainer"></section>
+    <section class="synopsis-band" id="synopsisBand" aria-label="Sinopsis destacada"></section>
     <section id="bentoContainer"></section>
     <section id="spotlightContainer"></section>
     <section id="moreContainer" class="more-section"></section>
@@ -1098,35 +1221,35 @@
         mark: "CINE",
         bodyClass: "theme-movies",
         file: "./series_peliculas.json",
-        placeholder: "Buscar serie, película, estreno, gala...",
-        heroEyebrow: "En cartelera",
-        heroCta: "Ver ficha y novedades",
+        placeholder: "Buscar serie, película, netflix, estreno...",
+        heroEyebrow: "Cartelera y estrenos",
+        heroCta: "Ver ficha y enlaces",
         bentoEyebrow: "Radar de pantalla",
-        bentoText: "Estrenos, temporadas, galas y qué historias vale la pena tener en el radar sin spoilers.",
+        bentoText: "Estrenos, temporadas, galas y dónde ver cada título recomendado.",
         bentoCta: "Ver estreno principal",
-        spotlightEyebrow: "Sinopsis y pulso",
-        spotlightCta: "Abrir ficha",
-        moreHeading: "Más en cartelera y streaming",
-        plainTitle: "Sin vueltas ni spoilers",
-        pointsTitle: "Por qué llama la atención",
-        contextTitle: "De qué trata el estreno o noticia",
-        tipTitle: "Para elegir mejor",
-        aboutEyebrow: "Sala de pantalla",
-        aboutTitle: "Estrenos e historias al día",
-        about: "Lanzamientos de cine y streaming, eventos de entretenimiento y novedades de series contadas con claridad.",
+        spotlightEyebrow: "Destacado en pantalla",
+        spotlightCta: "Abrir ficha completa",
+        moreHeading: "Más estrenos, series y dónde ver",
+        plainTitle: "Dónde ver y sin spoilers",
+        pointsTitle: "Claves del lanzamiento",
+        contextTitle: "Qué se anunció o estrenó",
+        tipTitle: "Dato de cartelera",
+        aboutEyebrow: "Cartelera & Streaming",
+        aboutTitle: "Novedades y dónde verlas",
+        about: "Estrenos de cine y series, eventos y enlaces directos para consultar plataformas, carteleras o avances oficiales.",
         categories: ["Todas", "Recomendaciones", "Estrenos", "Detrás de cámara"],
         keywords: [
           {
             category: "Recomendaciones",
-            words: ["ver", "recomiendo", "recomendacion", "recomendación", "maraton", "maratón", "fin de semana", "corta", "larga"]
+            words: ["ver", "recomiendo", "recomendacion", "recomendación", "maraton", "maratón", "fin de semana", "corta", "larga", "netflix", "disney"]
           },
           {
             category: "Estrenos",
-            words: ["estreno", "estrenos", "temporada", "episodio", "capitulo", "capítulo", "pelicula", "película", "serie", "series"]
+            words: ["estreno", "estrenos", "temporada", "episodio", "capitulo", "capítulo", "pelicula", "película", "serie", "series", "cine"]
           },
           {
             category: "Detrás de cámara",
-            words: ["guion", "guión", "direccion", "dirección", "fotografia", "fotografía", "musica", "música", "produccion", "producción", "gala", "galas"]
+            words: ["guion", "guión", "direccion", "dirección", "fotografia", "fotografía", "musica", "música", "produccion", "producción", "gala", "galas", "trailer", "tráiler"]
           }
         ]
       }
@@ -1153,6 +1276,7 @@
     const aboutTitle = document.getElementById("aboutTitle");
     const aboutSectionText = document.getElementById("aboutSectionText");
     const heroContainer = document.getElementById("heroContainer");
+    const synopsisBand = document.getElementById("synopsisBand");
     const bentoContainer = document.getElementById("bentoContainer");
     const spotlightContainer = document.getElementById("spotlightContainer");
     const moreContainer = document.getElementById("moreContainer");
@@ -1182,6 +1306,28 @@
         return escapeHTML(clean);
       }
       return FALLBACK_IMAGE;
+    }
+
+    function safeExternalUrl(url) {
+      const clean = String(url || "").trim();
+      if (clean.startsWith("https://") || clean.startsWith("http://")) {
+        return escapeHTML(clean);
+      }
+      return null;
+    }
+
+    function renderLinksHTML(item) {
+      if (!Array.isArray(item.links) || item.links.length === 0) return "";
+      const chips = item.links
+        .map((lnk) => {
+          const href = safeExternalUrl(lnk && lnk.url);
+          if (!href) return "";
+          const label = escapeHTML((lnk && lnk.label) || "Ver enlace");
+          return `<a class="btn-link-chip" href="${href}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+        })
+        .filter(Boolean)
+        .join("");
+      return chips ? `<div class="links-row">${chips}</div>` : "";
     }
 
     function applyImageFallbacks(root) {
@@ -1355,6 +1501,10 @@
         ? `<div class="info-card"><h3>${escapeHTML(cfg.pointsTitle)}</h3><ul>${item.keyPoints.map((p) => `<li>${escapeHTML(p)}</li>`).join("")}</ul></div>`
         : "";
 
+      const linksHTML = Array.isArray(item.links) && item.links.length
+        ? `<div class="info-card"><h3>Enlaces oficiales / dónde consultar</h3>${renderLinksHTML(item)}</div>`
+        : "";
+
       const tipHTML = item.dailyTip
         ? `<div class="tip-card"><h3>${escapeHTML(cfg.tipTitle)}</h3><p>${escapeHTML(item.dailyTip)}</p></div>`
         : "";
@@ -1373,6 +1523,7 @@
             <p>${escapeHTML(item.whatHappened || item.summary)}</p>
             ${item.whyItMatters ? `<p style="margin-top: 8px;">${escapeHTML(item.whyItMatters)}</p>` : ""}
           </div>
+          ${linksHTML}
           ${tipHTML}
           <div class="modal-foot">
             <button type="button" class="btn-pill" id="closeModalBtn">Cerrar</button>
@@ -1403,7 +1554,10 @@
 
       const matchesSearch = (item) => {
         if (!needle) return true;
-        const text = `${item.title} ${item.topic || ""} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
+        const linkText = Array.isArray(item.links)
+          ? item.links.map((l) => `${l.label || ""} ${l.url || ""}`).join(" ")
+          : "";
+        const text = `${item.title} ${item.topic || ""} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${linkText} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
         return text.includes(needle);
       };
 
@@ -1421,6 +1575,8 @@
         : "";
 
       heroContainer.innerHTML = "";
+      synopsisBand.innerHTML = "";
+      synopsisBand.classList.remove("visible");
       bentoContainer.innerHTML = "";
       spotlightContainer.innerHTML = "";
       moreContainer.innerHTML = "";
@@ -1445,6 +1601,14 @@
 
       const [lead, second, third, fourth, fifth, ...remaining] = filtered;
 
+      const laurelsHTML = currentSection === "movies"
+        ? `<div class="laurel-strip">
+             <span class="laurel-badge">${escapeHTML(lead.topic || "CARTELERA")}</span>
+             <span class="laurel-badge">${escapeHTML(lead.date || "DICIEMBRE 2026")}</span>
+             <span class="laurel-badge">${escapeHTML(lead.category || "ESTRENO")}</span>
+           </div>`
+        : "";
+
       heroContainer.innerHTML = `
         <article class="hero-showcase">
           <img src="${safeImageSrc(lead.image)}" alt="${escapeHTML(lead.title)}" />
@@ -1453,13 +1617,31 @@
             <span class="eyebrow">${escapeHTML(cfg.heroEyebrow)} · ${escapeHTML(lead.category)}${lead.topic ? ` · ${escapeHTML(lead.topic)}` : ""}</span>
             <h1>${escapeHTML(lead.title)}</h1>
             <p>${escapeHTML(lead.summary)}</p>
-            <button type="button" class="btn-pill" id="heroBtn">${escapeHTML(cfg.heroCta)}</button>
+            <div class="hero-actions">
+              <button type="button" class="btn-pill" id="heroBtn">${escapeHTML(cfg.heroCta)}</button>
+            </div>
+            ${renderLinksHTML(lead)}
+            ${laurelsHTML}
           </div>
           <div class="hero-foot">${escapeHTML(lead.date || "")} · Lectura de ${escapeHTML(lead.readTime || "4 min")}</div>
         </article>
       `;
       applyImageFallbacks(heroContainer);
       document.getElementById("heroBtn").addEventListener("click", (e) => openArticle(lead, e.currentTarget));
+
+      if (currentSection === "movies") {
+        synopsisBand.innerHTML = `
+          <div class="synopsis-left">
+            <span class="eyebrow">Sinopsis / Panorama</span>
+            <h2>${escapeHTML(lead.tagline || lead.title)}</h2>
+          </div>
+          <div class="synopsis-right">
+            <p>${escapeHTML(lead.whatHappened || lead.summary)}</p>
+            ${renderLinksHTML(lead)}
+          </div>
+        `;
+        synopsisBand.classList.add("visible");
+      }
 
       if (second) {
         const grid = document.createElement("div");
@@ -1475,10 +1657,14 @@
             <span class="eyebrow">${escapeHTML(second.category)}${second.topic ? ` · ${escapeHTML(second.topic)}` : ""}</span>
             <h2>${escapeHTML(second.title)}</h2>
             <p>${escapeHTML(second.summary)}</p>
+            ${renderLinksHTML(second)}
             <div class="bento-meta">${escapeHTML(second.date || "")} · ${escapeHTML(second.readTime || "4 min")}</div>
           </div>
         `;
-        wideCard.addEventListener("click", (e) => openArticle(second, e.currentTarget));
+        wideCard.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
+          openArticle(second, e.currentTarget);
+        });
         wideCard.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -1512,10 +1698,14 @@
             <div class="bento-content">
               <span class="eyebrow">${escapeHTML(item.category)}${item.topic ? ` · ${escapeHTML(item.topic)}` : ""}</span>
               <h2>${escapeHTML(item.title)}</h2>
+              ${renderLinksHTML(item)}
               <div class="bento-meta">${escapeHTML(item.date || "")} · ${escapeHTML(item.readTime || "3 min")}</div>
             </div>
           `;
-          card.addEventListener("click", (e) => openArticle(item, e.currentTarget));
+          card.addEventListener("click", (e) => {
+            if (e.target.closest("a")) return;
+            openArticle(item, e.currentTarget);
+          });
           card.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
@@ -1540,6 +1730,7 @@
             <span class="eyebrow">${escapeHTML(cfg.spotlightEyebrow)} · ${escapeHTML(spotlightItem.category)}</span>
             <h2>${escapeHTML(spotlightItem.title)}</h2>
             <p>${escapeHTML(spotlightItem.plainLanguage || spotlightItem.summary)}</p>
+            ${renderLinksHTML(spotlightItem)}
             <div class="stats-strip">
               <div class="stat-item">
                 <span>Lectura</span>
@@ -1570,10 +1761,14 @@
               <span class="eyebrow">${escapeHTML(item.category)}${item.topic ? ` · ${escapeHTML(item.topic)}` : ""}</span>
               <h3>${escapeHTML(item.title)}</h3>
               <p>${escapeHTML(item.summary)}</p>
+              ${renderLinksHTML(item)}
             </div>
             <div class="bento-meta">${escapeHTML(item.date || "")} · ${escapeHTML(item.readTime || "3 min")}</div>
           `;
-          box.addEventListener("click", (e) => openArticle(item, e.currentTarget));
+          box.addEventListener("click", (e) => {
+            if (e.target.closest("a")) return;
+            openArticle(item, e.currentTarget);
+          });
           box.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
@@ -1603,6 +1798,7 @@
         statusLine.textContent = `${cfg.label} · Pendiente de archivo ${cfg.file.replace("./", "")}`;
         renderCats();
         heroContainer.innerHTML = `<div class="empty-state">Aún no se carga <strong>${escapeHTML(cfg.file.replace("./", ""))}</strong> en el repositorio. Créalo en la raíz de la rama main para ver las notas de ${escapeHTML(cfg.label)}.</div>`;
+        synopsisBand.classList.remove("visible");
         bentoContainer.innerHTML = "";
         spotlightContainer.innerHTML = "";
         moreContainer.innerHTML = "";
