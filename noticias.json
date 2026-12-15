@@ -1,4 +1,4 @@
-[
+ [
   {
     "id": 1,
     "title": "Pantallas, cámaras y sensores en los autos: cómo funcionan y qué cuidar en el día a día",
@@ -8,95 +8,95 @@
     "readTime": "4 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Los autos modernos dependen de cámaras, radares y módulos electrónicos que ayudan a estacionar, navegar y alertar, pero requieren limpieza y buen trato eléctrico.",
-    "whatHappened": "Cada vez más vehículos incorporan pantallas táctiles, conexión con el teléfono, cámaras de reversa, sensores de proximidad y sistemas electrónicos de control. Aunque hacen más cómoda la conducción y las maniobras, dependen de lentes limpios, conexiones estables y una batería de auto en buen estado para no dar fallos falsos o apagones.",
-    "whyItMatters": "Un sensor sucio o un problema de voltaje en el auto puede generar alertas molestas o hacer que una función deje de responder justo cuando la necesitas. Entender lo básico ayuda a cuidar mejor el vehículo y a no asustarse ante cualquier aviso en el tablero.",
-    "plainLanguage": "Los sensores y cámaras de un auto son como sus ojos y oídos electrónicos: si tienen polvo, lodo o falta energía, no pueden ver bien lo que pasa alrededor.",
-    "dailyTip": "Mantén limpias las cámaras y sensores del auto, evita sobrecargar el encendedor con adaptadores baratos y revisa el estado de la batería con regularidad.",
+    "summary": "Cámaras, radares y pantallas facilitan maniobras y navegación, pero necesitan lentes limpios y buena energía eléctrica para funcionar sin fallos.",
+    "whatHappened": "Los vehículos actuales combinan pantallas táctiles, cámaras de reversa, sensores de proximidad y electrónica de asistencia. Si el lente está sucio o el voltaje del auto baja, pueden aparecer alertas confusas o desconexiones.",
+    "whyItMatters": "Saber qué limpia o estabiliza estos sistemas te ahorra sustos en el tablero y mantiene la ayuda visual en su punto cuando estacionas o avanzas en tráfico pesado.",
+    "plainLanguage": "Los sensores y cámaras son como los ojos de apoyo del auto: con polvo, lluvia o baja energía, ven a medias.",
+    "dailyTip": "Limpia cámaras y sensores con un paño suave y evita conectar cargadores o accesorios defectuosos en la toma del auto.",
     "keyPoints": [
-      "La suciedad en cámaras y sensores puede afectar alertas y ayudas de estacionamiento.",
-      "Un voltaje estable en el auto previene reinicios o fallos en pantallas y módulos.",
-      "La tecnología de apoyo facilita manejar, pero nunca sustituye tu atención al camino."
+      "Lentes sucios o con lodo alteran la lectura de cámaras y sensores.",
+      "Una batería de auto sana evita reinicios o avisos falsos en pantalla.",
+      "La asistencia electrónica apoya al conductor, no reemplaza su atención."
     ]
   },
   {
     "id": 2,
-    "title": "Por qué el Wi-Fi y el router de casa o la oficina a veces fallan aunque tengas buen internet",
-    "category": "Hardware y Redes",
-    "topic": "Wi-Fi y redes",
+    "title": "Mito vs. realidad: cerrar todas las apps a la fuerza no siempre ahorra batería ni acelera el celular",
+    "category": "IA y Software",
+    "topic": "Mitos en celulares",
     "date": "2026-12-14",
-    "readTime": "4 min",
+    "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80",
-    "summary": "La ubicación del router, las paredes y la cantidad de dispositivos conectados influyen tanto en la señal como el plan contratado.",
-    "whatHappened": "Muchos problemas de conexión lenta o cortes momentáneos ocurren en la red local antes de llegar a internet: routers encerrados, colocados en el suelo o lejos del área de uso, interferencias entre bandas de frecuencia o demasiados celulares, televisores y equipos compitiendo al mismo tiempo. Entender cómo viaja la señal ayuda a resolver fallos comunes sin complicarse.",
-    "whyItMatters": "De nada sirve pagar buena velocidad si la señal se pierde a mitad de camino o se satura cuando todos se conectan. Mejorar el acomodo y el orden de la red hace que videollamadas, videos y descargas sean mucho más estables.",
-    "plainLanguage": "El internet es la carretera que llega a tu casa, y el Wi-Fi es cómo se reparte el tránsito dentro de ella: si el distribuidor está escondido o saturado, el tráfico se atora.",
-    "dailyTip": "Coloca el router en un lugar alto, ventilado y centrado en el espacio donde más usas tus equipos, lejos de muros gruesos o zonas encerradas.",
+    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Los sistemas actuales gestionan la memoria automáticamente; matar apps a cada rato puede gastar más energía al volver a abrirlas desde cero.",
+    "whatHappened": "Existe la costumbre de deslizar y cerrar todas las aplicaciones abiertas cada pocos minutos creyendo que así rinde más el teléfono o dura más la pila. En realidad, los sistemas modernos pausan apps en segundo plano y volver a cargarlas desde cero exige trabajo extra del procesador.",
+    "whyItMatters": "Entender qué sí gasta energía —como el brillo alto, el calor, la mala señal o una app con ubicación continua— te ayuda a cuidar el celular con acciones que de verdad funcionan.",
+    "plainLanguage": "Dejar una app pausada en la lista es como dejar un libro marcado; cerrarla y abrirla de nuevo cada cinco minutos es guardarlo y sacarlo de la caja a cada rato.",
+    "dailyTip": "Cierra a la fuerza solo una app que se haya quedado trabada o comportándose mal; para lo demás, deja que el sistema administre la memoria.",
     "keyPoints": [
-      "La ubicación del router afecta directamente el alcance y la estabilidad de la señal.",
-      "Varios dispositivos activos al mismo tiempo comparten el mismo ancho de banda local.",
-      "Reiniciar el equipo de red con orden suele resolver bloqueos temporales."
+      "Reabrir una app desde cero puede requerir más energía que retomarla pausada.",
+      "El calor, el brillo de pantalla y el uso continuo pesan más en la batería.",
+      "Forzar el cierre sirve cuando una aplicación se congela o falla."
     ]
   },
   {
     "id": 3,
-    "title": "Cómo la inteligencia artificial cotidiana está cambiando la forma de buscar, escribir y organizarse",
-    "category": "IA y Software",
-    "topic": "IA cotidiana",
+    "title": "Por qué el Wi-Fi y el router de casa o la oficina a veces fallan aunque tengas buen internet",
+    "category": "Hardware y Redes",
+    "topic": "Wi-Fi y redes",
     "date": "2026-12-13",
     "readTime": "4 min",
     "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Los asistentes y herramientas inteligentes ya ayudan a resumir información, redactar borradores y ordenar ideas, aunque conviene revisar siempre el resultado.",
-    "whatHappened": "Las funciones de inteligencia artificial se han integrado en navegadores, correos, documentos y aplicaciones del día a día para resumir textos largos, proponer estructuras, traducir o responder dudas rápidas. Son herramientas de apoyo que aceleran tareas repetitivas cuando se les da una instrucción clara.",
-    "whyItMatters": "Saber pedir bien y verificar lo que responde una herramienta inteligente ahorra tiempo valioso en el estudio, el trabajo o los proyectos personales. Al mismo tiempo, revisar los datos evita confiar a ciegas en respuestas incompletas o imprecisas.",
-    "plainLanguage": "Una herramienta de IA es como un asistente rápido que redacta borradores y busca patrones en segundos, pero tú sigues siendo quien revisa y decide.",
-    "dailyTip": "Pide explicaciones paso a paso o con ejemplos sencillos cuando aprendas un tema nuevo, y comprueba siempre los datos importantes.",
+    "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80",
+    "summary": "El lugar donde pones el router, los muros y la cantidad de equipos conectados influyen tanto en la estabilidad como el plan contratado.",
+    "whatHappened": "Muchos cortes o lentitudes ocurren dentro de casa o la oficina antes de salir a internet: equipos encerrados, puestos en el suelo o rodeados de obstáculos, además de varios dispositivos descargando o transmitiendo a la vez.",
+    "whyItMatters": "Mejorar la ubicación del router y mantener la red ventilada hace que videollamadas, clases y videos corran más parejos sin tener que cambiar de plan.",
+    "plainLanguage": "El internet es la tubería de afuera y el Wi-Fi es cómo se reparte el agua adentro: si la llave está tapada o gotea por todos lados, llega menos presión.",
+    "dailyTip": "Pon el router en un sitio alto, abierto y cercano a donde más trabajas o navegas, lejos de rincones cerrados.",
     "keyPoints": [
-      "La IA acelera borradores, resúmenes y organización de ideas en apps cotidianas.",
-      "Una pregunta clara y con contexto produce respuestas mucho más útiles.",
-      "Revisar el resultado final sigue siendo indispensable para evitar errores."
+      "La altura y ventilación del router mejoran el alcance de la señal.",
+      "Varios equipos activos al tiempo reparten la conexión disponible.",
+      "Reiniciar el router de vez en cuando limpia bloqueos temporales."
     ]
   },
   {
     "id": 4,
-    "title": "Cuidar batería, espacio y permisos: lo esencial para que tu celular rinda mejor cada día",
-    "category": "Ciberseguridad",
-    "topic": "Celulares y privacidad",
+    "title": "Cómo pedir mejor a la inteligencia artificial para obtener respuestas claras y útiles",
+    "category": "IA y Software",
+    "topic": "IA cotidiana",
     "date": "2026-12-13",
-    "readTime": "4 min",
+    "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Evitar el calor al cargar, liberar almacenamiento y controlar permisos de apps mantiene el teléfono más ágil y protege tu información.",
-    "whatHappened": "En el uso diario de cualquier teléfono móvil, el desgaste de la batería por calor o carga continua, la saturación de memoria por videos y archivos temporales, y los permisos excesivos de aplicaciones son tres de los motivos más frecuentes de fallos o molestias. Pequeños ajustes preventivos resuelven gran parte de estos escenarios.",
-    "whyItMatters": "El celular concentra comunicación, fotos, cuentas y acceso a servicios básicos. Mantenerlo limpio, actualizado y con permisos bajo control evita lentitud, sustos por falta de espacio y riesgos innecesarios en tus cuentas.",
-    "plainLanguage": "Cuidar tu teléfono es como cuidar tu mochila diaria: si llevas peso muerto, dejas las llaves sueltas y la expones al sol, todo cuesta más trabajo.",
-    "dailyTip": "Revisa periódicamente qué apps tienen permiso de ubicación o cámara y respalda tus fotos importantes para liberar espacio sin miedo.",
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Dar contexto, pedir un formato sencillo y verificar los datos clave marca la diferencia entre una respuesta vaga y una ayuda práctica.",
+    "whatHappened": "Las herramientas de IA responden mejor cuando se les explica para quién es la respuesta, qué objetivo buscas y cómo quieres verla (por ejemplo, en pasos cortos o con un ejemplo cotidiano).",
+    "whyItMatters": "Aprender a formular buenas preguntas te ahorra tiempo al estudiar, redactar o resolver dudas técnicas sin perderte en respuestas demasiado largas o abstractas.",
+    "plainLanguage": "Pedir algo a la IA es como darle indicaciones a un ayudante: cuanto más claro le digas qué necesitas y en qué tono, mejor sale el borrador.",
+    "dailyTip": "Agrega siempre el nivel y el formato que quieres, por ejemplo: 'Explícalo como para principiante en 4 puntos'.",
     "keyPoints": [
-      "El exceso de calor y el almacenamiento casi lleno afectan el rendimiento del equipo.",
-      "Limitar permisos innecesarios protege tu privacidad en el uso cotidiano.",
-      "Los respaldos regulares evitan perder fotos y archivos ante cualquier falla."
+      "El contexto y el formato pedido mejoran mucho la calidad de la respuesta.",
+      "Dividir una duda grande en pasos evita respuestas confusas.",
+      "Siempre conviene revisar los datos importantes antes de darlos por buenos."
     ]
   },
   {
     "id": 5,
-    "title": "Por qué las actualizaciones del sistema y las copias de respaldo son tu mejor seguro tecnológico",
-    "category": "IA y Software",
-    "topic": "Mantenimiento y respaldos",
+    "title": "Mito vs. realidad: navegar en modo incógnito no te vuelve invisible en internet",
+    "category": "Ciberseguridad",
+    "topic": "Privacidad web",
     "date": "2026-12-12",
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Instalar parches pendientes y mantener respaldos al día reduce fallos conocidos y te salva ante pérdidas accidentales de información.",
-    "whatHappened": "Los sistemas operativos y programas liberan actualizaciones frecuentes para corregir errores de funcionamiento, mejorar compatibilidad y tapar fallos de seguridad descubiertos. A la par, contar con respaldos automáticos o periódicos garantiza recuperar archivos si un equipo se daña, se pierde o sufre un problema grave.",
-    "whyItMatters": "Posponer actualizaciones durante meses deja expuestos equipos y aplicaciones a fallos ya corregidos, y no tener respaldo convierte cualquier accidente en una pérdida definitiva. Ambos hábitos son simples y dan mucha tranquilidad.",
-    "plainLanguage": "Actualizar es cambiar las piezas gastadas a tiempo, y respaldar es tener una copia de seguridad de lo que no quieres perder.",
-    "dailyTip": "Haz una copia de seguridad de tus archivos clave y deja que el sistema instale sus actualizaciones cuando no estés usando el equipo.",
+    "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1200&q=80",
+    "summary": "La ventana privada evita guardar historial o sesiones en ese dispositivo, pero no oculta tu actividad ante la red, el proveedor o los sitios que visitas.",
+    "whatHappened": "Mucha gente usa el modo incógnito pensando que nadie puede rastrear lo que hace. Ese modo solo impide que el navegador guarde tu historial, cookies o contraseñas al cerrar la ventana en ese equipo.",
+    "whyItMatters": "Saber qué hace y qué no hace el modo incógnito evita confianzas excesivas en redes públicas o al abrir enlaces dudosos.",
+    "plainLanguage": "El modo incógnito es como no anotar en tu libreta personal lo que leíste, no como ponerte una capa invisible en la calle.",
+    "dailyTip": "Usa ventana privada cuando entres a una cuenta en un equipo prestado o quieras evitar sesiones guardadas, y cuida igual los enlaces que abres.",
     "keyPoints": [
-      "Las actualizaciones corrigen fallos de estabilidad y cierran huecos de seguridad.",
-      "Tener un respaldo evita perder documentos o recuerdos por un fallo de hardware.",
-      "Dedicar unos minutos a estos hábitos ahorra horas de recuperación después."
+      "No guarda historial ni sesiones locales al cerrar la ventana.",
+      "No oculta tu conexión ante la red ni ante los sitios visitados.",
+      "No sustituye buenas prácticas de seguridad ni contraseñas sólidas."
     ]
   },
   {
@@ -108,35 +108,75 @@
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Preparar la ruta antes de arrancar, descargar mapas sin conexión y fijar bien el teléfono hace que viajar sea más seguro y fluido.",
-    "whatHappened": "Al manejar en ciudad o carretera, los cortes de señal celular o los cambios de ruta imprevistos pueden provocar que la navegación se retrase o que el conductor intente manipular el teléfono en movimiento. Descargar mapas de la zona con anticipación y configurar la ruta antes de salir reduce por completo ese estrés.",
-    "whyItMatters": "Tener mapas listos y el soporte bien acomodado evita distracciones al volante y te ayuda a no quedarte sin referencia si entras a una zona con poca cobertura.",
-    "plainLanguage": "Descargar un mapa antes de salir es como revisar el camino en un papel antes de empezar el viaje, por si la señal del celular se va a medias.",
-    "dailyTip": "Configura tu destino antes de poner el auto en marcha y descarga los mapas de tu ciudad para consultarlos incluso sin datos.",
+    "summary": "Programar la ruta antes de salir, descargar mapas de tu zona y fijar bien el celular hace el trayecto más tranquilo y seguro.",
+    "whatHappened": "Las caídas de señal móvil en zonas de paso o cambios de ruta repentinos suelen llevar a manipular el teléfono mientras se conduce. Descargar mapas sin conexión y fijar la ruta antes de arrancar evita ese problema.",
+    "whyItMatters": "Menos distracciones al volante y mapas listos sin señal significan traslados más ordenados en ciudad o carretera.",
+    "plainLanguage": "Bajar el mapa antes de salir es como llevar la ruta lista aunque el teléfono pierda cobertura a mitad del camino.",
+    "dailyTip": "Configura tu destino antes de iniciar la marcha y descarga los mapas de tu ciudad para usarlos sin datos.",
     "keyPoints": [
-      "Preparar la ruta antes de avanzar evita tocar la pantalla mientras manejas.",
-      "Los mapas descargados ayudan cuando hay zonas sin señal o datos lentos.",
-      "Un buen soporte firme mantiene la guía visible sin tapar tu campo de visión."
+      "Definir la ruta antes de avanzar evita manipular el equipo manejando.",
+      "Los mapas descargados respaldan cuando baja o se corta la señal.",
+      "Un soporte firme mantiene la guía visible sin estorbar la vista."
     ]
   },
   {
     "id": 7,
-    "title": "Contraseñas seguras y doble confirmación: cómo blindar tus cuentas sin volverte loco",
+    "title": "Contraseñas seguras y doble confirmación: cómo blindar tus cuentas sin complicarte",
     "category": "Ciberseguridad",
     "topic": "Seguridad en cuentas",
     "date": "2026-12-11",
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Usar frases clave distintas y activar un segundo paso de confirmación frena la mayoría de los intentos de acceso no autorizado.",
-    "whatHappened": "Gran parte de los accesos no deseados a correos, redes sociales o cuentas en línea ocurren porque se reutiliza la misma contraseña en varios servicios o no existe una segunda confirmación. Usar frases largas y fáciles de recordar para ti, junto con códigos o confirmaciones en tu dispositivo, eleva mucho la protección.",
-    "whyItMatters": "Proteger tu correo principal y tus cuentas más usadas impide que un problema en un sitio menor se convierta en un dolor de cabeza mayor.",
-    "plainLanguage": "Una frase larga es más difícil de adivinar que una palabra corta, y la doble confirmación es como pedir tu identificación aunque ya tengan la llave.",
-    "dailyTip": "Empieza activando la verificación en dos pasos en tu correo y en las cuentas donde guardas información personal o pagos.",
+    "summary": "No repetir claves y activar un segundo paso de confirmación frena la mayoría de los intentos de acceso no autorizado.",
+    "whatHappened": "Reutilizar la misma contraseña en distintos servicios facilita que un problema en un sitio comprometa otros. Combinar claves distintas con la verificación en dos pasos agrega una segunda barrera real.",
+    "whyItMatters": "Proteger tu correo principal y tus cuentas sensibles evita pérdidas de acceso o molestias difíciles de recuperar.",
+    "plainLanguage": "La doble confirmación es como pedir un segundo pase de seguridad aunque ya conozcan tu contraseña.",
+    "dailyTip": "Activa la verificación en dos pasos primero en tu correo y en las cuentas donde guardas archivos o pagos.",
     "keyPoints": [
-      "Evitar repetir la misma clave protege el resto de tus cuentas.",
-      "La doble confirmación añade una barrera extra si alguien obtiene tu contraseña.",
-      "Revisar sesiones abiertas de vez en cuando ayuda a detectar actividad extraña."
+      "No repetir contraseñas limita el impacto de cualquier filtración.",
+      "La doble confirmación bloquea accesos aunque adivinen tu clave.",
+      "Revisar sesiones activas ayuda a detectar entradas desconocidas."
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Por qué las actualizaciones y las copias de respaldo son tu mejor red de seguridad",
+    "category": "IA y Software",
+    "topic": "Mantenimiento y respaldos",
+    "date": "2026-12-10",
+    "readTime": "3 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Instalar actualizaciones corrige fallos y huecos conocidos, mientras que los respaldos te salvan si un equipo falla o se pierde.",
+    "whatHappened": "Los sistemas reciben parches para mejorar estabilidad y cerrar fallos de seguridad, y los respaldos mantienen a salvo fotos y documentos ante fallos físicos o extravíos.",
+    "whyItMatters": "Tener respaldos al día convierte un imprevisto grave en algo recuperable en minutos, y actualizar mantiene estables tus apps y equipos.",
+    "plainLanguage": "Actualizar es mantener al día el sistema, y respaldar es tener una copia guardada por si algo pasa con el equipo.",
+    "dailyTip": "Programa respaldos periódicos de tus archivos importantes y deja que las actualizaciones se instalen en momentos de descanso.",
+    "keyPoints": [
+      "Las actualizaciones corrigen errores y cierran fallos conocidos.",
+      "Un respaldo evita perder fotos o documentos ante un accidente.",
+      "Son dos hábitos sencillos con gran impacto en el día a día."
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Qué revisar antes de comprar o cambiar un celular o equipo para no pagar de más",
+    "category": "Hardware y Redes",
+    "topic": "Guía de compra",
+    "date": "2026-12-09",
+    "readTime": "4 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Fijarte en el almacenamiento real, la batería, las actualizaciones y tu uso cotidiano evita gastar en funciones que no vas a aprovechar.",
+    "whatHappened": "Al elegir un teléfono o equipo nuevo, las fichas técnicas suelen destacar números llamativos que no siempre importan tanto como el espacio disponible, la autonomía real o el tiempo de soporte del fabricante.",
+    "whyItMatters": "Elegir según tu uso real —y no solo por moda o publicidad— te da un equipo más útil por más tiempo y cuida tu presupuesto.",
+    "plainLanguage": "Comprar tecnología con cabeza es elegir lo que encaja con tu rutina diaria, no pagar por extras que nunca vas a usar.",
+    "dailyTip": "Haz una lista rápida de tus 3 usos principales diarios y prioriza buen almacenamiento, batería confiable y respaldo de software.",
+    "keyPoints": [
+      "El almacenamiento y la batería impactan directo en la comodidad diaria.",
+      "Tu uso real importa más que las especificaciones más llamativas.",
+      "Comparar con calma evita compras apresuradas o costosas."
     ]
   }
 ]
