@@ -46,21 +46,21 @@
       --brand-grad: linear-gradient(180deg, #ffffff 30%, #9ca3af 100%);
     }
 
-    /* Ambiente Deportes: cancha / marcador / pulso competitivo */
+    /* Ambiente Deportes: estadio / marcador / pulso competitivo */
     body.theme-sports {
-      --bg: #070c0a;
-      --surface: #0e1612;
-      --surface-2: #15211b;
-      --ink: #f2f7f4;
-      --muted: #94a89e;
-      --line: rgba(52, 211, 153, 0.16);
+      --bg: #07090d;
+      --surface: #10141c;
+      --surface-2: #181f2b;
+      --ink: #f8fafc;
+      --muted: #9aa5b4;
+      --line: rgba(52, 211, 153, 0.18);
       --pill-bg: #34d399;
-      --pill-fg: #06120c;
+      --pill-fg: #05120b;
       --accent: #34d399;
       --accent-soft: rgba(52, 211, 153, 0.12);
       --tip-bg: rgba(52, 211, 153, 0.12);
       --tip-line: #34d399;
-      --brand-grad: linear-gradient(180deg, #ecfdf5 25%, #34d399 100%);
+      --brand-grad: linear-gradient(180deg, #ffffff 25%, #34d399 100%);
     }
 
     /* Ambiente Series y Películas: cartelera nocturna / ámbar cinematográfico */
@@ -97,8 +97,8 @@
     }
 
     body.light.theme-sports {
-      --bg: #f2f7f4;
-      --line: rgba(5, 150, 105, 0.16);
+      --bg: #f2f6f4;
+      --line: rgba(5, 150, 105, 0.18);
       --pill-bg: #059669;
       --pill-fg: #ffffff;
       --accent: #059669;
@@ -465,16 +465,19 @@
       margin-bottom: 24px;
     }
 
+    /* Estilo club / estadio para Deportes */
     body.theme-sports .hero-showcase {
-      border-radius: 14px;
-      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      min-height: 420px;
       text-align: left;
       align-items: flex-start;
-      justify-content: flex-end;
-      padding: 36px 28px;
+      justify-content: center;
+      padding: 40px 28px;
+      margin-bottom: 0;
+      border-bottom: none;
     }
 
-    /* Estilo cinematográfico inspirado en la referencia para Series y Películas */
+    /* Estilo cartelera cinematográfica para Series y Películas */
     body.theme-movies .hero-showcase {
       border-radius: 8px;
       min-height: 460px;
@@ -495,6 +498,11 @@
       filter: contrast(1.08);
     }
 
+    body.theme-sports .hero-showcase img {
+      opacity: 0.46;
+      filter: contrast(1.12);
+    }
+
     body.theme-movies .hero-showcase img {
       opacity: 0.46;
       filter: contrast(1.14) saturate(0.92);
@@ -508,6 +516,15 @@
         rgba(8, 9, 11, 0.9) 0%,
         rgba(8, 9, 11, 0.65) 50%,
         rgba(8, 9, 11, 0.95) 100%
+      );
+    }
+
+    body.theme-sports .hero-gradient {
+      background: linear-gradient(
+        90deg,
+        rgba(7, 9, 13, 0.92) 0%,
+        rgba(7, 9, 13, 0.68) 55%,
+        rgba(7, 9, 13, 0.35) 100%
       );
     }
 
@@ -544,6 +561,11 @@
       margin-bottom: 12px;
     }
 
+    body.theme-sports .hero-copy h1 {
+      font-size: 1.95rem;
+      text-transform: uppercase;
+    }
+
     body.theme-movies .hero-copy h1 {
       font-size: 2rem;
       letter-spacing: -0.02em;
@@ -553,6 +575,10 @@
     @media (min-width: 720px) {
       .hero-copy h1 {
         font-size: 2.15rem;
+      }
+
+      body.theme-sports .hero-copy h1 {
+        font-size: 2.6rem;
       }
 
       body.theme-movies .hero-copy h1 {
@@ -587,6 +613,125 @@
       color: #9ca3af;
     }
 
+    /* Franja de Próximo Evento / Transmisión en Vivo para Deportes */
+    .sports-ticker-bar {
+      display: none;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 0 0 8px 8px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    body.theme-sports .sports-ticker-bar.visible {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 780px) {
+      body.theme-sports .sports-ticker-bar.visible {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .ticker-left {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ticker-match {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .ticker-where {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .ticker-right {
+      background: rgba(52, 211, 153, 0.08);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 780px) {
+      .ticker-right {
+        border-top: none;
+        border-left: 1px solid var(--line);
+      }
+    }
+
+    .ticker-clock {
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    /* Tabla / agenda de eventos en vivo y dónde ver para Deportes */
+    .sports-schedule-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px 22px;
+      margin-bottom: 24px;
+    }
+
+    body.theme-sports .sports-schedule-box.visible {
+      display: block;
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .schedule-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    @media (min-width: 760px) {
+      .schedule-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .schedule-meta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .schedule-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .schedule-channel {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .laurel-strip {
       display: flex;
       flex-wrap: wrap;
@@ -607,7 +752,6 @@
       text-transform: uppercase;
     }
 
-    /* Bloque tipo Synopsis a dos columnas para Series y Películas */
     .synopsis-band {
       display: none;
       background: var(--surface);
@@ -677,7 +821,7 @@
     }
 
     body.theme-sports .bento-card {
-      border-radius: 12px;
+      border-radius: 8px;
     }
 
     body.theme-movies .bento-card {
@@ -750,7 +894,7 @@
     }
 
     body.theme-sports .bento-intro {
-      border-radius: 12px;
+      border-radius: 8px;
       border-left: 3px solid var(--accent);
     }
 
@@ -778,10 +922,7 @@
       margin-bottom: 24px;
     }
 
-    body.theme-sports .spotlight-box {
-      border-radius: 14px;
-    }
-
+    body.theme-sports .spotlight-box,
     body.theme-movies .spotlight-box {
       border-radius: 8px;
     }
@@ -888,10 +1029,7 @@
       transition: border-color 0.15s ease;
     }
 
-    body.theme-sports .more-item {
-      border-radius: 12px;
-    }
-
+    body.theme-sports .more-item,
     body.theme-movies .more-item {
       border-radius: 8px;
     }
@@ -921,6 +1059,7 @@
       gap: 20px;
     }
 
+    body.theme-sports .about-strip,
     body.theme-movies .about-strip {
       border-radius: 8px;
     }
@@ -1108,6 +1247,8 @@
 
   <main class="wrap">
     <section id="heroContainer"></section>
+    <section class="sports-ticker-bar" id="sportsTickerBar" aria-label="Próximo evento deportivo en vivo"></section>
+    <section class="sports-schedule-box" id="sportsScheduleBox" aria-label="Agenda en vivo y dónde ver"></section>
     <section class="synopsis-band" id="synopsisBand" aria-label="Sinopsis destacada"></section>
     <section id="bentoContainer"></section>
     <section id="spotlightContainer"></section>
@@ -1184,21 +1325,21 @@
         bodyClass: "theme-sports",
         file: "./deportes.json",
         placeholder: "Buscar nba, nfl, tenis, fútbol, béisbol...",
-        heroEyebrow: "Pulso en cancha",
-        heroCta: "Ver crónica y análisis",
-        bentoEyebrow: "Marcador y ritmo",
-        bentoText: "Cómo se mueven las ligas, qué pesa en cada jornada y dónde está la clave del juego.",
-        bentoCta: "Ir al juego principal",
-        spotlightEyebrow: "Lectura de juego",
-        spotlightCta: "Abrir lectura",
-        moreHeading: "Más jugadas y ligas",
-        plainTitle: "Traducido a la cancha",
-        pointsTitle: "Claves del partido o torneo",
-        contextTitle: "Qué pasó y qué está en juego",
-        tipTitle: "En qué fijarte al ver",
-        aboutEyebrow: "Ambiente de cancha",
-        aboutTitle: "Ligas y competencias sin rodeos",
-        about: "Fútbol mexicano y europeo, NFL, NBA, tenis, béisbol y más disciplinas con enfoque de competencia y explicación clara.",
+        heroEyebrow: "En vivo y ligas",
+        heroCta: "Ver detalle y dónde ver",
+        bentoEyebrow: "Marcador de actualidad",
+        bentoText: "Noticias, próximos eventos en vivo y dónde verlos en sus sitios oficiales.",
+        bentoCta: "Ver evento principal",
+        spotlightEyebrow: "Foco de jornada",
+        spotlightCta: "Abrir ficha",
+        moreHeading: "Más noticias y transmisiones",
+        plainTitle: "Dónde ver y datos clave",
+        pointsTitle: "Puntos clave del evento",
+        contextTitle: "Qué pasa en la liga o torneo",
+        tipTitle: "Transmisión y seguimiento",
+        aboutEyebrow: "Centro de transmisiones",
+        aboutTitle: "Eventos en vivo y ligas del mundo",
+        about: "Noticias deportivas de México y el mundo, próximos eventos en vivo, dónde verlos y enlaces a sitios oficiales.",
         categories: ["Todas", "Análisis", "Reglas y Claves", "Tendencias"],
         keywords: [
           {
@@ -1264,6 +1405,7 @@
     let currentCategory = "Todas";
     let searchQuery = "";
     let lastTriggerEl = null;
+    let countdownTimer = null;
 
     const brandMark = document.getElementById("brandMark");
     const statusLine = document.getElementById("statusLine");
@@ -1276,6 +1418,8 @@
     const aboutTitle = document.getElementById("aboutTitle");
     const aboutSectionText = document.getElementById("aboutSectionText");
     const heroContainer = document.getElementById("heroContainer");
+    const sportsTickerBar = document.getElementById("sportsTickerBar");
+    const sportsScheduleBox = document.getElementById("sportsScheduleBox");
     const synopsisBand = document.getElementById("synopsisBand");
     const bentoContainer = document.getElementById("bentoContainer");
     const spotlightContainer = document.getElementById("spotlightContainer");
@@ -1322,7 +1466,7 @@
         .map((lnk) => {
           const href = safeExternalUrl(lnk && lnk.url);
           if (!href) return "";
-          const label = escapeHTML((lnk && lnk.label) || "Ver enlace");
+          const label = escapeHTML((lnk && lnk.label) || "Sitio oficial");
           return `<a class="btn-link-chip" href="${href}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
         })
         .filter(Boolean)
@@ -1481,6 +1625,32 @@
       suggestionBar.classList.add("visible");
     }
 
+    function startLiveCountdown(targetIso) {
+      if (countdownTimer) clearInterval(countdownTimer);
+      const clockEl = document.getElementById("sportsCountdownClock");
+      if (!clockEl) return;
+
+      const parsed = targetIso ? Date.parse(targetIso) : NaN;
+      const fallbackTarget = Date.now() + 3 * 24 * 60 * 60 * 1000;
+      const targetMs = Number.isNaN(parsed) ? fallbackTarget : parsed;
+
+      const tick = () => {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          clockEl.textContent = "EN JUEGO / HOY";
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        clockEl.textContent = `${days}d ${String(hours).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`;
+      };
+
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
     function closeModal() {
       modalBackdrop.classList.remove("open");
       if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
@@ -1502,7 +1672,7 @@
         : "";
 
       const linksHTML = Array.isArray(item.links) && item.links.length
-        ? `<div class="info-card"><h3>Enlaces oficiales / dónde consultar</h3>${renderLinksHTML(item)}</div>`
+        ? `<div class="info-card"><h3>Sitios oficiales y dónde ver</h3>${renderLinksHTML(item)}</div>`
         : "";
 
       const tipHTML = item.dailyTip
@@ -1575,11 +1745,20 @@
         : "";
 
       heroContainer.innerHTML = "";
+      sportsTickerBar.innerHTML = "";
+      sportsTickerBar.classList.remove("visible");
+      sportsScheduleBox.innerHTML = "";
+      sportsScheduleBox.classList.remove("visible");
       synopsisBand.innerHTML = "";
       synopsisBand.classList.remove("visible");
       bentoContainer.innerHTML = "";
       spotlightContainer.innerHTML = "";
       moreContainer.innerHTML = "";
+
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
 
       if (filtered.length === 0) {
         let extraHint = "";
@@ -1628,6 +1807,54 @@
       `;
       applyImageFallbacks(heroContainer);
       document.getElementById("heroBtn").addEventListener("click", (e) => openArticle(lead, e.currentTarget));
+
+      if (currentSection === "sports") {
+        const tickerEvent = lead.liveEvent || `${lead.topic || "EVENTO"} · ${lead.date || "ACTUALIDAD"}`;
+        const tickerWhere = lead.whereToWatch || lead.plainLanguage || "Consulta el sitio oficial de la liga.";
+        const countdownLabel = lead.countdownLabel || "PRÓXIMA VENTANA CLAVE";
+
+        sportsTickerBar.innerHTML = `
+          <div class="ticker-left">
+            <span class="eyebrow">Próximo evento / Transmisión en vivo</span>
+            <div class="ticker-match">${escapeHTML(tickerEvent)}</div>
+            <div class="ticker-where">Dónde ver: ${escapeHTML(tickerWhere)}</div>
+            ${renderLinksHTML(lead)}
+          </div>
+          <div class="ticker-right">
+            <span class="eyebrow">${escapeHTML(countdownLabel)}</span>
+            <div class="ticker-clock" id="sportsCountdownClock">Cargando...</div>
+            <div class="ticker-where" style="margin-top: 4px;">${escapeHTML(lead.eventScheduleText || "Calendario oficial de competencia")}</div>
+          </div>
+        `;
+        sportsTickerBar.classList.add("visible");
+        startLiveCountdown(lead.nextEventIso);
+
+        const rowsHTML = filtered
+          .map((ev) => {
+            const whenTxt = ev.eventScheduleText || ev.date || "En curso";
+            const whereTxt = ev.whereToWatch || ev.plainLanguage || "Sitio oficial de la liga";
+            return `
+              <div class="schedule-row">
+                <div>
+                  <div class="schedule-meta">${escapeHTML(ev.topic || ev.category)} · ${escapeHTML(whenTxt)}</div>
+                  <div class="schedule-title">${escapeHTML(ev.title)}</div>
+                  <div class="schedule-channel">Dónde ver: ${escapeHTML(whereTxt)}</div>
+                </div>
+                <div>
+                  ${renderLinksHTML(ev)}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        sportsScheduleBox.innerHTML = `
+          <span class="eyebrow">Agenda en vivo y dónde ver</span>
+          <h2 style="font-size: 1.25rem; margin-top: 2px;">Próximos eventos y sitios oficiales</h2>
+          <div class="schedule-list">${rowsHTML}</div>
+        `;
+        sportsScheduleBox.classList.add("visible");
+      }
 
       if (currentSection === "movies") {
         synopsisBand.innerHTML = `
@@ -1798,6 +2025,8 @@
         statusLine.textContent = `${cfg.label} · Pendiente de archivo ${cfg.file.replace("./", "")}`;
         renderCats();
         heroContainer.innerHTML = `<div class="empty-state">Aún no se carga <strong>${escapeHTML(cfg.file.replace("./", ""))}</strong> en el repositorio. Créalo en la raíz de la rama main para ver las notas de ${escapeHTML(cfg.label)}.</div>`;
+        sportsTickerBar.classList.remove("visible");
+        sportsScheduleBox.classList.remove("visible");
         synopsisBand.classList.remove("visible");
         bentoContainer.innerHTML = "";
         spotlightContainer.innerHTML = "";
