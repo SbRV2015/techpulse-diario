@@ -1,82 +1,134 @@
 [
   {
     "id": 1,
-    "title": "Liga MX oficializa el calendario del Clausura 2027: arranca el 8 de enero sin fechas dobles",
-    "category": "Tendencias",
-    "topic": "Fútbol mexicano",
-    "date": "2026-12-14",
-    "readTime": "3 min",
-    "author": "Sebastián Roque Vizcaino",
-    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
-    "summary": "El torneo mexicano iniciará el 8 de enero de 2027, tendrá su final el 30 de mayo y confirma que América, Cruz Azul y Atlante compartirán el Estadio Banorte.",
-    "whatHappened": "La Liga MX dio a conocer el calendario oficial del Clausura 2027, que comenzará el 8 de enero de 2027 con 17 jornadas sin fechas dobles por la Concacaf Copa de Campeones, una pausa por Fecha FIFA en marzo y la final de vuelta programada para el 30 de mayo. También se confirmó que América, Cruz Azul y Atlante usarán el Estadio Banorte como local y que el Clásico Nacional será el 10 de abril.",
-    "whyItMatters": "Define desde ya las fechas clave del fútbol mexicano para el primer semestre de 2027, sedes y partidos grandes.",
-    "plainLanguage": "Ya hay fechas confirmadas para el inicio, los clásicos y la final del Clausura 2027 en México.",
-    "dailyTip": "Anota desde ahora las fechas de los clásicos y el arranque del 8 de enero si sigues la Liga MX.",
-    "keyPoints": [
-      "El Clausura 2027 arranca el 8 de enero y su final de vuelta será el 30 de mayo.",
-      "No habrá jornadas dobles en la fase regular y el formato mantiene 8 clasificados directos.",
-      "América, Cruz Azul y Atlante compartirán el Estadio Banorte como sede."
-    ]
-  },
-  {
-    "id": 2,
-    "title": "NFL Semana 15: Buccaneers ganan 33-32 en el último segundo y Saints descartan a Tyler Shough",
+    "title": "NFL Semana 14 cierra con Steelers vs. Jaguars y abre la Semana 15 el jueves 17 de diciembre",
     "category": "Análisis",
     "topic": "NFL",
     "date": "2026-12-14",
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Tampa Bay sigue en la pelea divisional tras imponerse 33-32 en Baltimore, mientras Nueva Orleans mantiene a Spencer Rattler como titular para la Semana 15.",
-    "whatHappened": "De cara a la Semana 15 de la NFL, Tampa Bay Buccaneers venció 33-32 a Baltimore con una recepción en cuarta oportunidad de Cade Otton al expirar el reloj y cuatro pases de touchdown de Baker Mayfield, manteniéndose en la pelea del Sur de la NFC detrás de Carolina Panthers (que superó 52-35 a Saints). Por su parte, New Orleans Saints descartó al mariscal de campo Tyler Shough para el duelo de Semana 15 ante Tampa Bay, por lo que Spencer Rattler volverá a abrir.",
-    "whyItMatters": "Aprieta la carrera divisional de cara a la Semana 15 y mueve las alineaciones titulares en la NFL.",
-    "plainLanguage": "Cierre dramático para Tampa Bay en la Semana 14 y ajuste de quarterback en Saints para la Semana 15.",
-    "dailyTip": "Revisa el estatus de los quarterbacks titulares cada semana antes de los cruces divisionales.",
+    "liveEvent": "STEELERS vs. JAGUARS · SEMANA 14 / SEMANA 15",
+    "whereToWatch": "NFL Game Pass / DAZN, ESPN y Disney+ según transmisión regional",
+    "eventScheduleText": "Cierre Semana 14: 14 dic · Abre Semana 15: 17 dic",
+    "countdownLabel": "PRÓXIMA JORNADA NFL",
+    "nextEventIso": "2026-12-17T19:15:00-06:00",
+    "summary": "Pittsburgh visita a Jacksonville este lunes 14 de diciembre y la Semana 15 arranca el jueves 17 con 49ers vs. Chargers.",
+    "whatHappened": "Este lunes 14 de diciembre de 2026 cierra la Semana 14 de la NFL con el duelo entre Pittsburgh Steelers y Jacksonville Jaguars, y el jueves 17 de diciembre arranca la Semana 15 con San Francisco 49ers en casa de Los Angeles Chargers.",
+    "whyItMatters": "Define posiciones divisionales y boletos a postemporada en la recta final de la campaña regular.",
+    "plainLanguage": "Dónde ver: Transmisión oficial de la NFL, NFL Game Pass / DAZN y señales deportivas autorizadas.",
+    "dailyTip": "Consulta el centro oficial de NFL para horarios exactos por región y transmisión en vivo.",
     "keyPoints": [
-      "Buccaneers superó 33-32 a Baltimore con jugada decisiva al final.",
-      "Saints descartó a Tyler Shough para la Semana 15 y repetirá con Spencer Rattler.",
-      "La pelea por el Sur de la NFC sigue abierta rumbo a la Semana 15."
+      "Steelers vs. Jaguars cierra la Semana 14 este lunes 14 de diciembre.",
+      "49ers vs. Chargers abre la Semana 15 el jueves 17 de diciembre.",
+      "Consulta el sitio oficial de la NFL para transmisiones y horarios."
+    ],
+    "links": [
+      {
+        "label": "NFL Oficial",
+        "url": "https://www.nfl.com/"
+      },
+      {
+        "label": "NFL Game Pass / DAZN",
+        "url": "https://www.dazn.com/"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Liga MX oficializa el calendario del Clausura 2027: inicio el 8 de enero y final el 30 de mayo",
+    "category": "Tendencias",
+    "topic": "Liga MX",
+    "date": "2026-12-14",
+    "readTime": "3 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "liveEvent": "CLAUSURA 2027 · INICIO 8 DE ENERO DE 2027",
+    "whereToWatch": "Canales y plataformas oficiales de la Liga MX según cada club local",
+    "eventScheduleText": "Arranque: 8 ene 2027 · Clásico Nacional: 10 abr · Final: 30 may",
+    "countdownLabel": "INICIO CLAUSURA 2027",
+    "nextEventIso": "2027-01-08T19:00:00-06:00",
+    "summary": "El torneo mexicano iniciará el 8 de enero de 2027, tendrá su final el 30 de mayo y confirma que América, Cruz Azul y Atlante compartirán el Estadio Banorte.",
+    "whatHappened": "La Liga MX publicó el calendario oficial del Clausura 2027 con inicio el 8 de enero de 2027, 17 jornadas sin fechas dobles por la Concacaf Copa de Campeones, pausa por Fecha FIFA en marzo, Clásico Nacional el 10 de abril y final de vuelta el 30 de mayo.",
+    "whyItMatters": "Establece las fechas oficiales de competencia y sedes del fútbol mexicano para el primer semestre de 2027.",
+    "plainLanguage": "Dónde ver: En el portal oficial de la Liga MX y las señales de televisión/streaming asignadas a cada localía.",
+    "dailyTip": "Revisa el portal oficial de Liga MX para consultar fechas, horarios y señales de cada partido.",
+    "keyPoints": [
+      "Arranca el 8 de enero de 2027 y concluye el 30 de mayo.",
+      "Sin jornadas dobles en fase regular; Clásico Nacional el 10 de abril.",
+      "América, Cruz Azul y Atlante compartirán el Estadio Banorte."
+    ],
+    "links": [
+      {
+        "label": "Sitio oficial Liga MX",
+        "url": "https://www.ligamx.net/"
+      }
     ]
   },
   {
     "id": 3,
-    "title": "NBA: Celtics toman el número 1 tras la NBA Cup y se calienta la cartelera navideña",
-    "category": "Tendencias",
+    "title": "NBA: Boston Celtics lidera los rankings tras la NBA Cup rumbo a los partidos del 25 de diciembre",
+    "category": "Análisis",
     "topic": "NBA",
     "date": "2026-12-14",
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Boston sube a la cima de los power rankings tras ganar la NBA Cup, mientras crecen los rumores de traspasos y se acerca el Día de Navidad.",
-    "whatHappened": "En la temporada 2026-27 de la NBA, Boston Celtics escaló al primer puesto de los rankings de poder tras conquistar el título de la NBA Cup, en una semana marcada por rumores de movimientos en el mercado y por la cuenta regresiva hacia los cinco partidos del 25 de diciembre, encabezados por el duelo entre Spurs y Knicks.",
-    "whyItMatters": "Marca el pulso de la liga tras el torneo de mitad de temporada y anticipa los cruces más vistos de fin de año.",
-    "plainLanguage": "Boston toma impulso tras la NBA Cup y la liga entra en su tramo navideño con cinco partidos estelares.",
-    "dailyTip": "Pon atención a los movimientos de roster de diciembre y a la programación del 25 de diciembre.",
+    "liveEvent": "NBA TEMPORADA REGULAR · CARTELERA NAVIDEÑA 25 DIC",
+    "whereToWatch": "NBA League Pass, ESPN y Disney+ según programación oficial",
+    "eventScheduleText": "Jornada navideña NBA: 25 dic 2026",
+    "countdownLabel": "CARTELERA NAVIDEÑA NBA",
+    "nextEventIso": "2026-12-25T11:00:00-06:00",
+    "summary": "Boston sube al primer puesto de los rankings tras ganar la NBA Cup mientras avanza la temporada regular hacia el 25 de diciembre.",
+    "whatHappened": "En la campaña 2026-27 de la NBA, Boston Celtics escaló al No. 1 tras conquistar la NBA Cup, mientras la liga continúa su temporada regular hacia los cinco encuentros programados el día de Navidad (25 de diciembre), encabezados por Spurs vs. Knicks.",
+    "whyItMatters": "Muestra qué equipos toman impulso en diciembre y destaca los cruces más seguidos de fin de año en el baloncesto.",
+    "plainLanguage": "Dónde ver: En NBA.com / NBA League Pass y señales deportivas autorizadas.",
+    "dailyTip": "Consulta el calendario en NBA.com para horarios y transmisión en vivo de cada partido.",
     "keyPoints": [
-      "Celtics suben al No. 1 tras coronarse en la NBA Cup.",
-      "El mercado de traspasos empieza a generar rumores en distintas franquicias.",
-      "El 25 de diciembre habrá cinco partidos destacados en la NBA."
+      "Celtics toman la cima tras ganar la NBA Cup.",
+      "Cinco partidos destacan el calendario navideño del 25 de diciembre.",
+      "Sigue marcadores y transmisiones en el sitio oficial de la NBA."
+    ],
+    "links": [
+      {
+        "label": "NBA Oficial",
+        "url": "https://www.nba.com/"
+      }
     ]
   },
   {
     "id": 4,
-    "title": "Tenis y Béisbol: Martín Landaluce entra al palmarés Next Gen ATP y el béisbol divide su agenda",
+    "title": "Tenis y Béisbol: Martín Landaluce gana las Next Gen ATP Finals y sigue el béisbol invernal",
     "category": "Reglas y Claves",
     "topic": "Tenis y Béisbol",
     "date": "2026-12-14",
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1200&q=80",
-    "summary": "El español Martín Landaluce gana las Next Gen ATP Finals, mientras el béisbol mantiene actividad invernal en México ante el paro en MLB.",
-    "whatHappened": "En el tenis, el español Martín Landaluce (20 años) conquistó las Next Gen ATP Finals 2026 tras vencer a Darwin Blanch, sumándose a una lista histórica donde figuran nombres como Jannik Sinner y Carlos Alcaraz. En el béisbol, mientras MLB atraviesa un cierre patronal iniciado en diciembre, la pelota invernal en México sigue disputando juegos de calendario regular en diciembre.",
-    "whyItMatters": "Muestra los contrastes del calendario deportivo internacional: nuevas promesas en el tenis y béisbol invernal activo en México.",
-    "plainLanguage": "Nuevo campeón en el cierre juvenil del tenis y béisbol invernal en marcha en México.",
-    "dailyTip": "Sigue los resultados de la pelota invernal mexicana y los anuncios oficiales en tenis y béisbol.",
+    "liveEvent": "CIRCUITO ATP / BÉISBOL INVERNAL Y MLB",
+    "whereToWatch": "ATP Tour / Tennis TV y sitios oficiales de las ligas de béisbol",
+    "eventScheduleText": "Actualidad: 14 dic 2026",
+    "countdownLabel": "TEMPORADA 2027 EN MARCHA",
+    "nextEventIso": "2027-01-01T12:00:00-06:00",
+    "summary": "Martín Landaluce se corona en las Next Gen ATP Finals mientras el béisbol combina pelota invernal y movimientos rumbo a 2027.",
+    "whatHappened": "En el tenis, Martín Landaluce conquistó las Next Gen ATP Finals 2026 frente a Darwin Blanch; en el béisbol, la pelota invernal mantiene actividad en diciembre mientras Grandes Ligas atraviesa su cierre patronal iniciado a principios de mes.",
+    "whyItMatters": "Reúne las novedades del circuito de tenis y el panorama del béisbol en el cierre de 2026.",
+    "plainLanguage": "Dónde ver: Cobertura y resultados oficiales en ATP Tour y MLB.",
+    "dailyTip": "Entra a los sitios oficiales de ATP Tour y MLB para revisar calendarios, resultados y transmisiones.",
     "keyPoints": [
-      "Martín Landaluce ganó las Next Gen ATP Finals ante Darwin Blanch.",
-      "MLB mantiene un cierre patronal desde principios de diciembre.",
-      "Las ligas invernales en México continúan con actividad en el diamante."
+      "Martín Landaluce ganó las Next Gen ATP Finals 2026.",
+      "El béisbol invernal sigue activo mientras MLB vive un cierre patronal.",
+      "Consulta ATP Tour y MLB para información y transmisiones oficiales."
+    ],
+    "links": [
+      {
+        "label": "ATP Tour Oficial",
+        "url": "https://www.atptour.com/"
+      },
+      {
+        "label": "MLB Oficial",
+        "url": "https://www.mlb.com/"
+      }
     ]
   }
 ]
