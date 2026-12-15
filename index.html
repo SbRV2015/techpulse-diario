@@ -206,7 +206,7 @@
     .brand-home-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       background: transparent;
       border: none;
       padding: 0;
@@ -219,19 +219,30 @@
       opacity: 0.88;
     }
 
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      background: var(--pill-bg);
-      color: var(--pill-fg);
+    /* Símbolo limpio y minimalista junto a TechPulse */
+    .brand-pulse-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 0.76rem;
-      letter-spacing: -0.02em;
       flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .brand-home-btn:hover .brand-pulse-icon {
+      transform: scale(1.06);
+    }
+
+    .brand-pulse-core {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
 
     .brand-title {
@@ -520,7 +531,6 @@
       padding: 0 0 12px;
     }
 
-    /* Solo visible cuando estás dentro de otro menú/filtro o búsqueda */
     .section-top-bar {
       display: none;
       align-items: center;
@@ -1333,7 +1343,6 @@
       display: block;
     }
 
-    /* Botón tache (✕) arriba a la derecha al leer una nota */
     .modal-x-btn {
       position: absolute;
       top: 12px;
@@ -1449,7 +1458,9 @@
       <div class="nav-bar">
         <div class="brand">
           <button type="button" class="brand-home-btn" id="brandHomeBtn" title="Regresar al inicio" aria-label="TechPulse – Regresar al inicio">
-            <span class="brand-mark" id="brandMark">TP</span>
+            <span class="brand-pulse-icon" aria-hidden="true">
+              <span class="brand-pulse-core"></span>
+            </span>
             <span class="brand-title">TechPulse</span>
           </button>
           <div class="brand-meta">
@@ -1531,7 +1542,6 @@
       tech: {
         id: "tech",
         label: "Tecnología",
-        mark: "TP",
         bodyClass: "",
         file: "./noticias.json",
         fallbackImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
@@ -1570,7 +1580,6 @@
       gaming: {
         id: "gaming",
         label: "Videojuegos",
-        mark: "LVL",
         bodyClass: "theme-gaming",
         file: "./videojuegos.json",
         fallbackImage: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80",
@@ -1609,7 +1618,6 @@
       sports: {
         id: "sports",
         label: "Deportes",
-        mark: "DEP",
         bodyClass: "theme-sports",
         file: "./deportes.json",
         fallbackImage: "https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=1200&q=80",
@@ -1648,7 +1656,6 @@
       movies: {
         id: "movies",
         label: "Series y Películas",
-        mark: "CINE",
         bodyClass: "theme-movies",
         file: "./series_peliculas.json",
         fallbackImage: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
@@ -1668,19 +1675,15 @@
         aboutEyebrow: "Cine y streaming",
         aboutTitle: "Estrenos y dónde verlos",
         about: "Novedades de películas y series, fechas de lanzamiento y enlaces a plataformas o sitios oficiales.",
-        categories: ["Todas", "Recomendaciones", "Estrenos", "Detrás de cámara"],
+        categories: ["Todas", "Recomendaciones", "Estrenos"],
         keywords: [
           {
             category: "Recomendaciones",
-            words: ["ver", "recomiendo", "recomendacion", "recomendación", "maraton", "maratón", "fin de semana", "corta", "larga", "netflix", "disney"]
+            words: ["ver", "recomiendo", "recomendacion", "recomendación", "maraton", "maratón", "fin de semana", "corta", "larga", "netflix", "disney", "guion", "guión", "direccion", "dirección", "fotografia", "fotografía", "musica", "música", "produccion", "producción"]
           },
           {
             category: "Estrenos",
-            words: ["estreno", "estrenos", "temporada", "episodio", "capitulo", "capítulo", "pelicula", "película", "serie", "series", "cine"]
-          },
-          {
-            category: "Detrás de cámara",
-            words: ["guion", "guión", "direccion", "dirección", "fotografia", "fotografía", "musica", "música", "produccion", "producción", "gala", "galas", "trailer", "tráiler"]
+            words: ["estreno", "estrenos", "temporada", "episodio", "capitulo", "capítulo", "pelicula", "película", "serie", "series", "cine", "gala", "galas", "trailer", "tráiler"]
           }
         ]
       }
@@ -1697,7 +1700,6 @@
     let countdownTimer = null;
 
     const brandHomeBtn = document.getElementById("brandHomeBtn");
-    const brandMark = document.getElementById("brandMark");
     const statusLine = document.getElementById("statusLine");
     const sectionsBar = document.getElementById("sectionsBar");
     const catsBar = document.getElementById("catsBar");
@@ -1811,7 +1813,6 @@
       if (cfg.bodyClass) {
         document.body.classList.add(cfg.bodyClass);
       }
-      brandMark.textContent = cfg.mark;
       aboutBgImg.src = cfg.fallbackImage;
     }
 
