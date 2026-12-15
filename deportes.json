@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "Cómo leer el ritmo y la presión en un partido sin perderte en estadísticas complicadas",
+    "category": "Análisis",
+    "topic": "Fútbol y ritmo de juego",
+    "date": "2026-12-14",
+    "readTime": "4 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Fijarte en dónde se recupera el balón y cuánto tarda un equipo en llegar al arco rival explica mejor el partido que la posesión sola.",
+    "whatHappened": "Tener más tiempo el balón no siempre significa generar peligro real. Un equipo puede tocar mucho lejos del área y sufrir cuando el rival presiona arriba o transita rápido.",
+    "whyItMatters": "Observar el ritmo y las zonas de recuperación te permite entender por qué cambia el dominio de un juego incluso antes de que caiga un gol o una anotación.",
+    "plainLanguage": "No es lo mismo pasear el balón en el patio trasero que avanzar con intención hacia la portería rival.",
+    "dailyTip": "La próxima vez que veas un partido, fíjate dónde recupera el balón el equipo que no lo tiene: ahí suele notarse qué tan cómodo está.",
+    "keyPoints": [
+      "La posesión por sí sola no garantiza ocasiones claras.",
+      "Recuperar rápido tras perder el balón corta jugadas peligrosas.",
+      "Los cambios de ritmo suelen romper defensas ordenadas."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Conceptos básicos de fútbol americano y NFL para seguir una transmisión con claridad",
+    "category": "Reglas y Claves",
+    "topic": "NFL y estrategia",
+    "date": "2026-12-14",
+    "readTime": "4 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Entender las cuatro oportunidades para avanzar 10 yardas y la diferencia entre carrera y pase aclara casi todo lo que ocurre en el campo.",
+    "whatHappened": "Para quien empieza a ver fútbol americano, las pausas y los términos en inglés pueden parecer confusos al principio, pero la lógica central del avance es muy simple de seguir.",
+    "whyItMatters": "Conocer la cuenta de oportunidades y qué busca la ofensiva hace que los finales cerrados y las decisiones de cuarta oportunidad se disfruten mucho más.",
+    "plainLanguage": "Es como tener cuatro intentos para avanzar diez pasos largos: si lo logras, el contador vuelve a empezar.",
+    "dailyTip": "Pon atención al marcador de '1st & 10' o '4th & short' en pantalla: te dice de inmediato qué tan apurada está la ofensiva.",
+    "keyPoints": [
+      "La ofensiva tiene cuatro oportunidades para ganar 10 yardas.",
+      "Correr busca desgaste y control; lanzar busca avanzar más rápido.",
+      "La gestión del reloj pesa mucho en los últimos minutos."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Por qué los cierres de temporada y los torneos cortos cambian la forma de jugar",
+    "category": "Tendencias",
+    "topic": "Torneos y presión",
+    "date": "2026-12-13",
+    "readTime": "3 min",
+    "author": "Sebastián Roque Vizcaino",
+    "image": "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Cuando cada punto o eliminación pesa más, los equipos cuidan más el error y apuestan por plantillas más cortas y enfocadas.",
+    "whatHappened": "A diferencia de una liga larga donde hay margen para recuperarse, en etapas decisivas o torneos cortos un fallo puede costar la clasificación.",
+    "whyItMatters": "Explica por qué ciertos juegos son más cautelosos o intensos en el tramo final que en las primeras jornadas.",
+    "plainLanguage": "No juegas igual cuando te quedan veinte partidos para corregir que cuando un mal día te deja fuera.",
+    "dailyTip": "Observa qué jugadores entran de cambio en los tramos finales: suelen marcar el pulso físico del cierre.",
+    "keyPoints": [
+      "El margen de error se reduce en tramos decisivos.",
+      "Los detalles defensivos y de balón parado ganan peso.",
+      "La frescura física en el cierre suele inclinar partidos parejos."
+    ]
+  }
+]
