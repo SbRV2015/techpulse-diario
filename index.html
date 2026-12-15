@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechPulse Diario – Tecnología explicada fácil</title>
-  <meta name="description" content="Noticias diarias de tecnología explicadas de forma sencilla y práctica por Sebastián Roque Vizcaino." />
+  <title>TechPulse Diario – Tecnología, Deportes y Series y Películas</title>
+  <meta name="description" content="Edición diaria explicada fácil por Sebastián Roque Vizcaino: Tecnología, Deportes y Series y Películas." />
   <meta name="author" content="Sebastián Roque Vizcaino" />
   <meta name="robots" content="index, follow" />
 
@@ -12,8 +12,8 @@
   <meta name="google-site-verification" content="TU_CODIGO_DE_VERIFICACION_AQUI" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="TechPulse Diario – Tecnología explicada fácil" />
-  <meta property="og:description" content="Edición diaria de noticias tecnológicas explicadas sin complicaciones por Sebastián Roque Vizcaino." />
+  <meta property="og:title" content="TechPulse Diario – Explicado fácil" />
+  <meta property="og:description" content="Tecnología, deportes y series y películas explicados de forma sencilla por Sebastián Roque Vizcaino." />
   <meta property="og:locale" content="es_MX" />
 
   <script type="application/ld+json">
@@ -21,7 +21,7 @@
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "TechPulse Diario",
-    "description": "Noticias diarias de tecnología explicadas de forma sencilla y práctica.",
+    "description": "Contenido diario explicado de forma sencilla en tecnología, deportes y series y películas.",
     "author": {
       "@type": "Person",
       "name": "Sebastián Roque Vizcaino"
@@ -91,7 +91,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      padding: 24px 0 14px;
+      padding: 24px 0 12px;
     }
 
     @media (min-width: 780px) {
@@ -227,11 +227,38 @@
       transform: translateY(-1px);
     }
 
+    /* Secciones principales (Tecnología / Deportes / Series y Películas) */
+    .sections-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 0 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sec-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sec-btn.active {
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      border-color: var(--pill-bg);
+    }
+
     .cats-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 6px 0 14px;
+      padding: 4px 0 14px;
     }
 
     .cat-btn {
@@ -241,9 +268,9 @@
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -260,7 +287,7 @@
     }
 
     .cat-count {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       opacity: 0.72;
       padding: 1px 6px;
       border-radius: 999px;
@@ -567,7 +594,6 @@
       font-weight: 700;
     }
 
-    /* Archivo adicional limpio cuando hay más notas */
     .more-section {
       margin-bottom: 24px;
     }
@@ -621,7 +647,6 @@
       color: var(--muted);
     }
 
-    /* Bloque minimalista "De qué va / Quiénes somos" */
     .about-strip {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -784,13 +809,14 @@
           </div>
         </div>
         <div class="nav-controls">
-          <input type="search" class="search-input" id="searchInput" placeholder="Buscar auto, wifi, batería, ia..." aria-label="Buscar palabra clave" />
+          <input type="search" class="search-input" id="searchInput" placeholder="Buscar palabra clave..." aria-label="Buscar palabra clave" />
           <button type="button" class="btn-ghost" id="refreshBtn">Actualizar</button>
           <button type="button" class="btn-ghost" id="themeBtn">Modo claro</button>
         </div>
       </div>
 
-      <nav class="cats-strip" id="catsBar" aria-label="Categorías"></nav>
+      <div class="sections-bar" id="sectionsBar" role="tablist" aria-label="Secciones principales"></div>
+      <nav class="cats-strip" id="catsBar" aria-label="Categorías de la sección"></nav>
 
       <div class="suggestion-bar" id="suggestionBar" aria-live="polite">
         <span>Categorías recomendadas:</span>
@@ -808,13 +834,13 @@
     <section class="about-strip" aria-label="De qué va y quiénes somos">
       <div>
         <span class="eyebrow">De qué va</span>
-        <h2>Tecnología sin enredos</h2>
-        <p>Un espacio diario para entender cómo funcionan los autos modernos, celulares, redes Wi-Fi, herramientas de IA y seguridad digital con ejemplos claros y consejos útiles.</p>
+        <h2>Lo esencial, sin enredos</h2>
+        <p id="aboutSectionText">Un espacio diario para entender tecnología, deportes y series y películas con explicaciones claras y prácticas.</p>
       </div>
       <div class="about-divider">
         <span class="eyebrow">Quiénes somos</span>
         <h2>Curaduría directa</h2>
-        <p>Proyecto editorial y técnico impulsado por Sebastián Roque Vizcaino, enfocado en explicar lo importante con claridad y sin saturar al lector.</p>
+        <p>Proyecto editorial impulsado por Sebastián Roque Vizcaino, pensado para leer con calma y claridad sin saturar la pantalla.</p>
       </div>
     </section>
   </main>
@@ -825,53 +851,96 @@
 
   <footer>
     <div class="wrap">
-      <p>TechPulse Diario · Tecnología explicada fácil por Sebastián Roque Vizcaino</p>
+      <p>TechPulse Diario · Tecnología, Deportes y Series y Películas · Por Sebastián Roque Vizcaino</p>
     </div>
   </footer>
 
   <script>
-    const CATEGORIES = ["Todas", "IA y Software", "Hardware y Redes", "Ciberseguridad"];
-    const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80";
-    const THEME_STORAGE_KEY = "techpulse_theme_mode";
-
-    const KEYWORD_CATEGORY_MAP = [
-      {
-        category: "Hardware y Redes",
+    const SECTIONS_CONFIG = {
+      tech: {
+        id: "tech",
+        label: "Tecnología",
+        file: "./noticias.json",
+        placeholder: "Buscar auto, wifi, batería, ia...",
+        about: "Autos modernos, celulares, redes Wi-Fi, herramientas de IA y seguridad digital explicados de forma sencilla.",
+        categories: ["Todas", "IA y Software", "Hardware y Redes", "Ciberseguridad"],
         keywords: [
-          "auto", "autos", "carro", "carros", "coche", "coches", "vehiculo", "vehículo",
-          "camara", "cámara", "sensor", "sensores", "pantalla", "gps", "mapa", "navegacion", "navegación",
-          "wifi", "wi-fi", "router", "red", "redes", "internet", "senal", "señal",
-          "bateria", "batería", "carga", "cargador", "disco", "memoria", "hardware", "pieza", "piezas"
+          {
+            category: "Hardware y Redes",
+            words: ["auto", "autos", "carro", "carros", "camara", "cámara", "sensor", "sensores", "pantalla", "gps", "mapa", "wifi", "wi-fi", "router", "red", "redes", "internet", "senal", "señal", "bateria", "batería", "carga", "hardware"]
+          },
+          {
+            category: "IA y Software",
+            words: ["ia", "inteligencia artificial", "software", "app", "apps", "aplicacion", "aplicación", "actualizacion", "actualización", "sistema", "espacio", "almacenamiento", "mito"]
+          },
+          {
+            category: "Ciberseguridad",
+            words: ["seguridad", "ciberseguridad", "contrasena", "contraseña", "permiso", "permisos", "privacidad", "enlace", "enlaces", "respaldo", "respaldos", "cuenta", "cuentas", "incognito", "incógnito"]
+          }
         ]
       },
-      {
-        category: "IA y Software",
+      sports: {
+        id: "sports",
+        label: "Deportes",
+        file: "./deportes.json",
+        placeholder: "Buscar fútbol, nfl, estrategia, reglas...",
+        about: "Jugadas clave, reglas explicadas fácil y análisis directos para seguir deportes sin perderte en la jerga.",
+        categories: ["Todas", "Análisis", "Reglas y Claves", "Tendencias"],
         keywords: [
-          "ia", "inteligencia artificial", "asistente", "software", "app", "apps", "aplicacion", "aplicación",
-          "aplicaciones", "actualizacion", "actualización", "actualizaciones", "sistema", "espacio",
-          "almacenamiento", "escribir", "buscar", "organizar", "programa", "cerrar", "mito"
+          {
+            category: "Análisis",
+            words: ["partido", "juego", "ritmo", "presion", "presión", "ataque", "defensa", "tactica", "táctica", "rendimiento", "equipo"]
+          },
+          {
+            category: "Reglas y Claves",
+            words: ["regla", "reglas", "arbitraje", "tiempo", "estadistica", "estadística", "concepto", "entender"]
+          },
+          {
+            category: "Tendencias",
+            words: ["futbol", "fútbol", "nfl", "americano", "basquetbol", "básquetbol", "temporada", "torneo", "liga"]
+          }
         ]
       },
-      {
-        category: "Ciberseguridad",
+      movies: {
+        id: "movies",
+        label: "Series y Películas",
+        file: "./series_peliculas.json",
+        placeholder: "Buscar serie, película, estreno, ver...",
+        about: "Estrenos, recomendaciones según tu tiempo y claves para elegir qué ver sin spoilers innecesarios.",
+        categories: ["Todas", "Recomendaciones", "Estrenos", "Detrás de cámara"],
         keywords: [
-          "seguridad", "ciberseguridad", "contrasena", "contraseña", "contraseñas", "clave",
-          "permiso", "permisos", "privacidad", "enlace", "enlaces", "engano", "engaño", "estafa",
-          "fraude", "respaldo", "respaldos", "copia", "cuenta", "cuentas", "doble factor",
-          "verificacion", "verificación", "incognito", "incógnito"
+          {
+            category: "Recomendaciones",
+            words: ["ver", "recomiendo", "recomendacion", "recomendación", "maraton", "maratón", "fin de semana", "corta", "larga"]
+          },
+          {
+            category: "Estrenos",
+            words: ["estreno", "estrenos", "temporada", "episodio", "capitulo", "capítulo", "pelicula", "película", "serie", "series"]
+          },
+          {
+            category: "Detrás de cámara",
+            words: ["guion", "guión", "direccion", "dirección", "fotografia", "fotografía", "musica", "música", "produccion", "producción"]
+          }
         ]
       }
-    ];
+    };
 
+    const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80";
+    const THEME_STORAGE_KEY = "techpulse_theme_mode";
+    const SECTION_STORAGE_KEY = "techpulse_active_section";
+
+    let currentSection = "tech";
     let articles = [];
     let currentCategory = "Todas";
     let searchQuery = "";
     let lastTriggerEl = null;
 
     const statusLine = document.getElementById("statusLine");
+    const sectionsBar = document.getElementById("sectionsBar");
     const catsBar = document.getElementById("catsBar");
     const suggestionBar = document.getElementById("suggestionBar");
     const suggestionChips = document.getElementById("suggestionChips");
+    const aboutSectionText = document.getElementById("aboutSectionText");
     const heroContainer = document.getElementById("heroContainer");
     const bentoContainer = document.getElementById("bentoContainer");
     const spotlightContainer = document.getElementById("spotlightContainer");
@@ -881,6 +950,10 @@
     const themeBtn = document.getElementById("themeBtn");
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalPanel = document.getElementById("modalPanel");
+
+    function getSecCfg() {
+      return SECTIONS_CONFIG[currentSection] || SECTIONS_CONFIG.tech;
+    }
 
     function escapeHTML(value) {
       return String(value ?? "")
@@ -914,18 +987,49 @@
       themeBtn.textContent = isLight ? "Modo oscuro" : "Modo claro";
     }
 
-    function initSavedTheme() {
+    function initSavedPreferences() {
       try {
-        const saved = localStorage.getItem(THEME_STORAGE_KEY);
-        if (saved === "light") {
-          document.body.classList.add("light");
-        } else {
-          document.body.classList.remove("light");
-        }
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme === "light") document.body.classList.add("light");
+        const savedSec = localStorage.getItem(SECTION_STORAGE_KEY);
+        if (savedSec && SECTIONS_CONFIG[savedSec]) currentSection = savedSec;
       } catch (e) {
         // Ignorar si localStorage no está disponible
       }
       syncThemeButton();
+    }
+
+    function renderSectionsBar() {
+      sectionsBar.innerHTML = "";
+      Object.values(SECTIONS_CONFIG).forEach((sec) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sec-btn" + (sec.id === currentSection ? " active" : "");
+        btn.textContent = sec.label;
+        btn.setAttribute("aria-selected", sec.id === currentSection ? "true" : "false");
+        btn.addEventListener("click", () => {
+          if (currentSection === sec.id) return;
+          currentSection = sec.id;
+          currentCategory = "Todas";
+          searchQuery = "";
+          searchInput.value = "";
+          try {
+            localStorage.setItem(SECTION_STORAGE_KEY, currentSection);
+          } catch (e) {}
+          applySectionChrome();
+          loadNews();
+        });
+        sectionsBar.appendChild(btn);
+      });
+    }
+
+    function applySectionChrome() {
+      const cfg = getSecCfg();
+      searchInput.placeholder = cfg.placeholder;
+      aboutSectionText.textContent = cfg.about;
+      renderSectionsBar();
+      renderCats();
+      recommendCategories(searchQuery);
     }
 
     function countByCategory(cat) {
@@ -934,8 +1038,9 @@
     }
 
     function renderCats() {
+      const cfg = getSecCfg();
       catsBar.innerHTML = "";
-      CATEGORIES.forEach((cat) => {
+      cfg.categories.forEach((cat) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "cat-btn" + (cat === currentCategory ? " active" : "");
@@ -960,6 +1065,7 @@
     }
 
     function recommendCategories(term) {
+      const cfg = getSecCfg();
       const cleanPhrase = term.trim().toLowerCase();
       const tokens = tokenizeQuery(cleanPhrase);
       if (!cleanPhrase || tokens.length === 0) {
@@ -968,14 +1074,11 @@
         return;
       }
 
-      const scored = KEYWORD_CATEGORY_MAP.map((group) => {
+      const scored = cfg.keywords.map((group) => {
         let hits = 0;
-        group.keywords.forEach((kw) => {
-          if (tokens.includes(kw)) {
-            hits += 2;
-          } else if (cleanPhrase.length >= 4 && cleanPhrase.includes(kw)) {
-            hits += 1;
-          }
+        group.words.forEach((kw) => {
+          if (tokens.includes(kw)) hits += 2;
+          else if (cleanPhrase.length >= 4 && cleanPhrase.includes(kw)) hits += 1;
         });
         return { category: group.category, hits };
       })
@@ -1037,7 +1140,7 @@
           ${plainHTML}
           ${pointsHTML}
           <div class="info-card">
-            <h3>Qué pasó y por qué importa</h3>
+            <h3>Contexto y por qué importa</h3>
             <p>${escapeHTML(item.whatHappened || item.summary)}</p>
             ${item.whyItMatters ? `<p style="margin-top: 8px;">${escapeHTML(item.whyItMatters)}</p>` : ""}
           </div>
@@ -1069,7 +1172,7 @@
       moreContainer.innerHTML = "";
 
       if (filtered.length === 0) {
-        heroContainer.innerHTML = `<div class="empty-state">No hay noticias que coincidan con tu búsqueda o categoría actual.</div>`;
+        heroContainer.innerHTML = `<div class="empty-state">No hay notas para mostrar en esta sección o filtro todavía.</div>`;
         return;
       }
 
@@ -1080,7 +1183,7 @@
           <img src="${safeImageSrc(lead.image)}" alt="${escapeHTML(lead.title)}" />
           <div class="hero-gradient"></div>
           <div class="hero-copy">
-            <span class="eyebrow">Nota destacada · ${escapeHTML(lead.category)}${lead.topic ? ` · ${escapeHTML(lead.topic)}` : ""}</span>
+            <span class="eyebrow">Destacado · ${escapeHTML(lead.category)}${lead.topic ? ` · ${escapeHTML(lead.topic)}` : ""}</span>
             <h1>${escapeHTML(lead.title)}</h1>
             <p>${escapeHTML(lead.summary)}</p>
             <button type="button" class="btn-pill" id="heroBtn">Leer nota completa</button>
@@ -1121,9 +1224,9 @@
         introCard.className = "bento-intro";
         introCard.innerHTML = `
           <div>
-            <span class="eyebrow">Enfoque claro</span>
+            <span class="eyebrow">${escapeHTML(getSecCfg().label)}</span>
             <h3>Lo esencial de hoy</h3>
-            <p style="margin-top: 8px;">Autos, celulares, redes, IA y seguridad explicados sin tecnicismos para entender qué cambia en tu día a día.</p>
+            <p style="margin-top: 8px;">Notas directas y fáciles de entender para seguir el tema sin tecnicismos innecesarios.</p>
           </div>
           <div>
             <button type="button" class="btn-pill" id="introLeadBtn">Explorar portada</button>
@@ -1189,7 +1292,7 @@
 
       const extraList = [fifth && spotlightItem !== fifth ? fifth : null, ...remaining].filter(Boolean);
       if (extraList.length > 0) {
-        moreContainer.innerHTML = `<div class="more-heading">Más notas de la edición</div><div class="more-grid" id="moreGrid"></div>`;
+        moreContainer.innerHTML = `<div class="more-heading">Más notas de ${escapeHTML(getSecCfg().label)}</div><div class="more-grid" id="moreGrid"></div>`;
         const moreGrid = document.getElementById("moreGrid");
         extraList.forEach((item) => {
           const box = document.createElement("article");
@@ -1216,19 +1319,25 @@
     }
 
     async function loadNews() {
-      statusLine.textContent = "Actualizando edición diaria · Por Sebastián Roque Vizcaino";
+      const cfg = getSecCfg();
+      statusLine.textContent = `Cargando ${cfg.label} · Por Sebastián Roque Vizcaino`;
       try {
-        const res = await fetch(`./noticias.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("Error cargando noticias.json");
+        const res = await fetch(`${cfg.file}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Archivo no encontrado");
         const data = await res.json();
         articles = Array.isArray(data) ? data : [];
         const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        statusLine.textContent = `Edición activa (${now}) · Por Sebastián Roque Vizcaino`;
+        statusLine.textContent = `${cfg.label} · Actualizado (${now}) · Por Sebastián Roque Vizcaino`;
         renderCats();
         renderLayout();
       } catch (err) {
-        statusLine.textContent = "Error al cargar noticias.json · Por Sebastián Roque Vizcaino";
-        heroContainer.innerHTML = `<div class="empty-state">No se pudo cargar noticias.json. Revisa que el archivo esté bien guardado en el repositorio.</div>`;
+        articles = [];
+        statusLine.textContent = `${cfg.label} · Pendiente de archivo ${cfg.file.replace("./", "")}`;
+        renderCats();
+        heroContainer.innerHTML = `<div class="empty-state">Aún no se carga <strong>${escapeHTML(cfg.file.replace("./", ""))}</strong> en el repositorio. Créalo en la raíz de la rama main para ver las notas de ${escapeHTML(cfg.label)}.</div>`;
+        bentoContainer.innerHTML = "";
+        spotlightContainer.innerHTML = "";
+        moreContainer.innerHTML = "";
       }
     }
 
@@ -1245,16 +1354,12 @@
       const mode = document.body.classList.contains("light") ? "light" : "dark";
       try {
         localStorage.setItem(THEME_STORAGE_KEY, mode);
-      } catch (e) {
-        // Ignorar si localStorage no está disponible
-      }
+      } catch (e) {}
       syncThemeButton();
     });
 
     modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) {
-        closeModal();
-      }
+      if (e.target === modalBackdrop) closeModal();
     });
 
     document.addEventListener("keydown", (e) => {
@@ -1263,8 +1368,8 @@
       }
     });
 
-    initSavedTheme();
-    renderCats();
+    initSavedPreferences();
+    applySectionChrome();
     loadNews();
   </script>
 </body>
