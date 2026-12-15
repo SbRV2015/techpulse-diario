@@ -176,9 +176,17 @@
       }
     }
 
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 210px;
+    }
+
     .search-input {
       flex: 1;
-      min-width: 175px;
+      min-width: 150px;
       padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
@@ -207,6 +215,27 @@
       border-color: var(--ink);
     }
 
+    .btn-clear {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-clear.visible {
+      display: inline-block;
+    }
+
+    .btn-clear:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
     .btn-pill {
       display: inline-flex;
       align-items: center;
@@ -227,7 +256,6 @@
       transform: translateY(-1px);
     }
 
-    /* Secciones principales (Tecnología / Deportes / Series y Películas) */
     .sections-bar {
       display: flex;
       flex-wrap: wrap;
@@ -258,7 +286,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 4px 0 14px;
+      padding: 4px 0 12px;
     }
 
     .cat-btn {
@@ -299,7 +327,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 0 0 14px;
+      padding: 0 0 12px;
       font-size: 0.78rem;
       color: var(--muted);
     }
@@ -324,8 +352,19 @@
       color: var(--pill-fg);
     }
 
+    .filter-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 2px 0 16px;
+    }
+
     main {
-      padding: 24px 0 56px;
+      padding: 8px 0 56px;
     }
 
     .hero-showcase {
@@ -779,10 +818,18 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 36px 20px;
+      padding: 32px 20px;
       text-align: center;
       color: var(--muted);
       margin-bottom: 24px;
+    }
+
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     footer {
@@ -809,7 +856,10 @@
           </div>
         </div>
         <div class="nav-controls">
-          <input type="search" class="search-input" id="searchInput" placeholder="Buscar palabra clave..." aria-label="Buscar palabra clave" />
+          <div class="search-box">
+            <input type="search" class="search-input" id="searchInput" placeholder="Buscar palabra clave..." aria-label="Buscar palabra clave" />
+            <button type="button" class="btn-clear" id="clearSearchBtn">Limpiar</button>
+          </div>
           <button type="button" class="btn-ghost" id="refreshBtn">Actualizar</button>
           <button type="button" class="btn-ghost" id="themeBtn">Modo claro</button>
         </div>
@@ -822,6 +872,8 @@
         <span>Categorías recomendadas:</span>
         <div id="suggestionChips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
       </div>
+
+      <div class="filter-summary" id="filterSummary" aria-live="polite"></div>
     </div>
   </header>
 
@@ -883,21 +935,21 @@
         id: "sports",
         label: "Deportes",
         file: "./deportes.json",
-        placeholder: "Buscar fútbol, nfl, estrategia, reglas...",
-        about: "Jugadas clave, reglas explicadas fácil y análisis directos para seguir deportes sin perderte en la jerga.",
+        placeholder: "Buscar nba, nfl, tenis, fútbol, béisbol...",
+        about: "Ligas de México y actualidad deportiva mundial —fútbol, NFL, NBA, tenis, béisbol y más— explicadas fácil.",
         categories: ["Todas", "Análisis", "Reglas y Claves", "Tendencias"],
         keywords: [
           {
             category: "Análisis",
-            words: ["partido", "juego", "ritmo", "presion", "presión", "ataque", "defensa", "tactica", "táctica", "rendimiento", "equipo"]
+            words: ["nba", "nfl", "partido", "juego", "ritmo", "presion", "presión", "ataque", "defensa", "tactica", "táctica", "rendimiento", "equipo", "beisbol", "béisbol"]
           },
           {
             category: "Reglas y Claves",
-            words: ["regla", "reglas", "arbitraje", "tiempo", "estadistica", "estadística", "concepto", "entender"]
+            words: ["regla", "reglas", "arbitraje", "tiempo", "estadistica", "estadística", "concepto", "entender", "olimpico", "olímpico"]
           },
           {
             category: "Tendencias",
-            words: ["futbol", "fútbol", "nfl", "americano", "basquetbol", "básquetbol", "temporada", "torneo", "liga"]
+            words: ["futbol", "fútbol", "liga mx", "tenis", "us open", "grand slam", "europeo", "temporada", "torneo", "liga"]
           }
         ]
       },
@@ -905,8 +957,8 @@
         id: "movies",
         label: "Series y Películas",
         file: "./series_peliculas.json",
-        placeholder: "Buscar serie, película, estreno, ver...",
-        about: "Estrenos, recomendaciones según tu tiempo y claves para elegir qué ver sin spoilers innecesarios.",
+        placeholder: "Buscar serie, película, estreno...",
+        about: "Estrenos, galas y novedades de series y películas explicadas con claridad y sin spoilers innecesarios.",
         categories: ["Todas", "Recomendaciones", "Estrenos", "Detrás de cámara"],
         keywords: [
           {
@@ -919,7 +971,7 @@
           },
           {
             category: "Detrás de cámara",
-            words: ["guion", "guión", "direccion", "dirección", "fotografia", "fotografía", "musica", "música", "produccion", "producción"]
+            words: ["guion", "guión", "direccion", "dirección", "fotografia", "fotografía", "musica", "música", "produccion", "producción", "gala", "galas"]
           }
         ]
       }
@@ -940,12 +992,14 @@
     const catsBar = document.getElementById("catsBar");
     const suggestionBar = document.getElementById("suggestionBar");
     const suggestionChips = document.getElementById("suggestionChips");
+    const filterSummary = document.getElementById("filterSummary");
     const aboutSectionText = document.getElementById("aboutSectionText");
     const heroContainer = document.getElementById("heroContainer");
     const bentoContainer = document.getElementById("bentoContainer");
     const spotlightContainer = document.getElementById("spotlightContainer");
     const moreContainer = document.getElementById("moreContainer");
     const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
     const refreshBtn = document.getElementById("refreshBtn");
     const themeBtn = document.getElementById("themeBtn");
     const modalBackdrop = document.getElementById("modalBackdrop");
@@ -987,15 +1041,17 @@
       themeBtn.textContent = isLight ? "Modo oscuro" : "Modo claro";
     }
 
+    function syncClearButton() {
+      clearSearchBtn.classList.toggle("visible", searchQuery.trim().length > 0);
+    }
+
     function initSavedPreferences() {
       try {
         const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
         if (savedTheme === "light") document.body.classList.add("light");
         const savedSec = localStorage.getItem(SECTION_STORAGE_KEY);
         if (savedSec && SECTIONS_CONFIG[savedSec]) currentSection = savedSec;
-      } catch (e) {
-        // Ignorar si localStorage no está disponible
-      }
+      } catch (e) {}
       syncThemeButton();
     }
 
@@ -1013,6 +1069,7 @@
           currentCategory = "Todas";
           searchQuery = "";
           searchInput.value = "";
+          syncClearButton();
           try {
             localStorage.setItem(SECTION_STORAGE_KEY, currentSection);
           } catch (e) {}
@@ -1158,13 +1215,38 @@
       closeBtn.focus();
     }
 
+    function resetFilters() {
+      currentCategory = "Todas";
+      searchQuery = "";
+      searchInput.value = "";
+      syncClearButton();
+      recommendCategories("");
+      renderCats();
+      renderLayout();
+    }
+
     function renderLayout() {
+      const cfg = getSecCfg();
       const needle = searchQuery.trim().toLowerCase();
+
+      const matchesSearch = (item) => {
+        if (!needle) return true;
+        const text = `${item.title} ${item.topic || ""} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
+        return text.includes(needle);
+      };
+
       const filtered = articles.filter((item) => {
         const matchCat = currentCategory === "Todas" || item.category === currentCategory;
-        const text = `${item.title} ${item.topic || ""} ${item.summary} ${item.whatHappened || ""} ${item.plainLanguage || ""} ${(item.keyPoints || []).join(" ")}`.toLowerCase();
-        return matchCat && (!needle || text.includes(needle));
+        return matchCat && matchesSearch(item);
       });
+
+      const otherCategoryMatches = needle && currentCategory !== "Todas"
+        ? articles.filter((item) => item.category !== currentCategory && matchesSearch(item))
+        : [];
+
+      filterSummary.innerHTML = articles.length > 0
+        ? `<span>${escapeHTML(cfg.label)} · ${escapeHTML(currentCategory)} · ${filtered.length} ${filtered.length === 1 ? "nota" : "notas"}</span>`
+        : "";
 
       heroContainer.innerHTML = "";
       bentoContainer.innerHTML = "";
@@ -1172,7 +1254,20 @@
       moreContainer.innerHTML = "";
 
       if (filtered.length === 0) {
-        heroContainer.innerHTML = `<div class="empty-state">No hay notas para mostrar en esta sección o filtro todavía.</div>`;
+        let extraHint = "";
+        if (otherCategoryMatches.length > 0) {
+          extraHint = `<p style="margin-top: 8px; font-size: 0.85rem;">Hay <strong>${otherCategoryMatches.length}</strong> ${otherCategoryMatches.length === 1 ? "nota" : "notas"} con esa palabra en otras categorías de ${escapeHTML(cfg.label)}.</p>`;
+        }
+        heroContainer.innerHTML = `
+          <div class="empty-state">
+            <p>No hay notas que coincidan con tu filtro actual en <strong>${escapeHTML(cfg.label)}</strong>.</p>
+            ${extraHint}
+            <div class="empty-actions">
+              <button type="button" class="btn-pill" id="resetFilterBtn">Mostrar todas las notas</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("resetFilterBtn").addEventListener("click", resetFilters);
         return;
       }
 
@@ -1224,7 +1319,7 @@
         introCard.className = "bento-intro";
         introCard.innerHTML = `
           <div>
-            <span class="eyebrow">${escapeHTML(getSecCfg().label)}</span>
+            <span class="eyebrow">${escapeHTML(cfg.label)}</span>
             <h3>Lo esencial de hoy</h3>
             <p style="margin-top: 8px;">Notas directas y fáciles de entender para seguir el tema sin tecnicismos innecesarios.</p>
           </div>
@@ -1292,7 +1387,7 @@
 
       const extraList = [fifth && spotlightItem !== fifth ? fifth : null, ...remaining].filter(Boolean);
       if (extraList.length > 0) {
-        moreContainer.innerHTML = `<div class="more-heading">Más notas de ${escapeHTML(getSecCfg().label)}</div><div class="more-grid" id="moreGrid"></div>`;
+        moreContainer.innerHTML = `<div class="more-heading">Más notas de ${escapeHTML(cfg.label)}</div><div class="more-grid" id="moreGrid"></div>`;
         const moreGrid = document.getElementById("moreGrid");
         extraList.forEach((item) => {
           const box = document.createElement("article");
@@ -1332,6 +1427,7 @@
         renderLayout();
       } catch (err) {
         articles = [];
+        filterSummary.innerHTML = "";
         statusLine.textContent = `${cfg.label} · Pendiente de archivo ${cfg.file.replace("./", "")}`;
         renderCats();
         heroContainer.innerHTML = `<div class="empty-state">Aún no se carga <strong>${escapeHTML(cfg.file.replace("./", ""))}</strong> en el repositorio. Créalo en la raíz de la rama main para ver las notas de ${escapeHTML(cfg.label)}.</div>`;
@@ -1343,8 +1439,18 @@
 
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
+      syncClearButton();
       recommendCategories(searchQuery);
       renderLayout();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      syncClearButton();
+      recommendCategories("");
+      renderLayout();
+      searchInput.focus();
     });
 
     refreshBtn.addEventListener("click", loadNews);
