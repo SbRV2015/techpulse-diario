@@ -1,62 +1,99 @@
 [
   {
     "id": 1,
-    "title": "Anime en taquilla: The Apothecary Diaries: The Late Lady's Treasure debuta en segundo lugar en Japón",
+    "title": "Estrenos de cine esta semana: Avengers: Doomsday y Duna: Parte Tres",
+    "tagline": "DOS GRANDES ESTRENOS DE CIENCIA FICCIÓN Y ACCIÓN LLEGAN A SALAS EN DICIEMBRE.",
     "category": "Estrenos",
-    "topic": "Dónde ver: Cines / Crunchyroll y Sony",
+    "topic": "Dónde ver: Cines",
     "date": "2026-12-14",
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Dónde ver: Cines en Japón desde el 11 de diciembre; estreno global en cines a partir de marzo de 2027 con Crunchyroll y Sony.",
-    "whatHappened": "Dónde ver: En cines en Japón (desde el 11 de diciembre de 2026) y próximamente en cines a nivel mundial a partir de marzo de 2027 a través de Crunchyroll y Sony Pictures Entertainment. La película The Apothecary Diaries: The Late Lady's Treasure recaudó 1,117 millones de yenes en su fin de semana de estreno en Japón, colocándose en el segundo lugar de la taquilla local.",
-    "whyItMatters": "Confirma el fuerte arranque del filme en Japón y fija la ventana de estreno en salas internacionales para marzo de 2027.",
-    "plainLanguage": "Dónde ver: Ya está en cines de Japón y llegará a salas internacionales en marzo de 2027 por Crunchyroll y Sony.",
-    "dailyTip": "Si sigues la franquicia, aparta marzo de 2027 para su llegada a salas internacionales.",
+    "summary": "Dónde ver: Cines. Avengers: Doomsday llega el 16 de diciembre y Duna: Parte Tres el 17 de diciembre a la pantalla grande.",
+    "whatHappened": "Dónde ver: En cines a partir del 16 de diciembre de 2026 con Avengers: Doomsday y el 17 de diciembre con Duna: Parte Tres (junto con estrenos de cartelera como Diamantes).",
+    "whyItMatters": "Son los lanzamientos de cine de mayor alcance en la segunda mitad de diciembre.",
+    "plainLanguage": "Dónde ver: En salas de cine según el calendario de estreno de tu ciudad.",
+    "dailyTip": "Revisa horarios y salas disponibles antes de acudir al cine en su semana de estreno.",
     "keyPoints": [
-      "Dónde ver: Cines en Japón y estreno internacional en cines desde marzo de 2027.",
-      "Debutó en el No. 2 de la taquilla japonesa con 1,117 millones de yenes.",
-      "Crunchyroll y Sony Pictures Entertainment respaldan su salida global."
+      "Dónde ver: Cines.",
+      "Avengers: Doomsday estrena el 16 de diciembre.",
+      "Duna: Parte Tres llega a cines el 17 de diciembre."
+    ],
+    "links": [
+      {
+        "label": "Sitio oficial de Marvel",
+        "url": "https://www.marvel.com/"
+      },
+      {
+        "label": "Sitio oficial de Dune",
+        "url": "https://www.dunemovie.com/"
+      }
     ]
   },
   {
     "id": 2,
-    "title": "Netflix suma más de 60 títulos esta semana: llega Ray Gunn de Brad Bird y la Parte 2 de Tantara",
+    "title": "Novedades en Netflix, Prime Video, HBO Max y Paramount+ del 14 al 20 de diciembre",
+    "tagline": "NUEVAS TEMPORADAS, PELÍCULAS Y FINALES DE CICLO EN STREAMING.",
     "category": "Estrenos",
-    "topic": "Dónde ver: Netflix",
+    "topic": "Dónde ver: Streaming",
     "date": "2026-12-14",
-    "readTime": "3 min",
+    "readTime": "4 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Dónde ver: Netflix (del 14 al 20 de diciembre de 2026). Destacan Ray Gunn, la segunda entrega de Tantara y títulos de catálogo.",
-    "whatHappened": "Dónde ver: En Netflix, dentro de su programación semanal del 14 al 20 de diciembre de 2026. El catálogo incorpora más de 60 novedades entre estrenos originales y licencias, encabezadas por la película de ciencia ficción Ray Gunn dirigida por Brad Bird, la llegada de la Parte 2 de Tantara (18 de diciembre) y series/películas como Unaccustomed Earth, Quiztopia y las temporadas de Vida.",
-    "whyItMatters": "Resume los estrenos más fuertes de la semana en una sola plataforma con fechas claras.",
-    "plainLanguage": "Dónde ver: En Netflix, con estrenos escalonados entre el 14 y el 20 de diciembre.",
-    "dailyTip": "Revisa las fechas exactas de cada título en Netflix para ver cuáles ya están disponibles.",
+    "summary": "Dónde ver: Netflix, Prime Video, HBO Max y Paramount+. Llegan My Next Guest T7, Ray Gunn, Beast Games T3, Los Juegos del Hambre y finales de temporada.",
+    "whatHappened": "Dónde ver: En Netflix (My Next Guest Needs No Introduction T7 el 15 de diciembre, La Jaula T2 el 16 de diciembre, Ray Gunn de Brad Bird y Tantara Parte 2 el 18 de diciembre), Prime Video (Beast Games T3 el 16 de diciembre), HBO Max (las primeras cuatro películas de Los Juegos del Hambre desde el 15 de diciembre y final de The Gilded Age el 20 de diciembre) y Paramount+ (final de Tulsa King T4 el 18 de diciembre).",
+    "whyItMatters": "Concentra los lanzamientos semanales en plataformas con la app o servicio correspondiente para cada título.",
+    "plainLanguage": "Dónde ver: Directamente en cada plataforma indicada según la fecha de lanzamiento.",
+    "dailyTip": "Abre el enlace de la plataforma correspondiente para verificar disponibilidad regional y catálogo.",
     "keyPoints": [
-      "Dónde ver: Netflix (semana del 14 al 20 de diciembre de 2026).",
-      "Incluye Ray Gunn de Brad Bird y la Parte 2 de Tantara (18 de diciembre).",
-      "Suma más de 60 estrenos y títulos de catálogo en la semana."
+      "Dónde ver: Netflix, Prime Video, HBO Max y Paramount+.",
+      "Incluye Ray Gunn, My Next Guest T7, Beast Games T3 y finales de temporada.",
+      "Los estrenos se reparten entre el 14 y el 20 de diciembre de 2026."
+    ],
+    "links": [
+      {
+        "label": "Netflix",
+        "url": "https://www.netflix.com/"
+      },
+      {
+        "label": "Prime Video",
+        "url": "https://www.primevideo.com/"
+      },
+      {
+        "label": "HBO Max",
+        "url": "https://www.max.com/"
+      },
+      {
+        "label": "Paramount+",
+        "url": "https://www.paramountplus.com/"
+      }
     ]
   },
   {
     "id": 3,
-    "title": "Estrenos de fin de año en cine y plataformas: de Avengers y Dune a llegadas en streaming y VOD",
+    "title": "The Apothecary Diaries: The Late Lady's Treasure debuta en Japón y apunta a cines en 2027",
+    "tagline": "EL ANIME DEBUTA EN LA TAQUILLA JAPONESA Y CONFIRMA SU SALIDA INTERNACIONAL.",
     "category": "Recomendaciones",
-    "topic": "Dónde ver: Cines, Streaming y VOD",
+    "topic": "Dónde ver: Cines / Crunchyroll",
     "date": "2026-12-14",
     "readTime": "3 min",
     "author": "Sebastián Roque Vizcaino",
     "image": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=80",
-    "summary": "Dónde ver: Cines, plataformas de suscripción y tiendas digitales/VOD según el título en la recta final de diciembre de 2026.",
-    "whatHappened": "Dónde ver: En salas de cine, servicios de suscripción y plataformas digitales/VOD según cada producción. La segunda mitad de diciembre concentra lanzamientos grandes como Avengers: Doomsday y Dune: Part Three en cines, nuevas temporadas en plataformas como Disney+, Netflix y Paramount+, y estrenos digitales/VOD a lo largo de la segunda quincena.",
-    "whyItMatters": "Ayuda a distinguir qué títulos requieren ir al cine y cuáles llegan a plataformas o alquiler/compra digital.",
-    "plainLanguage": "Dónde ver: Cada estreno tiene su ventana propia entre cines, plataformas de suscripción y VOD.",
-    "dailyTip": "Verifica la ventana de lanzamiento antes de buscar un título para saber si es de cine o de plataforma.",
+    "summary": "Dónde ver: Cines en Japón desde el 11 de diciembre; estreno internacional en cines a partir de marzo de 2027 con Crunchyroll y Sony.",
+    "whatHappened": "Dónde ver: En cines en Japón (desde el 11 de diciembre de 2026) y con estreno internacional en cines previsto para marzo de 2027 mediante Crunchyroll y Sony Pictures Entertainment.",
+    "whyItMatters": "Marca la llegada a la pantalla grande de una franquicia popular de anime con distribución global confirmada.",
+    "plainLanguage": "Dónde ver: En cines de Japón ahora y en salas internacionales a partir de marzo de 2027.",
+    "dailyTip": "Consulta Crunchyroll para seguir el catálogo de la serie y los anuncios de estreno en cines.",
     "keyPoints": [
-      "Dónde ver: Cines, plataformas de streaming y tiendas digitales/VOD.",
-      "Diciembre reúne lanzamientos de gran escala en pantalla grande y en casa.",
-      "Las fechas varían entre mediados y finales de diciembre de 2026."
+      "Dónde ver: Cines en Japón y cines internacionales desde marzo de 2027.",
+      "Debutó en el segundo lugar de taquilla en Japón en su primer fin de semana.",
+      "Crunchyroll y Sony Pictures Entertainment están detrás del estreno global."
+    ],
+    "links": [
+      {
+        "label": "Crunchyroll",
+        "url": "https://www.crunchyroll.com/"
+      }
     ]
   }
 ]
